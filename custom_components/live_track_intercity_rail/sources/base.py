@@ -30,7 +30,8 @@ from saw_livetrack.gtfs.realtime import Obs  # noqa: F401  (re-exported)
 # Claus Express; for the operator's look only.
 # `stalled` (D4c): a source that decides it itself (sources/tfnsw.py, rule C); Fleet
 # decides it only with a timetable it is not given here.
-# `route_code` (V/Line, Intercity SSOT 8.5): the line, for the operator's lateness only.
+# `route_code` (V/Line, Intercity SSOT 8.5): the line, for the operator's lateness only; for NS, Arriva and Keolis
+# (Intercity SSOT 8.11, backlog 369) the line for their label and look.
 # `route_color` and `toward_hub` (Renfe's regionals, Intercity SSOT 8.7): the line's colour
 # from the timetable and whether the trip runs to its hub (True), from it (False); for the
 # operator's look only.

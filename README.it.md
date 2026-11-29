@@ -20,7 +20,7 @@ pubblicati.
 > e altri paesi. Manca la tua? [Suggeriscila](#aiutaci-a-farlo-crescere), o
 > aggiungila tu: ti aiuteremo a farlo.
 
-**Stato: 0.1.4, pubblicato.** Nel catalogo del Marketplace ([installalo più
+**Stato: 0.1.5, pubblicato.** Nel catalogo del Marketplace ([installalo più
 sotto](#installazione-passo-dopo-passo)).
 
 Opera originale di StrausbergAutomationWorks. Non affiliato a, né approvato
@@ -528,10 +528,14 @@ Dai dati dei veicoli di NS, con la tua chiave, una nuova posizione circa ogni
 10 secondi. Questo feed comunica la velocità e la direzione proprie di un
 treno, ed entrambe vengono trasmesse. La prossima fermata e il ritardo vengono
 dall'orario di OVapi; il binario è la mappa delle linee di NS stessa,
-scaricata una volta al giorno. L'etichetta è il numero del treno. I treni di
-NS sono gialli con un anello blu NS; i treni di Arriva e Keolis hanno per ora
-l'aspetto proprio della scheda mappa. In ritardo da 3 minuti (la definizione
-di NS stessa), in forte ritardo da 10.
+scaricata una volta al giorno. Dal 13 dicembre 2026 l'etichetta è la linea del
+treno (IC19, RS22) e il numero del treno è nel riquadro al passaggio del
+mouse; ogni treno ha il colore della sua linea dalla mappa delle linee di NS,
+con un anello secondo la tonalità, gli Intercity e gli RE allungati, gli RS
+rotondi. Un treno senza linea conserva il suo numero: i treni di NS gialli con
+un anello blu NS, quelli di Arriva e Keolis con l'aspetto proprio della scheda
+mappa. In ritardo da 3 minuti (la definizione di NS stessa), in forte ritardo
+da 10.
 
 ### Vy, Go-Ahead Norge e SJ Nord (Norvegia)
 

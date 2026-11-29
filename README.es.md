@@ -20,7 +20,7 @@ publicados.
 > ferrocarriles y países. ¿Falta el tuyo? [Sugiérelo](#ayúdanos-a-hacerlo-crecer),
 > o añádelo tú mismo: te ayudaremos a hacerlo.
 
-**Estado: 0.1.4, publicado.** En el catálogo del Marketplace ([instálalo más
+**Estado: 0.1.5, publicado.** En el catálogo del Marketplace ([instálalo más
 abajo](#instalación-paso-a-paso)).
 
 Obra original de StrausbergAutomationWorks. Sin relación con, ni respaldo de,
@@ -531,10 +531,13 @@ De los datos de vehículos de NS, con tu propia clave, una nueva posición más 
 menos cada 10 segundos. Este canal informa de la propia velocidad y dirección
 de un tren, y ambas se transmiten. La próxima parada y el retraso vienen del
 horario de OVapi; la vía es el propio mapa de NS de sus líneas, descargado una
-vez al día. La etiqueta es el número de tren. Los trenes de NS son amarillos
-con un anillo azul NS; los de Arriva y Keolis tienen por ahora el aspecto
-propio de la tarjeta de mapa. Con retraso desde 3 minutos (la propia
-definición de NS), con mucho retraso desde 10.
+vez al día. Desde el 13 de diciembre de 2026 la etiqueta es la línea del tren
+(IC19, RS22) y el número de tren está en el recuadro emergente; cada tren
+lleva el color de su línea del mapa de líneas de NS, con un anillo según el
+tono, los Intercity y RE alargados y los RS redondos. Un tren sin línea
+conserva su número: los de NS amarillos con un anillo azul NS, los de Arriva y
+Keolis con el aspecto propio de la tarjeta de mapa. Con retraso desde 3
+minutos (la propia definición de NS), con mucho retraso desde 10.
 
 ### Vy, Go-Ahead Norge y SJ Nord (Noruega)
 

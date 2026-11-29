@@ -8,7 +8,7 @@
 
 > **不断扩展，欢迎提出想法。** Live Track Intercity Rail 目前覆盖 3 大洲 9 个国家的 33 条铁路，我们还在添加更多铁路和国家。缺少你的铁路吗？[提出建议](#帮助它成长)，或者自己添加：我们会帮你完成。
 
-**状态：0.1.4，已发布。** 已在 Marketplace 的目录中（[安装方法见下文](#安装步骤)）。
+**状态：0.1.5，已发布。** 已在 Marketplace 的目录中（[安装方法见下文](#安装步骤)）。
 
 StrausbergAutomationWorks 的原创作品。与 Amtrak、Amtraker、Brightline、VIA Rail、Fintraffic、VR、Transport for NSW、NSW TrainLink、Transport Victoria、V/Line、Queensland Rail、Journey Beyond、Public Transport Authority of Western Australia、Transwa、Renfe、Rodalies de Catalunya、Entur、Vy、Go-Ahead Norge、SJ Nord、Trafikverket、SJ、VR Snabbtåg、Snälltåget、Öresundståg、Pågatågen、Mälartåg、Västtågen、Krösatågen、Östgötapendeln、Norrtåg、Tåg i Bergslagen、X-Tåget、Värmlandstrafik、Tågab、Inlandsbanan、Irish Rail、National Transport Authority（爱尔兰）、NS、Arriva、Keolis、OVapi 或任何其他铁路均无关联，也未获其认可。
 
@@ -319,7 +319,7 @@ lovelace:
 
 ### NS、Arriva 和 Keolis（荷兰）
 
-来自 NS 的车辆数据，使用你自己的密钥，大约每 10 秒一个新位置。该数据源报告列车自己的速度和方向，两者都会被采用。下一站和延误来自 OVapi 的时刻表；轨道是 NS 自己的线路地图，每天下载一次。标签是车次。NS 的列车为黄色带 NS 蓝色圆环；Arriva 和 Keolis 的列车暂时使用地图卡片自己的样式。晚点 3 分钟起算晚点（NS 自己的定义），10 分钟起为严重晚点。
+来自 NS 的车辆数据，使用你自己的密钥，大约每 10 秒一个新位置。该数据源报告列车自己的速度和方向，两者都会被采用。下一站和延误来自 OVapi 的时刻表；轨道是 NS 自己的线路地图，每天下载一次。自 2026 年 12 月 13 日起，标签是列车的线路（IC19、RS22），车次显示在悬停框中；每列列车使用 NS 线路图上该线路的颜色，并按深浅加一个圆环，Intercity 和 RE 列车为胶囊形，RS 列车为圆形。没有线路的列车保留车次：NS 的列车为黄色带 NS 蓝色圆环，Arriva 和 Keolis 的列车使用地图卡片自己的样式。晚点 3 分钟起算晚点（NS 自己的定义），10 分钟起为严重晚点。
 
 ### Vy、Go-Ahead Norge 和 SJ Nord（挪威）
 

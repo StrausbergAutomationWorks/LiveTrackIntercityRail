@@ -278,6 +278,69 @@ class Coordinator(unittest.TestCase):
         self.assertEqual(calls, [("intercity", "ns"), ("intercity", "ns")])
 
 
+class Look(unittest.TestCase):
+    """From 13 December 2026 (backlog 369): the label is the line, the look the shared table's (operators/ns.py)."""
+
+    def test_the_line_rides_in_route_code(self):
+        snap = src.NsRealtime().parse([train(route_name="IC19", number="3666")], NOW, geo())
+        self.assertEqual(snap.extras["3666-11"]["route_code"], "IC19")
+        self.assertIn("route_code", base.RECORD_ONLY_KEYS)
+        t = {"number": "703670", "type": "IC", "lat": 52.0, "lon": 5.0, "observed_at": NOW - 30, "operator": "ns"}
+        self.assertNotIn("route_code", src.NsRealtime().parse([t], NOW, geo()).extras["703670"])
+
+    def test_an_ns_intercity_on_its_line(self):
+        k = operators.OPERATORS["ns"].marker_keys({"train": "3666", "route_code": "IC19"})
+        self.assertEqual(k, dict(lib.line_look("NS", "IC19"), marker_label="IC19"))
+        self.assertEqual((k["marker_color"], k["marker_shape"], k["marker_inner_ring_color"]),
+                         ("#ED1064", "pill", "#FFFFFF"))
+
+    def test_a_generic_name_or_none_keeps_ns_yellow_with_the_number(self):
+        want = dict(lib.fallback_look("IC"), marker_label="1126")
+        for rec in ({"train": "1126", "route_code": "Intercity"}, {"train": "1126"},
+                    {"train": "140", "route_code": "EuroCity"}):
+            k = operators.OPERATORS["ns"].marker_keys(rec)
+            self.assertEqual(k, dict(want, marker_label=rec["train"]))
+        self.assertEqual(k["marker_label_outline_color"], "#FFC917")
+        self.assertEqual(k["marker_shape"], "pill")
+
+    def test_the_two_ic23s(self):
+        ns_k = operators.OPERATORS["ns"].marker_keys({"train": "2827", "route_code": "IC23"})
+        bn_k = operators.OPERATORS["keolis"].marker_keys({"train": "7927", "route_code": "IC23", "brand": "Blauwnet"})
+        self.assertEqual((ns_k["marker_color"], bn_k["marker_color"]), ("#ED1064", "#EF403D"))
+        self.assertEqual(bn_k["marker_shape"], "pill")
+
+    def test_a_regional_line_is_a_disc(self):
+        k = operators.OPERATORS["arriva"].marker_keys({"train": "8038", "route_code": "RS20", "brand": "Blauwnet"})
+        self.assertEqual(k, dict(lib.line_look("Blauwnet", "RS20"), marker_label="RS20"))
+        self.assertNotIn("marker_shape", k)
+
+    def test_an_unnamed_regional_train_keeps_the_cards_look(self):
+        for op_id in ("arriva", "keolis"):
+            self.assertEqual(operators.OPERATORS[op_id].marker_keys({"train": "37000", "route_code": "Nachttrein",
+                                                                     "brand": "Arriva"}), {"marker_label": "37000"})
+            self.assertEqual(operators.OPERATORS[op_id].marker_keys({}), {})
+
+    def test_a_record_with_no_number_keeps_fleets_label(self):
+        self.assertNotIn("marker_label", operators.OPERATORS["ns"].marker_keys({"route_code": "Intercity"}))
+
+    def test_through_the_coordinator_to_the_map(self):
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp, True)
+        hass = _ha_stub.Hass(tmp)
+        entry = types.SimpleNamespace(data={"operator": "ns", "api_key": "k" * 32}, options={}, domain=const.DOMAIN,
+                                      async_create_background_task=lambda h, coro, name: coro.close())
+        c = coordinator.IntercityRailCoordinator(hass, entry, operators.OPERATORS["ns"])
+        self.addCleanup(c.async_release)
+        self.addCleanup(setattr, src, "read", src.read)
+        src.read = lambda *a: ([train(observed_at=time.time() - 3, route_name="IC19", number="3666")], "nsv1:x")
+        rec = run(c._async_update_data())["vehicles"]["3666-11"]
+        a = attributes.to_attributes(rec, "ns")
+        self.assertEqual((a["marker_label"], a["marker_shape"], a["marker_color"]), ("IC19", "pill", "#ED1064"))
+        self.assertEqual((a["marker_inner_ring_color"], a["marker_inner_ring_width"]), ("#FFFFFF", 2.5))
+        self.assertTrue(a["line_name"].startswith("IC19 3666 · "))
+        self.assertNotIn("route_code", a)
+
+
 class KeyForm(unittest.TestCase):
     def setUp(self):
         self.check = src.check_key

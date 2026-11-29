@@ -19,7 +19,7 @@ sine egne publiserte data.
 > land. Mangler din? [Foreslå den](#hjelp-den-å-vokse), eller legg den til
 > selv: vi hjelper deg med det.
 
-**Status: 0.1.4, utgitt.** I Marketplace sin katalog ([installer den
+**Status: 0.1.5, utgitt.** I Marketplace sin katalog ([installer den
 nedenfor](#installer-den-trinn-for-trinn)).
 
 Originalt arbeid av StrausbergAutomationWorks. Ikke tilknyttet, eller
@@ -518,11 +518,14 @@ regel), svært forsinket fra 20.
 
 Fra NS' kjøretøydata, med din egen nøkkel, en ny posisjon omtrent hvert 10.
 sekund. Denne strømmen melder togets egen fart og retning, og begge sendes
-videre. Neste stopp og forsinkelsen kommer fra OVapis ruteplan; sporet er
-NS' eget kart over linjene, lastet ned én gang om dagen. Etiketten er
-tognummeret. NS' tog er gule med en ring i NS-blått; Arrivas og Keolis' tog
-har kartkortets eget utseende inntil videre. Forsinket fra 3 minutter (NS'
-egen definisjon), svært forsinket fra 10.
+videre. Neste stopp og forsinkelsen kommer fra OVapis ruteplan; sporet er NS'
+eget kart over linjene, lastet ned én gang om dagen. Fra 13. desember 2026 er
+etiketten togets linje (IC19, RS22), og tognummeret står i boksen som vises
+når du peker; hvert tog har linjens farge fra NS' linjekart, med en ring etter
+fargetonen, Intercity- og RE-tog avlange, RS-tog runde. Et tog uten linje
+beholder nummeret sitt: NS' tog gule med en ring i NS-blått, Arrivas og
+Keolis' tog med kartkortets eget utseende. Forsinket fra 3 minutter (NS' egen
+definisjon), svært forsinket fra 10.
 
 ### Vy, Go-Ahead Norge og SJ Nord (Norge)
 

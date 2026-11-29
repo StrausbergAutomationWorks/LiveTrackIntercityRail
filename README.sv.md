@@ -19,7 +19,7 @@ sig, från sina egna publicerade data.
 > och länder. Saknas din? [Föreslå den](#hjälp-den-att-växa), eller lägg
 > till den själv: vi hjälper dig med det.
 
-**Status: 0.1.4, utgiven.** I Marknadsplatsens katalog ([installera den
+**Status: 0.1.5, utgiven.** I Marknadsplatsens katalog ([installera den
 nedan](#installera-den-steg-för-steg)).
 
 Originalarbete av StrausbergAutomationWorks. Inte knutet till, eller
@@ -521,11 +521,14 @@ Transport Authoritys regel), mycket försenat från 20.
 
 Från NS fordonsdata, med din egen nyckel, en ny position ungefär var 10:e
 sekund. Det här flödet rapporterar tågets egen hastighet och riktning, och
-båda förs vidare. Nästa uppehåll och förseningen kommer från OVapis
-tidtabell; spåret är NS egen karta över sina linjer, nerladdad en gång om
-dagen. Etiketten är tågnumret. NS tåg är gula med en ring i NS-blått; Arrivas
-och Keolis tåg har kartkortets eget utseende tills vidare. Försenat från 3
-minuter (NS egen definition), mycket försenat från 10.
+båda förs vidare. Nästa uppehåll och förseningen kommer från OVapis tidtabell;
+spåret är NS egen karta över sina linjer, nerladdad en gång om dagen. Från 13
+december 2026 är etiketten tågets linje (IC19, RS22), och tågnumret står i
+rutan som visas när du pekar; varje tåg har sin linjes färg från NS
+linjekarta, med en ring efter nyansen, Intercity- och RE-tåg avlånga, RS-tåg
+runda. Ett tåg utan linje behåller sitt nummer: NS tåg gula med en ring i
+NS-blått, Arrivas och Keolis tåg med kartkortets eget utseende. Försenat från
+3 minuter (NS egen definition), mycket försenat från 10.
 
 ### Vy, Go-Ahead Norge och SJ Nord (Norge)
 

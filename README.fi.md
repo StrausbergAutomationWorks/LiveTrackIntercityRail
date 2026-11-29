@@ -19,7 +19,7 @@ lisätään erikseen, sen omista julkaistuista tiedoista.
 > Puuttuuko omasi? [Ehdota sitä](#auta-sitä-kasvamaan) tai lisää se itse:
 > autamme sinua.
 
-**Tila: 0.1.4, julkaistu.** Markkinapaikan luettelossa ([asenna se
+**Tila: 0.1.5, julkaistu.** Markkinapaikan luettelossa ([asenna se
 alempana](#asenna-se-vaihe-vaiheelta)).
 
 StrausbergAutomationWorksin alkuperäistä työtä. Ei sidoksissa seuraaviin eikä
@@ -531,11 +531,14 @@ Transport Authorityn sääntö), paljon myöhässä 20 minuutista.
 NS:n kalustotiedoista omalla avaimellasi, uusi sijainti noin 10 sekunnin
 välein. Tämä syöte ilmoittaa junan oman nopeuden ja suunnan, ja molemmat
 välitetään eteenpäin. Seuraava pysähdys ja myöhästyminen tulevat OVapin
-aikataulusta; raide on NS:n oma kartta linjoistaan, ladattuna kerran
-päivässä. Nimenä on junan numero. NS:n junat ovat keltaisia NS:n sinisellä
-renkaalla; Arrivan ja Keoliksen junilla on toistaiseksi karttakortin oma
-ulkoasu. Myöhässä 3 minuutista alkaen (NS:n oma määritelmä), paljon myöhässä
-10 minuutista.
+aikataulusta; raide on NS:n oma kartta linjoistaan, ladattuna kerran päivässä.
+13. joulukuuta 2026 alkaen nimenä on junan linja (IC19, RS22), ja junan numero
+näkyy osoitettaessa avautuvassa ruudussa; jokaisella junalla on linjansa väri
+NS:n linjakartasta sävyn mukaisella renkaalla, Intercity- ja RE-junat
+pitkulaisina, RS-junat pyöreinä. Juna ilman linjaa säilyttää numeronsa: NS:n
+junat keltaisina NS:n sinisellä renkaalla, Arrivan ja Keoliksen junat
+karttakortin omalla ulkoasulla. Myöhässä 3 minuutista alkaen (NS:n oma
+määritelmä), paljon myöhässä 10 minuutista.
 
 ### Vy, Go-Ahead Norge ja SJ Nord (Norja)
 

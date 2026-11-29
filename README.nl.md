@@ -19,7 +19,7 @@ voeg je apart toe, op basis van zijn eigen gepubliceerde gegevens.
 > landen toe. Ontbreekt de jouwe? [Stel hem voor](#help-het-groeien), of voeg
 > hem zelf toe: we helpen je daarbij.
 
-**Status: 0.1.4, uitgebracht.** In de catalogus van de Marktplaats ([installeer
+**Status: 0.1.5, uitgebracht.** In de catalogus van de Marktplaats ([installeer
 het hieronder](#installeren-stap-voor-stap)).
 
 Origineel werk van StrausbergAutomationWorks. Niet verbonden aan, of
@@ -534,10 +534,13 @@ Uit de voertuiggegevens van NS, met je eigen sleutel, een nieuwe positie
 ongeveer elke 10 seconden. Deze feed meldt de eigen snelheid en richting van
 een trein, en beide worden doorgegeven. De volgende halte en de vertraging
 komen uit de dienstregeling van OVapi; het spoor is de eigen kaart van NS van
-zijn lijnen, eens per dag gedownload. Het label is het treinnummer. De treinen
-van NS zijn geel met een NS-blauwe ring; de treinen van Arriva en Keolis
-hebben voorlopig het eigen uiterlijk van de kaart. Te laat vanaf 3 minuten
-(de eigen definitie van NS), zeer te laat vanaf 10.
+zijn lijnen, eens per dag gedownload. Vanaf 13 december 2026 is het label de
+lijn van de trein (IC19, RS22) en staat het treinnummer in het hoverblok; elke
+trein krijgt de kleur van zijn lijn op de lijnenkaart van NS, met een ring
+naar de tint, Intercity's en RE-treinen langwerpig, RS-treinen rond. Een trein
+zonder lijn houdt zijn nummer: de treinen van NS geel met een NS-blauwe ring,
+die van Arriva en Keolis met het eigen uiterlijk van de kaart. Te laat vanaf 3
+minuten (de eigen definitie van NS), zeer te laat vanaf 10.
 
 ### Vy, Go-Ahead Norge en SJ Nord (Noorwegen)
 

@@ -20,7 +20,7 @@ foilsithe féin.
 > iarnród agus tíortha leis. An bhfuil d'iarnród féin in easnamh?
 > [Mol é](#cuidigh-leis-fás), nó cuir leis tú féin é: cuideoimid leat.
 
-**Stádas: 0.1.4, eisithe.** I gcatalóg an Mhargaidh ([suiteáil thíos
+**Stádas: 0.1.5, eisithe.** I gcatalóg an Mhargaidh ([suiteáil thíos
 é](#suiteáil-é-céim-ar-chéim)).
 
 Saothar bunaidh le StrausbergAutomationWorks. Níl baint aige le, ná formhuiniú
@@ -531,10 +531,13 @@ Baile Átha Cliath tá an diosca maigeanta. Déanach ó 10 nóiméad (riail an
 Ó shonraí feithiclí NS, le d'eochair féin, suíomh nua timpeall gach 10 soicind.
 Tuairiscíonn an fotha seo luas agus treo na traenach féin, agus cuirtear an dá
 cheann ar aghaidh. Tagann an chéad stad eile agus an mhoill ó amchlár OVapi; is
-é an rian léarscáil NS féin dá línte, íoslódáilte uair sa lá. Is é uimhir na
-traenach an lipéad. Tá traenacha NS buí le fáinne gorm NS; tá cuma chárta na
-léarscáile féin ar thraenacha Arriva agus Keolis faoi láthair. Déanach ó 3
-nóiméad (sainmhíniú NS féin), an-déanach ó 10.
+é an rian léarscáil NS féin dá línte, íoslódáilte uair sa lá. Ón 13 Nollaig
+2026 is é líne na traenach an lipéad (IC19, RS22) agus tá uimhir na traenach sa
+bhosca a fheictear nuair a dhíríonn tú air; tá dath a líne ó léarscáil línte NS
+ar gach traein, le fáinne de réir an scátha, traenacha Intercity agus RE
+fadchruthach, traenacha RS cruinn. Coinníonn traein gan líne a huimhir:
+traenacha NS buí le fáinne gorm NS, traenacha Arriva agus Keolis le cuma chárta
+na léarscáile féin. Déanach ó 3 nóiméad (sainmhíniú NS féin), an-déanach ó 10.
 
 ### Vy, Go-Ahead Norge agus SJ Nord (An Iorua)
 

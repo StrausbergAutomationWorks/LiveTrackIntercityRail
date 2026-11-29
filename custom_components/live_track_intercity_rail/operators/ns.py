@@ -10,8 +10,13 @@ LATE (Lee: "Use 3/10"; 03:1x "3/10 for all"): NS counts a train on time when it 
 2025-2033 concession's definitions, NS note 4.3) and reports 10 minutes beside it; Arriva's quality reports (2017,
 2018) define on time as within 3 minutes; Keolis's rule was not found, so the same. Late from 3, very late from 10.
 
-THE LOOK: NS's yellow and blue for `ns` (NS geel #FFC917, NS blauw #003082); Arriva's and Keolis's trains keep the
-card's own look until a look is chosen (colours are Lee's).
+THE LOOK (from 13 December 2026, backlog 369): the shared table saw_livetrack.ns.train_look, the same one Live Track
+Commuter Rail reads. The label is the train's LINE ("IC19", "RS22"), its fill the line's colour on NS's Spoorkaart keyed
+on owner and line (NS's IC23 pink, Blauwnet's IC23 red-orange), a ring by shade, the night lines in two versions, a
+pill for IC, ICD and RE lines (06_MAP_CONTRACT.md D4a-pill) and a disc for S, RS and RB. The train number moves to the
+hover. A train the table does not name: `ns` NS's yellow #FFC917 pill with its blue #003082 ring and the train number;
+Arriva's and Keolis's the card's own look and the number. The line rides in the record-only `route_code`
+(sources/ns.py); the dashboard draws these pills 28 px tall in a rule of their own.
 
 15 s POLL: NS's positions change every ~10 s (NS note 4.5); the client reads the feed at most once per 9 s for every
 consumer, inside NS's documented 300 requests per 5 minutes.
@@ -22,36 +27,32 @@ saw_livetrack.ns.ATTRIBUTION (NS, and OVapi's CC0 timetable and delays).
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Callable, Mapping
 
+from saw_livetrack import ns as _ns
 from saw_livetrack.ns import ATTRIBUTION, INTERCITY, KEY_URL, OP_ARRIVA, OP_KEOLIS, OP_NS, TERMS_URL
 
 from .base import SOURCE_NS, Operator
 
-NS_YELLOW = "#FFC917"
-NS_BLUE = "#003082"
-RING_WIDTH = 3
 LATE_MIN = 3
 VERY_LATE_MIN = 10
 SCAN_S = 15
 DISCLAIMER = (". This integration is not sponsored by, affiliated with, or operated by NS, Arriva, Keolis or OVapi.")
 
 
-def ns_styling(number: str | None, line_name: str | None = None,
-               destination: str | None = None) -> dict[str, Any]:
-    """NS's yellow with its blue ring, number and arrow outline."""
-    return {
-        "marker_color": NS_YELLOW,
-        "marker_ring_color": NS_BLUE,
-        "marker_ring_width": RING_WIDTH,
-        "marker_label_color": NS_BLUE,
-        "marker_label_outline_color": "none",
-        "marker_arrow_color": NS_YELLOW,
-        "marker_arrow_outline_color": NS_BLUE,
-    }
+def looks_for(train_type: str) -> Callable[[Mapping[str, Any]], dict[str, Any]]:
+    """The record styling of one entry: its trains are of `train_type` in NS's feed (IC for `ns`, ARR for Arriva's
+    and Keolis's), which picks the look of a train the table does not name (module docstring, THE LOOK)."""
+
+    def ns_look(rec: Mapping[str, Any]) -> dict[str, Any]:
+        # No train number: no marker_label here, so Fleet's stands (train_look labels only with a line or a number).
+        return _ns.train_look({"number": rec.get("train"), "type": train_type, "route_name": rec.get("route_code"),
+                               "brand": rec.get("brand")})
+
+    return ns_look
 
 
-def _operator(op_id: str, name: str, short: str, styling) -> Operator:
+def _operator(op_id: str, name: str, short: str, record_styling) -> Operator:
     return Operator(
         # ! Permanent (operators/__init__.py). Lee 2026-11-11 03:1x: ns, arriva, keolis.
         id=op_id,
@@ -62,7 +63,7 @@ def _operator(op_id: str, name: str, short: str, styling) -> Operator:
         source_options={"consumer": INTERCITY, "operator": op_id},
         attribution=ATTRIBUTION + DISCLAIMER,
         terms_url=TERMS_URL,
-        styling=styling,
+        record_styling=record_styling,
         scan_interval_s=SCAN_S,
         late_threshold_min=LATE_MIN,
         very_late_threshold_min=VERY_LATE_MIN,
@@ -71,7 +72,7 @@ def _operator(op_id: str, name: str, short: str, styling) -> Operator:
     )
 
 
-NS = _operator(OP_NS, "NS (Intercity)", "NS", ns_styling)
-ARRIVA = _operator(OP_ARRIVA, "Arriva (regional trains: Arriva, RRReis, Blauwnet)", "Arriva", None)
-KEOLIS = _operator(OP_KEOLIS, "Keolis (regional trains: Blauwnet, RRReis)", "Keolis", None)
+NS = _operator(OP_NS, "NS (Intercity)", "NS", looks_for("IC"))
+ARRIVA = _operator(OP_ARRIVA, "Arriva (regional trains: Arriva, RRReis, Blauwnet)", "Arriva", looks_for("ARR"))
+KEOLIS = _operator(OP_KEOLIS, "Keolis (regional trains: Blauwnet, RRReis)", "Keolis", looks_for("ARR"))
 NETHERLANDS: tuple[Operator, ...] = (NS, ARRIVA, KEOLIS)

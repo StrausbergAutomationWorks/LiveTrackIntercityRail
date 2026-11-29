@@ -24,7 +24,11 @@ NEXT STOP and DELAY: saw_livetrack.ns.next_call (the first call after the origin
 the delay last known, is at most 60 s past); a delay only when OVapi's updates carried this trip (D0).
 
 HOVER: "<product> <number> · <first>–<last>", e.g. "Intercity 1126 · Eindhoven Centraal–Den Haag Centraal"; a regional
-train's product is its brand and line, e.g. "Blauwnet RS20 8038 · Emmen–Zwolle".
+train's product is its brand and line, e.g. "Blauwnet RS20 8038 · Emmen–Zwolle". From 13 December 2026 OVapi names
+NS's line numbers, so NS's product is the line too: "IC28 28485 · ..." (the first, seen 2026-11-28).
+
+THE LINE FOR THE LOOK: the timetable's route name rides in the record-only `route_code`, from which the operator's
+styling takes the label and the look (operators/ns.py, saw_livetrack.ns.train_look).
 """
 
 from __future__ import annotations
@@ -157,6 +161,8 @@ class NsRealtime:
                 extra["observed_at_source"] = tr["observed_at_source"]
             if tr.get("brand"):
                 extra["brand"] = tr["brand"]
+            if tr.get("route_name"):
+                extra["route_code"] = tr["route_name"]
             name = hover(tr, names)
             if name:
                 extra["line_name"] = name

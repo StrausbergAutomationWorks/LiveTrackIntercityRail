@@ -19,7 +19,7 @@ from its own published data.
 > railroads and countries. Is yours missing? [Suggest it](#help-it-grow), or
 > add it yourself: we will help you do it.
 
-**Status: 0.1.4, released.** In the Marketplace's catalog ([install it
+**Status: 0.1.5, released.** In the Marketplace's catalog ([install it
 below](#install-it-step-by-step)).
 
 Original work by StrausbergAutomationWorks. Not affiliated with, or endorsed
@@ -507,9 +507,12 @@ magenta number; going to Dublin the disc is magenta. Late from 10 minutes
 From NS's vehicle data, with your own key, a new position about every 10
 seconds. This feed reports a train's own speed and direction, and both are
 passed on. The next stop and the delay come from OVapi's timetable; the track
-is NS's own map of its lines, downloaded once a day. The label is the train
-number. NS's trains are yellow with an NS blue ring; Arriva's and Keolis's
-trains have the map card's own look for now. Late from 3 minutes (NS's own
+is NS's own map of its lines, downloaded once a day. From 13 December 2026 the
+label is the train's line (IC19, RS22) and the train number is in the hover
+box; each train has its line's colour from NS's line map, with a ring by
+shade, Intercity and RE trains in a pill shape, RS trains round. A train with
+no line keeps its number: NS's trains yellow with an NS blue ring, Arriva's
+and Keolis's in the map card's own look. Late from 3 minutes (NS's own
 definition), very late from 10.
 
 ### Vy, Go-Ahead Norge and SJ Nord (Norway)

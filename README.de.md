@@ -19,7 +19,7 @@ hinzugefügt, aus ihren eigenen veröffentlichten Daten.
 > und Länder hinzu. Fehlt Ihre? [Schlagen Sie sie vor](#helfen-sie-mit-es-zu-erweitern),
 > oder fügen Sie sie selbst hinzu: Wir helfen Ihnen dabei.
 
-**Status: 0.1.4, veröffentlicht.** Im Katalog des Marketplace ([Installation
+**Status: 0.1.5, veröffentlicht.** Im Katalog des Marketplace ([Installation
 unten](#installation-schritt-für-schritt)).
 
 Eigene Arbeit von StrausbergAutomationWorks. Nicht verbunden mit und nicht
@@ -543,10 +543,14 @@ Aus den Fahrzeugdaten von NS, mit Ihrem eigenen Schlüssel, eine neue Position
 etwa alle 10 Sekunden. Dieser Feed meldet die eigene Geschwindigkeit und
 Richtung eines Zugs, und beide werden weitergegeben. Nächster Halt und
 Verspätung kommen aus dem Fahrplan von OVapi; die Gleise sind die eigene
-Streckenkarte von NS, einmal am Tag heruntergeladen. Die Beschriftung ist die
-Zugnummer. Die Züge von NS sind gelb mit einem NS-blauen Ring; die Züge von
-Arriva und Keolis haben vorerst das eigene Aussehen der Kartenkarte.
-Verspätet ab 3 Minuten (die eigene Definition von NS), stark verspätet ab 10.
+Streckenkarte von NS, einmal am Tag heruntergeladen. Ab dem 13. Dezember 2026
+ist die Beschriftung die Linie des Zugs (IC19, RS22), und die Zugnummer steht
+im Feld, das beim Darüberfahren erscheint; jeder Zug hat die Farbe seiner
+Linie aus der Linienkarte von NS, mit einem Ring nach der Farbtiefe,
+Intercity- und RE-Züge länglich, RS-Züge rund. Ein Zug ohne Linie behält seine
+Nummer: die Züge von NS gelb mit einem NS-blauen Ring, die von Arriva und
+Keolis im eigenen Aussehen der Kartenkarte. Verspätet ab 3 Minuten (die eigene
+Definition von NS), stark verspätet ab 10.
 
 ### Vy, Go-Ahead Norge und SJ Nord (Norwegen)
 

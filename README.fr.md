@@ -21,7 +21,7 @@ ses propres données publiées.
 > [Proposez-la](#aidez-le-à-grandir), ou ajoutez-la vous-même : nous vous
 > aiderons à le faire.
 
-**État : 0.1.4, publié.** Dans le catalogue du Marketplace ([l'installer
+**État : 0.1.5, publié.** Dans le catalogue du Marketplace ([l'installer
 ci-dessous](#linstaller-étape-par-étape)).
 
 Travail original de StrausbergAutomationWorks. Ni affilié à, ni approuvé par
@@ -539,10 +539,14 @@ D'après les données de véhicules de NS, avec votre propre clé, une nouvelle
 position environ toutes les 10 secondes. Ce flux signale la vitesse et le sens
 propres du train, et les deux sont transmis. Le prochain arrêt et le retard
 viennent de l'horaire d'OVapi ; les voies sont la carte des lignes de NS,
-téléchargée une fois par jour. L'étiquette est le numéro du train. Les trains
-de NS sont jaunes avec un anneau bleu NS ; ceux d'Arriva et de Keolis ont pour
-l'instant l'apparence par défaut de la carte. En retard à partir de 3 minutes
-(la définition propre de NS), très en retard à partir de 10.
+téléchargée une fois par jour. À partir du 13 décembre 2026, l'étiquette est
+la ligne du train (IC19, RS22) et le numéro du train figure dans l'encadré au
+survol ; chaque train prend la couleur de sa ligne sur la carte des lignes de
+NS, avec un anneau selon la teinte, les Intercity et RE allongés, les RS
+ronds. Un train sans ligne garde son numéro : ceux de NS jaunes avec un anneau
+bleu NS, ceux d'Arriva et de Keolis avec l'apparence par défaut de la carte.
+En retard à partir de 3 minutes (la définition propre de NS), très en retard à
+partir de 10.
 
 ### Vy, Go-Ahead Norge et SJ Nord (Norvège)
 
