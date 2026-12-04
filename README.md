@@ -19,7 +19,7 @@ from its own published data.
 > railroads and countries. Is yours missing? [Suggest it](#help-it-grow), or
 > add it yourself: we will help you do it.
 
-**Status: 0.1.6, released.** In the Marketplace's catalog ([install it
+**Status: 0.1.7, released.** In the Marketplace's catalog ([install it
 below](#install-it-step-by-step)).
 
 Original work by StrausbergAutomationWorks. Not affiliated with, or endorsed
@@ -318,7 +318,7 @@ Other Live Track modules go in `entity_filter` the same way: one more
 * Each train is a marker in its railroad's colours, labelled with its train
   number or line. Amtrak's trains are stars, VIA Rail's carry the maple leaf,
   Irish Rail's InterCity trains are shamrocks, and some trains are pictures
-  (each railroad below says which).
+  (each railroad below says which). Every other train is a pill, a rounded bar with its label.
 * On most railroads the colours swap with the direction: one way leaving the
   main city, the other way toward it.
 * An arrow shows the direction the train runs. A train standing still keeps
@@ -498,8 +498,8 @@ few minutes apart, so each train is drawn from its timetable and its latest
 delay, moved along its route. The label is the train number without its
 letter (A700 shows 700). An InterCity train is a green shamrock with an orange
 outline and number leaving Dublin, the colours swapped going to it. The
-Enterprise is a silver disc with a red outer ring, a magenta band and a
-magenta number; going to Dublin the disc is magenta. Late from 10 minutes
+Enterprise is a silver pill with a red outer ring, a magenta band and a
+magenta number; going to Dublin the pill is magenta. Late from 10 minutes
 (the National Transport Authority's rule), very late from 20.
 
 ### NS, Arriva and Keolis (the Netherlands)
@@ -510,7 +510,7 @@ passed on. The next stop and the delay come from OVapi's timetable; the track
 is NS's own map of its lines, downloaded once a day. From 13 December 2026 the
 label is the train's line (IC19, RS22) and the train number is in the hover
 box; each train has its line's colour from NS's line map, with a ring by
-shade, Intercity and RE trains in a pill shape, RS trains round. A train with
+shade, every train in a pill shape. A train with
 no line keeps its number: NS's trains yellow with an NS blue ring, Arriva's
 and Keolis's in the map card's own look. Late from 3 minutes (NS's own
 definition), very late from 10.
@@ -598,7 +598,7 @@ number can run on two or three days at once, so each run is its own marker.
 ### Brightline (United States)
 
 From Brightline's own feed, a new position about every 60 seconds. The label
-is the trip number, in black outlined white, on a disc in the colour of the
+is the trip number, in black outlined white, on a pill in the colour of the
 train's destination, with a black ring. A position more than 5 minutes old is
 not used. The feed has no speed, so a train moves at the speed between its
 last two positions. Brightline publishes no rule for a late train, so a train

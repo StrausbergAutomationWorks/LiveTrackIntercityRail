@@ -19,7 +19,7 @@ hinzugefügt, aus ihren eigenen veröffentlichten Daten.
 > und Länder hinzu. Fehlt Ihre? [Schlagen Sie sie vor](#helfen-sie-mit-es-zu-erweitern),
 > oder fügen Sie sie selbst hinzu: Wir helfen Ihnen dabei.
 
-**Status: 0.1.6, veröffentlicht.** Im Katalog des Marketplace ([Installation
+**Status: 0.1.7, veröffentlicht.** Im Katalog des Marketplace ([Installation
 unten](#installation-schritt-für-schritt)).
 
 Eigene Arbeit von StrausbergAutomationWorks. Nicht verbunden mit und nicht
@@ -335,7 +335,7 @@ Andere Live-Track-Module kommen genauso in `entity_filter`: eine weitere Regel
 * Jeder Zug ist eine Markierung in den Farben seiner Bahn, beschriftet mit
   seiner Zugnummer oder Linie. Die Züge von Amtrak sind Sterne, die von VIA
   Rail tragen das Ahornblatt, die InterCity-Züge von Irish Rail sind
-  Kleeblätter, und manche Züge sind Bilder (jede Bahn unten sagt, welche).
+  Kleeblätter, und manche Züge sind Bilder (jede Bahn unten sagt, welche). Alle anderen Züge sind längliche Markierungen mit ihrer Beschriftung.
 * Bei den meisten Bahnen tauschen die Farben mit der Richtung: eine Art, wenn
   der Zug die Hauptstadt verlässt, die andere, wenn er auf sie zufährt.
 * Ein Pfeil zeigt die Fahrtrichtung. Ein stehender Zug behält seine letzte
@@ -532,9 +532,9 @@ Fahrplan und seiner letzten Verspätung gezeichnet, auf seiner Strecke bewegt.
 Die Beschriftung ist die Zugnummer ohne ihren Buchstaben (A700 zeigt 700). Ein
 InterCity-Zug ist ein grünes Kleeblatt mit orangefarbenem Rand und orange
 Nummer beim Verlassen von Dublin, die Farben vertauscht auf dem Weg dorthin.
-Der Enterprise ist eine silberne Scheibe mit rotem Außenring, einem
+Der Enterprise ist eine längliche silberne Markierung mit rotem Außenring, einem
 magentafarbenen Band und magentafarbener Nummer; auf dem Weg nach Dublin ist
-die Scheibe magenta. Verspätet ab 10 Minuten (die Regel der National
+die Markierung magenta. Verspätet ab 10 Minuten (die Regel der National
 Transport Authority), stark verspätet ab 20.
 
 ### NS, Arriva und Keolis (Niederlande)
@@ -547,7 +547,7 @@ Streckenkarte von NS, einmal am Tag heruntergeladen. Ab dem 13. Dezember 2026
 ist die Beschriftung die Linie des Zugs (IC19, RS22), und die Zugnummer steht
 im Feld, das beim Darüberfahren erscheint; jeder Zug hat die Farbe seiner
 Linie aus der Linienkarte von NS, mit einem Ring nach der Farbtiefe,
-Intercity- und RE-Züge länglich, RS-Züge rund. Ein Zug ohne Linie behält seine
+alle Züge länglich. Ein Zug ohne Linie behält seine
 Nummer: die Züge von NS gelb mit einem NS-blauen Ring, die von Arriva und
 Keolis im eigenen Aussehen der Kartenkarte. Verspätet ab 3 Minuten (die eigene
 Definition von NS), stark verspätet ab 10.
@@ -648,7 +648,7 @@ zugleich fahren, daher ist jede Fahrt eine eigene Markierung.
 
 Aus dem eigenen Feed von Brightline, eine neue Position etwa alle
 60 Sekunden. Die Beschriftung ist die Fahrtnummer, schwarz mit weißem Rand,
-auf einer Scheibe in der Farbe des Ziels des Zugs, mit einem schwarzen Ring.
+auf einer länglichen Markierung in der Farbe des Ziels des Zugs, mit einem schwarzen Ring.
 Eine Position, die älter als 5 Minuten ist, wird nicht verwendet. Der Feed hat
 keine Geschwindigkeit, daher fährt ein Zug mit der Geschwindigkeit zwischen
 seinen letzten zwei Positionen. Brightline veröffentlicht keine Regel für

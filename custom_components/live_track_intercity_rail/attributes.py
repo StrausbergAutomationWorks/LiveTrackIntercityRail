@@ -110,4 +110,9 @@ def to_attributes(rec: dict[str, Any], operator_id: str) -> dict[str, Any]:
         value = rec.get(key)
         if value is not None:
             attrs[key] = value
+    # 0.1.7: a train drawn only in colours and its number is a pill, never the
+    # round disc (D4a-pill). A train with its own shape (star, maple, shamrock)
+    # or a picture keeps it.
+    if not picture and "marker_shape" not in attrs:
+        attrs["marker_shape"] = "pill"
     return attrs

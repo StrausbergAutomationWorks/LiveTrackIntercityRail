@@ -78,5 +78,33 @@ class AttributeTests(unittest.TestCase):
         self.assertNotIn("surprise", a)
 
 
+class PillTests(unittest.TestCase):
+    """0.1.7: a train drawn only in colours and its number is a pill; a shape
+    or a picture is kept as it is."""
+
+    def test_a_colour_disc_becomes_a_pill(self):
+        rec = dict(REC, marker_color="#8A0072", marker_ring_color="#FFFFFF")
+        self.assertEqual(attributes.to_attributes(rec, "renfe_spain")["marker_shape"], "pill")
+
+    def test_the_card_default_look_becomes_a_pill(self):
+        # No colours at all (the card's own look): still a disc without this.
+        self.assertEqual(attributes.to_attributes(dict(REC), "arriva")["marker_shape"], "pill")
+
+    def test_the_inner_ring_rides_on_the_pill(self):
+        rec = dict(REC, marker_color="#009444", marker_inner_ring_color="#F9031D", marker_inner_ring_width=1)
+        a = attributes.to_attributes(rec, "irish_rail")
+        self.assertEqual(a["marker_shape"], "pill")
+        self.assertEqual(a["marker_inner_ring_color"], "#F9031D")
+
+    def test_a_shape_is_kept(self):
+        for shape in ("star", "maple", "shamrock", "pill"):
+            a = attributes.to_attributes(dict(REC, marker_shape=shape), "amtrak")
+            self.assertEqual(a["marker_shape"], shape)
+
+    def test_a_picture_is_never_a_pill(self):
+        rec = dict(REC, entity_picture="/api/live_track_intercity_rail/picture/x.png?v=1")
+        self.assertNotIn("marker_shape", attributes.to_attributes(rec, "journey_beyond"))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -8,7 +8,7 @@
 
 > **不断扩展，欢迎提出想法。** Live Track Intercity Rail 目前覆盖 3 大洲 9 个国家的 33 条铁路，我们还在添加更多铁路和国家。缺少你的铁路吗？[提出建议](#帮助它成长)，或者自己添加：我们会帮你完成。
 
-**状态：0.1.6，已发布。** 已在 Marketplace 的目录中（[安装方法见下文](#安装步骤)）。
+**状态：0.1.7，已发布。** 已在 Marketplace 的目录中（[安装方法见下文](#安装步骤)）。
 
 StrausbergAutomationWorks 的原创作品。与 Amtrak、Amtraker、Brightline、VIA Rail、Fintraffic、VR、Transport for NSW、NSW TrainLink、Transport Victoria、V/Line、Queensland Rail、Journey Beyond、Public Transport Authority of Western Australia、Transwa、Renfe、Rodalies de Catalunya、Entur、Vy、Go-Ahead Norge、SJ Nord、Trafikverket、SJ、VR Snabbtåg、Snälltåget、Öresundståg、Pågatågen、Mälartåg、Västtågen、Krösatågen、Östgötapendeln、Norrtåg、Tåg i Bergslagen、X-Tåget、Värmlandstrafik、Tågab、Inlandsbanan、Irish Rail、National Transport Authority（爱尔兰）、NS、Arriva、Keolis、OVapi 或任何其他铁路均无关联，也未获其认可。
 
@@ -231,7 +231,7 @@ entity_filter:
 
 **在地图上：**
 
-* 每列车是一个使用其铁路配色的标记，以车次或线路作标签。Amtrak 的列车是星形，VIA Rail 的带有枫叶，Irish Rail 的 InterCity 列车是三叶草，有些列车是图画（下面每条铁路都会说明是哪些）。
+* 每列车是一个使用其铁路配色的标记，以车次或线路作标签。Amtrak 的列车是星形，VIA Rail 的带有枫叶，Irish Rail 的 InterCity 列车是三叶草，有些列车是图画（下面每条铁路都会说明是哪些）。其余列车都是带标签的胶囊形标记。
 * 在大多数铁路上，配色随方向互换：离开主要城市时一种，驶向它时另一种。
 * 箭头显示列车行驶的方向。停着的列车保持最后的方向。图画保持直立，没有箭头。
 * **指向**一列车可查看其铁路、车次、线路和运行区间。**点击**它可查看全部详情，包括下一站和延误。
@@ -315,11 +315,11 @@ lovelace:
 
 ### Irish Rail（爱尔兰）
 
-来自 Irish Rail 的实时服务和 National Transport Authority 的时刻表。⚠ Irish Rail 只在列车经过相隔几分钟的信号点时报告列车，因此每列车根据其时刻表和最新延误绘制，沿其线路移动。标签是不带字母的车次（A700 显示为 700）。InterCity 列车离开都柏林时是带橙色轮廓和车次的绿色三叶草，驶向都柏林时颜色互换。Enterprise 是一个银色圆盘，带红色外圈、品红色色带和品红色车次；驶向都柏林时圆盘为品红色。晚点 10 分钟起算晚点（National Transport Authority 的规则），20 分钟起为严重晚点。
+来自 Irish Rail 的实时服务和 National Transport Authority 的时刻表。⚠ Irish Rail 只在列车经过相隔几分钟的信号点时报告列车，因此每列车根据其时刻表和最新延误绘制，沿其线路移动。标签是不带字母的车次（A700 显示为 700）。InterCity 列车离开都柏林时是带橙色轮廓和车次的绿色三叶草，驶向都柏林时颜色互换。Enterprise 是一个银色胶囊形标记，带红色外圈、品红色色带和品红色车次；驶向都柏林时标记为品红色。晚点 10 分钟起算晚点（National Transport Authority 的规则），20 分钟起为严重晚点。
 
 ### NS、Arriva 和 Keolis（荷兰）
 
-来自 NS 的车辆数据，使用你自己的密钥，大约每 10 秒一个新位置。该数据源报告列车自己的速度和方向，两者都会被采用。下一站和延误来自 OVapi 的时刻表；轨道是 NS 自己的线路地图，每天下载一次。自 2026 年 12 月 13 日起，标签是列车的线路（IC19、RS22），车次显示在悬停框中；每列列车使用 NS 线路图上该线路的颜色，并按深浅加一个圆环，Intercity 和 RE 列车为胶囊形，RS 列车为圆形。没有线路的列车保留车次：NS 的列车为黄色带 NS 蓝色圆环，Arriva 和 Keolis 的列车使用地图卡片自己的样式。晚点 3 分钟起算晚点（NS 自己的定义），10 分钟起为严重晚点。
+来自 NS 的车辆数据，使用你自己的密钥，大约每 10 秒一个新位置。该数据源报告列车自己的速度和方向，两者都会被采用。下一站和延误来自 OVapi 的时刻表；轨道是 NS 自己的线路地图，每天下载一次。自 2026 年 12 月 13 日起，标签是列车的线路（IC19、RS22），车次显示在悬停框中；每列列车使用 NS 线路图上该线路的颜色，并按深浅加一个圆环，所有列车均为胶囊形。没有线路的列车保留车次：NS 的列车为黄色带 NS 蓝色圆环，Arriva 和 Keolis 的列车使用地图卡片自己的样式。晚点 3 分钟起算晚点（NS 自己的定义），10 分钟起为严重晚点。
 
 在此之前，NS 的列车仍为黄色并显示车次，悬停框会显示每列列车将要运行的线路（"Intercity 3524 (IC31 from 13 Dec)"）；切换后一年内，悬停框显示其线路接替的 2026 年车次系列（"IC31 3124 (was series 3500)"）。NS 在 2027 年对整条服务重新编号，所以线路号不一定是原来的系列：3500 (Dordrecht–Venlo)系列变为 IC31。下图列出 NS 的每条线路、其颜色以及它所取代的系列：
 
@@ -349,7 +349,7 @@ Amtrak 不公布开放的实时数据。Amtraker 转发 Amtrak 自己的列车�
 
 ### Brightline（美国）
 
-来自 Brightline 自己的数据源，大约每 60 秒一个新位置。标签是行程编号，黑色带白色轮廓，位于目的地颜色的圆盘上，带黑色圆环。超过 5 分钟的位置不会使用。数据源没有速度，因此列车以其最后两个位置之间的速度行驶。Brightline 没有公布晚点规则，因此按行程长度判断：晚点 10 分钟起算晚点，20 分钟起为严重晚点。
+来自 Brightline 自己的数据源，大约每 60 秒一个新位置。标签是行程编号，黑色带白色轮廓，位于目的地颜色的胶囊形标记上，带黑色圆环。超过 5 分钟的位置不会使用。数据源没有速度，因此列车以其最后两个位置之间的速度行驶。Brightline 没有公布晚点规则，因此按行程长度判断：晚点 10 分钟起算晚点，20 分钟起为严重晚点。
 
 ---
 

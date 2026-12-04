@@ -20,7 +20,7 @@ pubblicati.
 > e altri paesi. Manca la tua? [Suggeriscila](#aiutaci-a-farlo-crescere), o
 > aggiungila tu: ti aiuteremo a farlo.
 
-**Stato: 0.1.6, pubblicato.** Nel catalogo del Marketplace ([installalo più
+**Stato: 0.1.7, pubblicato.** Nel catalogo del Marketplace ([installalo più
 sotto](#installazione-passo-dopo-passo)).
 
 Opera originale di StrausbergAutomationWorks. Non affiliato a, né approvato
@@ -324,8 +324,7 @@ regola `- domain: geo_location` in più per ogni fonte.
 * Ogni treno è un indicatore nei colori della sua ferrovia, con il suo numero
   di treno o la sua linea come etichetta. I treni di Amtrak sono stelle,
   quelli di VIA Rail portano la foglia d'acero, gli InterCity di Irish Rail
-  sono trifogli, e alcuni treni sono disegni (ogni ferrovia più sotto dice
-  quali).
+  sono trifogli, e alcuni treni sono disegni (ogni ferrovia più sotto dice quali). Tutti gli altri treni sono indicatori allungati con la loro etichetta.
 * Sulla maggior parte delle ferrovie i colori si scambiano con la direzione:
   in un modo uscendo dalla città principale, nell'altro andando verso di essa.
 * Una freccia mostra la direzione in cui viaggia il treno. Un treno fermo
@@ -517,9 +516,8 @@ segnalamento distanti pochi minuti, quindi ogni treno è disegnato dal suo
 orario e dal suo ultimo ritardo, spostato lungo il suo percorso. L'etichetta è
 il numero del treno senza la sua lettera (A700 mostra 700). Un treno
 InterCity è un trifoglio verde con contorno e numero arancioni uscendo da
-Dublino, con i colori scambiati andando verso di essa. L'Enterprise è un disco
-argentato con un anello esterno rosso, una fascia magenta e un numero
-magenta; verso Dublino il disco è magenta. In ritardo da 10 minuti (la regola
+Dublino, con i colori scambiati andando verso di essa. L'Enterprise è un indicatore allungato argentato con un anello esterno rosso, una fascia magenta e un numero
+magenta; verso Dublino l'indicatore è magenta. In ritardo da 10 minuti (la regola
 della National Transport Authority), in forte ritardo da 20.
 
 ### NS, Arriva e Keolis (Paesi Bassi)
@@ -531,8 +529,7 @@ dall'orario di OVapi; il binario è la mappa delle linee di NS stessa,
 scaricata una volta al giorno. Dal 13 dicembre 2026 l'etichetta è la linea del
 treno (IC19, RS22) e il numero del treno è nel riquadro al passaggio del
 mouse; ogni treno ha il colore della sua linea dalla mappa delle linee di NS,
-con un anello secondo la tonalità, gli Intercity e gli RE allungati, gli RS
-rotondi. Un treno senza linea conserva il suo numero: i treni di NS gialli con
+con un anello secondo la tonalità, tutti allungati. Un treno senza linea conserva il suo numero: i treni di NS gialli con
 un anello blu NS, quelli di Arriva e Keolis con l'aspetto proprio della scheda
 mappa. In ritardo da 3 minuti (la definizione di NS stessa), in forte ritardo
 da 10.
@@ -629,8 +626,7 @@ corsa è il proprio indicatore.
 ### Brightline (Stati Uniti)
 
 Dal feed di Brightline stessa, una nuova posizione circa ogni 60 secondi.
-L'etichetta è il numero della corsa, in nero con contorno bianco, su un disco
-nel colore della destinazione del treno, con un anello nero. Una posizione più
+L'etichetta è il numero della corsa, in nero con contorno bianco, su un indicatore allungato nel colore della destinazione del treno, con un anello nero. Una posizione più
 vecchia di 5 minuti non viene usata. Il feed non ha velocità, quindi un treno
 avanza alla velocità tra le sue ultime due posizioni. Brightline non pubblica
 alcuna regola per un treno in ritardo, quindi un treno è in ritardo da 10

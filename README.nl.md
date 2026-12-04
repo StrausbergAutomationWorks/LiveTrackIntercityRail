@@ -19,7 +19,7 @@ voeg je apart toe, op basis van zijn eigen gepubliceerde gegevens.
 > landen toe. Ontbreekt de jouwe? [Stel hem voor](#help-het-groeien), of voeg
 > hem zelf toe: we helpen je daarbij.
 
-**Status: 0.1.6, uitgebracht.** In de catalogus van de Marktplaats ([installeer
+**Status: 0.1.7, uitgebracht.** In de catalogus van de Marktplaats ([installeer
 het hieronder](#installeren-stap-voor-stap)).
 
 Origineel werk van StrausbergAutomationWorks. Niet verbonden aan, of
@@ -327,8 +327,7 @@ regel `- domain: geo_location` voor elke bron.
 * Elke trein is een marker in de kleuren van zijn spoorweg, met zijn
   treinnummer of lijn als label. De treinen van Amtrak zijn sterren, die van
   VIA Rail dragen het esdoornblad, de InterCity-treinen van Irish Rail zijn
-  klavertjes, en sommige treinen zijn afbeeldingen (elke spoorweg hieronder
-  zegt welke).
+  klavertjes, en sommige treinen zijn afbeeldingen (elke spoorweg hieronder zegt welke). Alle andere treinen zijn langwerpige markers met hun label.
 * Bij de meeste spoorwegen wisselen de kleuren met de richting: de ene kant
   op bij het verlaten van de belangrijkste stad, de andere kant op
   ernaartoe.
@@ -523,8 +522,8 @@ wordt getekend uit zijn dienstregeling en zijn laatste vertraging, langs zijn
 route bewogen. Het label is het treinnummer zonder zijn letter (A700 toont
 700). Een InterCity-trein is een groen klavertje met een oranje rand en
 nummer bij het verlaten van Dublin, met omgewisselde kleuren ernaartoe. De
-Enterprise is een zilveren schijf met een rode buitenring, een magenta band en
-een magenta nummer; op weg naar Dublin is de schijf magenta. Te laat vanaf 10
+Enterprise is een langwerpige zilveren marker met een rode buitenring, een magenta band en
+een magenta nummer; op weg naar Dublin is de marker magenta. Te laat vanaf 10
 minuten (de regel van de National Transport Authority), zeer te laat vanaf
 20.
 
@@ -537,7 +536,7 @@ komen uit de dienstregeling van OVapi; het spoor is de eigen kaart van NS van
 zijn lijnen, eens per dag gedownload. Vanaf 13 december 2026 is het label de
 lijn van de trein (IC19, RS22) en staat het treinnummer in het hoverblok; elke
 trein krijgt de kleur van zijn lijn op de lijnenkaart van NS, met een ring
-naar de tint, Intercity's en RE-treinen langwerpig, RS-treinen rond. Een trein
+naar de tint, alle treinen langwerpig. Een trein
 zonder lijn houdt zijn nummer: de treinen van NS geel met een NS-blauwe ring,
 die van Arriva en Keolis met het eigen uiterlijk van de kaart. Te laat vanaf 3
 minuten (de eigen definitie van NS), zeer te laat vanaf 10.
@@ -631,8 +630,7 @@ twee of drie dagen tegelijk rijden, dus elke rit is zijn eigen marker.
 ### Brightline (Verenigde Staten)
 
 Uit de eigen feed van Brightline, een nieuwe positie ongeveer elke 60
-seconden. Het label is het ritnummer, in zwart met een witte rand, op een
-schijf in de kleur van de bestemming van de trein, met een zwarte ring. Een
+seconden. Het label is het ritnummer, in zwart met een witte rand, op een langwerpige marker in de kleur van de bestemming van de trein, met een zwarte ring. Een
 positie die ouder is dan 5 minuten wordt niet gebruikt. De feed heeft geen
 snelheid, dus een trein rijdt met de snelheid tussen zijn laatste twee
 posities. Brightline publiceert geen regel voor een vertraagde trein, dus een

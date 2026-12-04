@@ -19,7 +19,7 @@ sig, från sina egna publicerade data.
 > och länder. Saknas din? [Föreslå den](#hjälp-den-att-växa), eller lägg
 > till den själv: vi hjälper dig med det.
 
-**Status: 0.1.6, utgiven.** I Marknadsplatsens katalog ([installera den
+**Status: 0.1.7, utgiven.** I Marknadsplatsens katalog ([installera den
 nedan](#installera-den-steg-för-steg)).
 
 Originalarbete av StrausbergAutomationWorks. Inte knutet till, eller
@@ -325,8 +325,7 @@ Andra Live Track-moduler läggs i `entity_filter` på samma sätt: en regel
 
 * Varje tåg är en markör i järnvägens färger, märkt med tågnumret eller
   linjen. Amtraks tåg är stjärnor, VIA Rails bär lönnlövet, Irish Rails
-  InterCity-tåg är klöverblad, och vissa tåg är bilder (varje järnväg nedan
-  säger vilka).
+  InterCity-tåg är klöverblad, och vissa tåg är bilder (varje järnväg nedan säger vilka). Alla andra tåg är avlånga markörer med sin etikett.
 * På de flesta järnvägar byter färgerna plats med riktningen: en sort när
   tåget lämnar huvudorten, den andra på väg mot den.
 * En pil visar åt vilket håll tåget går. Ett tåg som står stilla behåller sin
@@ -512,9 +511,9 @@ ett tåg bara när det passerar signalpunkter med några minuters mellanrum, så
 varje tåg ritas från sin tidtabell och sin senaste försening, flyttat längs
 sin linje. Etiketten är tågnumret utan bokstav (A700 visas som 700). Ett
 InterCity-tåg är ett grönt klöverblad med orange kontur och nummer när det
-lämnar Dublin, färgerna ombytta på väg dit. Enterprise är en silverskiva med
+lämnar Dublin, färgerna ombytta på väg dit. Enterprise är en avlång silvermarkör med
 en röd yttre ring, ett magentafärgat band och ett magentafärgat nummer; på
-väg till Dublin är skivan magenta. Försenat från 10 minuter (National
+väg till Dublin är markören magenta. Försenat från 10 minuter (National
 Transport Authoritys regel), mycket försenat från 20.
 
 ### NS, Arriva och Keolis (Nederländerna)
@@ -525,8 +524,7 @@ båda förs vidare. Nästa uppehåll och förseningen kommer från OVapis tidtab
 spåret är NS egen karta över sina linjer, nerladdad en gång om dagen. Från 13
 december 2026 är etiketten tågets linje (IC19, RS22), och tågnumret står i
 rutan som visas när du pekar; varje tåg har sin linjes färg från NS
-linjekarta, med en ring efter nyansen, Intercity- och RE-tåg avlånga, RS-tåg
-runda. Ett tåg utan linje behåller sitt nummer: NS tåg gula med en ring i
+linjekarta, med en ring efter nyansen, alla tåg avlånga. Ett tåg utan linje behåller sitt nummer: NS tåg gula med en ring i
 NS-blått, Arrivas och Keolis tåg med kartkortets eget utseende. Försenat från
 3 minuter (NS egen definition), mycket försenat från 10.
 
@@ -617,7 +615,7 @@ eller tre dagar samtidigt, så varje tur är sin egen markör.
 ### Brightline (USA)
 
 Från Brightlines eget flöde, en ny position ungefär var 60:e sekund.
-Etiketten är turnumret, i svart med vit kontur, på en skiva i färgen för
+Etiketten är turnumret, i svart med vit kontur, på en avlång markör i färgen för
 tågets destination, med en svart ring. En position äldre än 5 minuter
 används inte. Flödet har ingen hastighet, så ett tåg rör sig i hastigheten
 mellan sina två senaste positioner. Brightline publicerar ingen regel för ett

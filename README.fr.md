@@ -21,7 +21,7 @@ ses propres données publiées.
 > [Proposez-la](#aidez-le-à-grandir), ou ajoutez-la vous-même : nous vous
 > aiderons à le faire.
 
-**État : 0.1.6, publié.** Dans le catalogue du Marketplace ([l'installer
+**État : 0.1.7, publié.** Dans le catalogue du Marketplace ([l'installer
 ci-dessous](#linstaller-étape-par-étape)).
 
 Travail original de StrausbergAutomationWorks. Ni affilié à, ni approuvé par
@@ -333,8 +333,7 @@ règle `- domain: geo_location` de plus pour chaque source.
 * Chaque train est un marqueur aux couleurs de sa compagnie, avec son numéro
   ou sa ligne. Les trains d'Amtrak sont des étoiles, ceux de VIA Rail portent
   la feuille d'érable, les trains InterCity d'Irish Rail sont des trèfles, et
-  certains trains sont des images (chaque compagnie ci-dessous dit
-  lesquels).
+  certains trains sont des images (chaque compagnie ci-dessous dit lesquels). Tous les autres trains sont des marqueurs allongés portant leur étiquette.
 * Sur la plupart des compagnies, les couleurs s'inversent avec le sens : l'un
   en quittant la ville principale, l'autre en allant vers elle.
 * Une flèche montre le sens de marche. Un train à l'arrêt garde son dernier
@@ -528,9 +527,9 @@ points de signalisation espacés de quelques minutes, donc chaque train est
 dessiné d'après son horaire et son dernier retard, avancé sur son itinéraire.
 L'étiquette est le numéro du train sans sa lettre (A700 affiche 700). Un train
 InterCity est un trèfle vert avec un contour et un numéro orange en quittant
-Dublin, les couleurs inversées en y allant. L'Enterprise est un disque argenté
+Dublin, les couleurs inversées en y allant. L'Enterprise est un marqueur allongé argenté
 avec un anneau extérieur rouge, une bande magenta et un numéro magenta ; en
-allant vers Dublin, le disque est magenta. En retard à partir de 10 minutes
+allant vers Dublin, le marqueur est magenta. En retard à partir de 10 minutes
 (la règle de la National Transport Authority), très en retard à partir de 20.
 
 ### NS, Arriva et Keolis (Pays-Bas)
@@ -542,8 +541,7 @@ viennent de l'horaire d'OVapi ; les voies sont la carte des lignes de NS,
 téléchargée une fois par jour. À partir du 13 décembre 2026, l'étiquette est
 la ligne du train (IC19, RS22) et le numéro du train figure dans l'encadré au
 survol ; chaque train prend la couleur de sa ligne sur la carte des lignes de
-NS, avec un anneau selon la teinte, les Intercity et RE allongés, les RS
-ronds. Un train sans ligne garde son numéro : ceux de NS jaunes avec un anneau
+NS, avec un anneau selon la teinte, tous allongés. Un train sans ligne garde son numéro : ceux de NS jaunes avec un anneau
 bleu NS, ceux d'Arriva et de Keolis avec l'apparence par défaut de la carte.
 En retard à partir de 3 minutes (la définition propre de NS), très en retard à
 partir de 10.
@@ -641,8 +639,7 @@ est son propre marqueur.
 ### Brightline (États-Unis)
 
 D'après le flux de Brightline, une nouvelle position environ toutes les
-60 secondes. L'étiquette est le numéro du trajet, en noir bordé de blanc, sur
-un disque à la couleur de la destination du train, avec un anneau noir. Une
+60 secondes. L'étiquette est le numéro du trajet, en noir bordé de blanc, sur un marqueur allongé à la couleur de la destination du train, avec un anneau noir. Une
 position de plus de 5 minutes n'est pas utilisée. Le flux n'a pas de vitesse,
 donc un train avance à la vitesse entre ses deux dernières positions.
 Brightline ne publie aucune règle pour un train en retard, donc un train est

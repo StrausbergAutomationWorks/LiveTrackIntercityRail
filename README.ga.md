@@ -20,7 +20,7 @@ foilsithe féin.
 > iarnród agus tíortha leis. An bhfuil d'iarnród féin in easnamh?
 > [Mol é](#cuidigh-leis-fás), nó cuir leis tú féin é: cuideoimid leat.
 
-**Stádas: 0.1.6, eisithe.** I gcatalóg an Mhargaidh ([suiteáil thíos
+**Stádas: 0.1.7, eisithe.** I gcatalóg an Mhargaidh ([suiteáil thíos
 é](#suiteáil-é-céim-ar-chéim)).
 
 Saothar bunaidh le StrausbergAutomationWorks. Níl baint aige le, ná formhuiniú
@@ -334,7 +334,7 @@ Téann modúil eile Live Track in `entity_filter` ar an mbealach céanna: riail
 * Is marcóir i ndathanna a hiarnróid gach traein, lipéadaithe lena huimhir nó
   lena líne. Is réaltaí iad traenacha Amtrak, tá an duilleog mhailpe ar
   thraenacha VIA Rail, is seamróga iad traenacha InterCity Irish Rail, agus is
-  pictiúir iad roinnt traenacha (deir gach iarnród thíos cé acu).
+  pictiúir iad roinnt traenacha (deir gach iarnród thíos cé acu). Is marcóirí fadchruthacha iad na traenacha eile go léir, lena lipéad.
 * Ar fhormhór na n-iarnród malartaíonn na dathanna leis an treo: dath amháin ag
   fágáil na príomhchathrach, an dath eile ag dul i dtreo uirthi.
 * Taispeánann saighead an treo ina dtaistealaíonn an traein. Coinníonn traein
@@ -521,9 +521,9 @@ thar phointí comharthaíochta atá cúpla nóiméad óna chéile, mar sin tarra
 gach traein óna hamchlár agus óna moill is déanaí, bogtha feadh a bealaigh. Is é
 uimhir na traenach gan a litir an lipéad (taispeántar A700 mar 700). Is seamróg
 ghlas í traein InterCity le himlíne agus uimhir oráiste ag fágáil Bhaile Átha
-Cliath, na dathanna malartaithe ag dul ann. Is diosca airgid í an Enterprise le
+Cliath, na dathanna malartaithe ag dul ann. Is marcóir fadchruthach airgid í an Enterprise le
 fáinne seachtrach dearg, banda maigeanta agus uimhir mhaigeanta; ag dul go
-Baile Átha Cliath tá an diosca maigeanta. Déanach ó 10 nóiméad (riail an
+Baile Átha Cliath tá an marcóir maigeanta. Déanach ó 10 nóiméad (riail an
 Údaráis Náisiúnta Iompair), an-déanach ó 20.
 
 ### NS, Arriva agus Keolis (An Ísiltír)
@@ -534,8 +534,7 @@ cheann ar aghaidh. Tagann an chéad stad eile agus an mhoill ó amchlár OVapi; 
 é an rian léarscáil NS féin dá línte, íoslódáilte uair sa lá. Ón 13 Nollaig
 2026 is é líne na traenach an lipéad (IC19, RS22) agus tá uimhir na traenach sa
 bhosca a fheictear nuair a dhíríonn tú air; tá dath a líne ó léarscáil línte NS
-ar gach traein, le fáinne de réir an scátha, traenacha Intercity agus RE
-fadchruthach, traenacha RS cruinn. Coinníonn traein gan líne a huimhir:
+ar gach traein, le fáinne de réir an scátha, gach traein fadchruthach. Coinníonn traein gan líne a huimhir:
 traenacha NS buí le fáinne gorm NS, traenacha Arriva agus Keolis le cuma chárta
 na léarscáile féin. Déanach ó 3 nóiméad (sainmhíniú NS féin), an-déanach ó 10.
 
@@ -627,7 +626,7 @@ nó trí lá ag an am céanna, mar sin is marcóir dá chuid féin gach turas.
 ### Brightline (Stáit Aontaithe Mheiriceá)
 
 Ó fhotha Brightline féin, suíomh nua timpeall gach 60 soicind. Is é uimhir an
-turais an lipéad, dubh le himlíne bhán, ar dhiosca i ndath cheann scríbe na
+turais an lipéad, dubh le himlíne bhán, ar mharcóir fadchruthach i ndath cheann scríbe na
 traenach, le fáinne dubh. Ní úsáidtear suíomh atá níos sine ná 5 nóiméad. Níl
 luas san fhotha, mar sin gluaiseann traein ag an luas idir a dhá shuíomh
 dheireanacha. Ní fhoilsíonn Brightline aon riail do thraein dhéanach, mar sin

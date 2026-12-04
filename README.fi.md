@@ -19,7 +19,7 @@ lisätään erikseen, sen omista julkaistuista tiedoista.
 > Puuttuuko omasi? [Ehdota sitä](#auta-sitä-kasvamaan) tai lisää se itse:
 > autamme sinua.
 
-**Tila: 0.1.6, julkaistu.** Markkinapaikan luettelossa ([asenna se
+**Tila: 0.1.7, julkaistu.** Markkinapaikan luettelossa ([asenna se
 alempana](#asenna-se-vaihe-vaiheelta)).
 
 StrausbergAutomationWorksin alkuperäistä työtä. Ei sidoksissa seuraaviin eikä
@@ -327,7 +327,7 @@ yksi `- domain: geo_location` -sääntö lisää kutakin lähdettä kohden.
 * Jokainen juna on merkki rautatiensä väreissä, nimettynä junan numerolla tai
   linjalla. Amtrakin junat ovat tähtiä, VIA Railin junissa on vaahteranlehti,
   Irish Railin InterCity-junat ovat apilanlehtiä, ja jotkin junat ovat kuvia
-  (kukin rautatie alla kertoo, mitkä).
+  (kukin rautatie alla kertoo, mitkä). Kaikki muut junat ovat pitkulaisia merkkejä nimensä kanssa.
 * Useimmilla rautateillä värit vaihtuvat suunnan mukaan: yhdet päätaajamasta
   lähdettäessä, toiset sinne mentäessä.
 * Nuoli näyttää junan kulkusuunnan. Paikallaan seisova juna säilyttää
@@ -521,9 +521,9 @@ turvalaitekohtia, joten jokainen juna piirretään aikataulustaan ja
 viimeisimmästä myöhästymisestään, siirrettynä reittiään pitkin. Nimenä on
 junan numero ilman kirjainta (A700 näkyy 700). InterCity-juna on vihreä
 apilanlehti oranssilla ääriviivalla ja numerolla Dublinista lähdettäessä,
-värit vaihdettuina sinne mentäessä. Enterprise on hopeinen kiekko punaisella
+värit vaihdettuina sinne mentäessä. Enterprise on hopeinen pitkulainen merkki punaisella
 ulkorenkaalla, magentalla nauhalla ja magentalla numerolla; Dubliniin
-mentäessä kiekko on magenta. Myöhässä 10 minuutista alkaen (National
+mentäessä merkki on magenta. Myöhässä 10 minuutista alkaen (National
 Transport Authorityn sääntö), paljon myöhässä 20 minuutista.
 
 ### NS, Arriva ja Keolis (Alankomaat)
@@ -534,8 +534,7 @@ välitetään eteenpäin. Seuraava pysähdys ja myöhästyminen tulevat OVapin
 aikataulusta; raide on NS:n oma kartta linjoistaan, ladattuna kerran päivässä.
 13. joulukuuta 2026 alkaen nimenä on junan linja (IC19, RS22), ja junan numero
 näkyy osoitettaessa avautuvassa ruudussa; jokaisella junalla on linjansa väri
-NS:n linjakartasta sävyn mukaisella renkaalla, Intercity- ja RE-junat
-pitkulaisina, RS-junat pyöreinä. Juna ilman linjaa säilyttää numeronsa: NS:n
+NS:n linjakartasta sävyn mukaisella renkaalla, kaikki junat pitkulaisina. Juna ilman linjaa säilyttää numeronsa: NS:n
 junat keltaisina NS:n sinisellä renkaalla, Arrivan ja Keoliksen junat
 karttakortin omalla ulkoasulla. Myöhässä 3 minuutista alkaen (NS:n oma
 määritelmä), paljon myöhässä 10 minuutista.
@@ -632,8 +631,7 @@ tai kolmena päivänä yhtä aikaa, joten jokainen vuoro on oma merkkinsä.
 ### Brightline (Yhdysvallat)
 
 Brightlinen omasta syötteestä, uusi sijainti noin 60 sekunnin välein. Nimenä
-on vuoron numero, mustana valkoisella ääriviivalla, kiekossa junan määränpään
-värissä, mustalla renkaalla. Yli 5 minuuttia vanhaa sijaintia ei käytetä.
+on vuoron numero, mustana valkoisella ääriviivalla, pitkulaisessa merkissä junan määränpään värissä, mustalla renkaalla. Yli 5 minuuttia vanhaa sijaintia ei käytetä.
 Syötteessä ei ole nopeutta, joten juna liikkuu kahden viimeisen sijaintinsa
 välisellä nopeudella. Brightline ei julkaise sääntöä myöhässä olevalle
 junalle, joten juna on myöhässä 10 minuutista alkaen, paljon myöhässä 20

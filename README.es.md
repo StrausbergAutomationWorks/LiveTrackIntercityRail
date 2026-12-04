@@ -20,7 +20,7 @@ publicados.
 > ferrocarriles y países. ¿Falta el tuyo? [Sugiérelo](#ayúdanos-a-hacerlo-crecer),
 > o añádelo tú mismo: te ayudaremos a hacerlo.
 
-**Estado: 0.1.6, publicado.** En el catálogo del Marketplace ([instálalo más
+**Estado: 0.1.7, publicado.** En el catálogo del Marketplace ([instálalo más
 abajo](#instalación-paso-a-paso)).
 
 Obra original de StrausbergAutomationWorks. Sin relación con, ni respaldo de,
@@ -326,7 +326,7 @@ regla `- domain: geo_location` más por cada fuente.
 * Cada tren es un marcador en los colores de su ferrocarril, con su número de
   tren o su línea como etiqueta. Los trenes de Amtrak son estrellas, los de
   VIA Rail llevan la hoja de arce, los InterCity de Irish Rail son tréboles, y
-  algunos trenes son dibujos (cada ferrocarril más abajo dice cuáles).
+  algunos trenes son dibujos (cada ferrocarril más abajo dice cuáles). Todos los demás trenes son marcadores alargados con su etiqueta.
 * En la mayoría de los ferrocarriles los colores se intercambian con el
   sentido: de una forma al salir de la ciudad principal, de la otra al ir
   hacia ella.
@@ -520,9 +520,9 @@ señalización separados por unos minutos, así que cada tren se dibuja a partir
 de su horario y su último retraso, movido a lo largo de su ruta. La etiqueta
 es el número de tren sin su letra (A700 muestra 700). Un tren InterCity es un
 trébol verde con contorno y número naranjas al salir de Dublín, con los
-colores intercambiados al ir hacia ella. El Enterprise es un disco plateado
+colores intercambiados al ir hacia ella. El Enterprise es un marcador alargado plateado
 con un anillo exterior rojo, una banda magenta y un número magenta; hacia
-Dublín el disco es magenta. Con retraso desde 10 minutos (la regla de la
+Dublín el marcador es magenta. Con retraso desde 10 minutos (la regla de la
 National Transport Authority), con mucho retraso desde 20.
 
 ### NS, Arriva y Keolis (Países Bajos)
@@ -534,7 +534,7 @@ horario de OVapi; la vía es el propio mapa de NS de sus líneas, descargado una
 vez al día. Desde el 13 de diciembre de 2026 la etiqueta es la línea del tren
 (IC19, RS22) y el número de tren está en el recuadro emergente; cada tren
 lleva el color de su línea del mapa de líneas de NS, con un anillo según el
-tono, los Intercity y RE alargados y los RS redondos. Un tren sin línea
+tono, todos alargados. Un tren sin línea
 conserva su número: los de NS amarillos con un anillo azul NS, los de Arriva y
 Keolis con el aspecto propio de la tarjeta de mapa. Con retraso desde 3
 minutos (la propia definición de NS), con mucho retraso desde 10.
@@ -632,7 +632,7 @@ propio marcador.
 
 Del propio canal de Brightline, una nueva posición más o menos cada 60
 segundos. La etiqueta es el número de viaje, en negro con contorno blanco,
-sobre un disco del color del destino del tren, con un anillo negro. Una
+sobre un marcador alargado del color del destino del tren, con un anillo negro. Una
 posición de más de 5 minutos no se usa. El canal no tiene velocidad, así que
 un tren avanza a la velocidad entre sus dos últimas posiciones. Brightline no
 publica ninguna regla para un tren con retraso, así que un tren va con retraso
