@@ -515,6 +515,15 @@ no line keeps its number: NS's trains yellow with an NS blue ring, Arriva's
 and Keolis's in the map card's own look. Late from 3 minutes (NS's own
 definition), very late from 10.
 
+Until then NS's trains stay yellow with their number, and the hover box shows
+the line each will run on ("Intercity 3524 (IC31 from 13 Dec)"); for a year
+after the change it shows the 2026 train series its line took over ("IC31 3124
+(was series 3500)"). NS renumbered whole services for 2027, so a line's number
+is not always its old series: series 3500 (Dordrecht–Venlo) becomes IC31. The
+key lists every NS line, its colour and the series it replaces:
+
+![NS lines from 13 December 2026, their colours and the 2026 train series they replace](docs/nl_lines_2027.svg)
+
 ### Vy, Go-Ahead Norge and SJ Nord (Norway)
 
 From Entur, each railroad its own entry. The label is the line code (F4,

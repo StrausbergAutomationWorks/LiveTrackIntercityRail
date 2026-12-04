@@ -552,6 +552,17 @@ Nummer: die Züge von NS gelb mit einem NS-blauen Ring, die von Arriva und
 Keolis im eigenen Aussehen der Kartenkarte. Verspätet ab 3 Minuten (die eigene
 Definition von NS), stark verspätet ab 10.
 
+Bis dahin bleiben die Züge von NS gelb mit ihrer Nummer, und das Feld, das
+beim Darüberfahren erscheint, zeigt die Linie, auf der jeder Zug fahren wird
+("Intercity 3524 (IC31 from 13 Dec)"); ein Jahr lang nach der Umstellung zeigt
+es die Zugserie von 2026, die seine Linie übernommen hat ("IC31 3124 (was
+series 3500)"). NS hat für 2027 ganze Verbindungen umnummeriert, die Nummer
+einer Linie ist also nicht immer ihre alte Serie: Serie 3500 (Dordrecht–Venlo)
+wird IC31. Die Übersicht zeigt jede Linie von NS, ihre Farbe und die Serie,
+die sie ersetzt:
+
+![Linien von NS ab dem 13. Dezember 2026, ihre Farben und die Zugserien von 2026, die sie ersetzen](docs/nl_lines_2027.svg)
+
 ### Vy, Go-Ahead Norge und SJ Nord (Norwegen)
 
 Aus Entur, jede Bahn mit ihrem eigenen Eintrag. Die Beschriftung ist der

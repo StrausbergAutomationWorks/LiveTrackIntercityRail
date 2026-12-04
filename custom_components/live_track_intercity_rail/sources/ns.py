@@ -26,6 +26,9 @@ the delay last known, is at most 60 s past); a delay only when OVapi's updates c
 HOVER: "<product> <number> · <first>–<last>", e.g. "Intercity 1126 · Eindhoven Centraal–Den Haag Centraal"; a regional
 train's product is its brand and line, e.g. "Blauwnet RS20 8038 · Emmen–Zwolle". From 13 December 2026 OVapi names
 NS's line numbers, so NS's product is the line too: "IC28 28485 · ..." (the first, seen 2026-11-28).
+THE NOTE (saw-livetrack 0.2.45, 2026-12-04): an NS train's `line_note` follows its number in brackets, before 13
+December the line that will run its service ("Intercity 3524 (IC31 from 13 Dec) · Dordrecht–Venlo"), after it
+the 2026 series its line took over ("IC31 3124 (was series 3500) · ...").
 
 THE LINE FOR THE LOOK: the timetable's route name rides in the record-only `route_code`, from which the operator's
 styling takes the label and the look (operators/ns.py, saw_livetrack.ns.train_look).
@@ -97,6 +100,8 @@ def hover(train: Mapping[str, Any], names: Mapping[str, str]) -> str | None:
     else:
         product = train.get("route_name") or ""
     head = f"{product} {train['number']}".strip()
+    if train.get("line_note"):
+        head += f" ({train['line_note']})"
     return f"{head} · {first}–{last}"
 
 
@@ -163,6 +168,8 @@ class NsRealtime:
                 extra["brand"] = tr["brand"]
             if tr.get("route_name"):
                 extra["route_code"] = tr["route_name"]
+            if tr.get("lines_live") is not None:
+                extra["lines_live"] = tr["lines_live"]
             name = hover(tr, names)
             if name:
                 extra["line_name"] = name

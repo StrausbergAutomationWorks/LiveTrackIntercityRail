@@ -341,6 +341,61 @@ class Look(unittest.TestCase):
         self.assertNotIn("route_code", a)
 
 
+
+class Switch(unittest.TestCase):
+    """saw-livetrack 0.2.45 (2026-12-04): before 13 December 2026 on the Dutch calendar every train keeps the look
+    on the box until then; the hover carries the coming line, after the switch the 2026 series."""
+
+    def test_lines_live_rides_record_only(self):
+        snap = src.NsRealtime().parse([train(lines_live=False)], NOW, geo())
+        self.assertIs(snap.extras["1126-11"]["lines_live"], False)
+        self.assertIn("lines_live", base.RECORD_ONLY_KEYS)
+        self.assertIn("lines_live", base.EXTRA_KEYS)
+        t = {"number": "703670", "type": "IC", "lat": 52.0, "lon": 5.0, "observed_at": NOW - 30, "operator": "ns"}
+        self.assertNotIn("lines_live", src.NsRealtime().parse([t], NOW, geo()).extras["703670"])
+
+    def test_before_the_switch_every_train_keeps_its_look(self):
+        old = dict(lib.LEGACY_LOOK)
+        for rec in ({"train": "1126", "route_code": "Intercity", "lines_live": False},
+                    {"train": "28485", "route_code": "IC28", "lines_live": False},
+                    {"train": "703670", "lines_live": False}):
+            self.assertEqual(operators.OPERATORS["ns"].marker_keys(rec), dict(old, marker_label=rec["train"]))
+        for op_id in ("arriva", "keolis"):
+            self.assertEqual(operators.OPERATORS[op_id].marker_keys(
+                {"train": "8038", "route_code": "RS20", "brand": "Blauwnet", "lines_live": False}),
+                {"marker_label": "8038"})
+
+    def test_from_the_switch_the_line(self):
+        k = operators.OPERATORS["ns"].marker_keys({"train": "3124", "route_code": "IC31", "lines_live": True})
+        self.assertEqual(k, dict(lib.line_look("NS", "IC31"), marker_label="IC31"))
+
+    def test_the_note_follows_the_number(self):
+        snap = src.NsRealtime().parse([train(line_note="IC35 from 13 Dec")], NOW, geo())
+        self.assertEqual(snap.extras["1126-11"]["line_name"],
+                         "Intercity 1126 (IC35 from 13 Dec) \u00b7 Eindhoven Centraal\u2013Den Haag Centraal")
+        snap = src.NsRealtime().parse([train(route_name="IC35", line_note="was series 1100")], NOW, geo())
+        self.assertTrue(snap.extras["1126-11"]["line_name"].startswith("IC35 1126 (was series 1100) \u00b7 "))
+
+    def test_through_the_coordinator_before_the_switch(self):
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp, True)
+        hass = _ha_stub.Hass(tmp)
+        entry = types.SimpleNamespace(data={"operator": "ns", "api_key": "k" * 32}, options={}, domain=const.DOMAIN,
+                                      async_create_background_task=lambda h, coro, name: coro.close())
+        c = coordinator.IntercityRailCoordinator(hass, entry, operators.OPERATORS["ns"])
+        self.addCleanup(c.async_release)
+        self.addCleanup(setattr, src, "read", src.read)
+        src.read = lambda *a: ([train(observed_at=time.time() - 3, lines_live=False,
+                                      line_note="IC35 from 13 Dec")], "nsv1:x")
+        rec = run(c._async_update_data())["vehicles"]["1126-11"]
+        a = attributes.to_attributes(rec, "ns")
+        self.assertEqual((a["marker_label"], a["marker_color"], a["marker_label_outline_color"]),
+                         ("1126", "#FFC917", "none"))
+        self.assertNotIn("marker_shape", a)
+        self.assertTrue(a["line_name"].startswith("Intercity 1126 (IC35 from 13 Dec) \u00b7 "))
+        self.assertNotIn("lines_live", a)
+
+
 class KeyForm(unittest.TestCase):
     def setUp(self):
         self.check = src.check_key

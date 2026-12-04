@@ -16,7 +16,9 @@ on owner and line (NS's IC23 pink, Blauwnet's IC23 red-orange), a ring by shade,
 pill for IC, ICD and RE lines (06_MAP_CONTRACT.md D4a-pill) and a disc for S, RS and RB. The train number moves to the
 hover. A train the table does not name: `ns` NS's yellow #FFC917 pill with its blue #003082 ring and the train number;
 Arriva's and Keolis's the card's own look and the number. The line rides in the record-only `route_code`
-(sources/ns.py); the dashboard draws these pills 28 px tall in a rule of their own.
+(sources/ns.py); the dashboard draws these pills 28 px tall in a rule of their own. THE SWITCH (saw-livetrack 0.2.45):
+before 13 December 2026 on the Dutch calendar every train keeps the look it had until then (NS's yellow disc and its
+number; Arriva's and Keolis's the card's), so this ships before the day and switches itself at midnight there.
 
 15 s POLL: NS's positions change every ~10 s (NS note 4.5); the client reads the feed at most once per 9 s for every
 consumer, inside NS's documented 300 requests per 5 minutes.
@@ -47,7 +49,7 @@ def looks_for(train_type: str) -> Callable[[Mapping[str, Any]], dict[str, Any]]:
     def ns_look(rec: Mapping[str, Any]) -> dict[str, Any]:
         # No train number: no marker_label here, so Fleet's stands (train_look labels only with a line or a number).
         return _ns.train_look({"number": rec.get("train"), "type": train_type, "route_name": rec.get("route_code"),
-                               "brand": rec.get("brand")})
+                               "brand": rec.get("brand"), "lines_live": rec.get("lines_live")})
 
     return ns_look
 

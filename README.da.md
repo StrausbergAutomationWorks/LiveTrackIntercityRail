@@ -523,6 +523,16 @@ beholder sit nummer: NS' tog gule med en NS-blå ring, Arrivas og Keolis' tog
 med kortkortets eget udseende. Forsinket fra 3 minutter (NS' egen definition),
 meget forsinket fra 10.
 
+Indtil da forbliver NS' tog gule med deres nummer, og feltet, der vises, når
+du peger, viser den linje, hvert tog skal køre på ("Intercity 3524 (IC31 from
+13 Dec)"); i et år efter skiftet viser det den togserie fra 2026, som linjen
+har overtaget ("IC31 3124 (was series 3500)"). NS har omnummereret hele
+forbindelser til 2027, så en linjes nummer er ikke altid dens gamle serie:
+serie 3500 (Dordrecht–Venlo) bliver IC31. Oversigten viser alle NS' linjer,
+deres farve og den serie, de afløser:
+
+![NS' linjer fra 13. december 2026, deres farver og de togserier fra 2026, de afløser](docs/nl_lines_2027.svg)
+
 ### Vy, Go-Ahead Norge og SJ Nord (Norge)
 
 Fra Entur, hver jernbane sin egen post. Etiketten er linjekoden (F4, RE10,

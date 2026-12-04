@@ -41,11 +41,13 @@ from saw_livetrack.gtfs.realtime import Obs  # noqa: F401  (re-exported)
 # observed_at is the poll that first saw the position, the source giving none. `brand` (NS's regional trains): the
 # brand a company runs the train under, for the operator's look only. `service_direction` (Journey Beyond, Intercity
 # SSOT 8.13): "out" or "back", the run's direction as Journey Beyond lists it, for the operator's picture only.
+# `lines_live` (NS, Arriva, Keolis; Intercity SSOT section 17): the Netherlands' calendar day is on or after 13 December
+# 2026, so the line look applies; before it the look on the box until then (saw_livetrack.ns, THE SWITCH).
 EXTRA_KEYS = ("line_name", "speed_kmh", "heading_octant", "destination", "marker_status",
               "departure_date", "santa_express", "stalled", "route_code", "route_color", "toward_hub",
-              "service_family", "trip_km", "observed_at_source", "brand", "service_direction")
+              "service_family", "trip_km", "observed_at_source", "brand", "service_direction", "lines_live")
 RECORD_ONLY_KEYS = ("destination", "departure_date", "santa_express", "route_code", "route_color",
-                    "toward_hub", "service_family", "trip_km", "brand", "service_direction")
+                    "toward_hub", "service_family", "trip_km", "brand", "service_direction", "lines_live")
 # In an adapter's extras only, never copied to the record (not in EXTRA_KEYS):
 # the speed a HELD fix was reported with, for the along-route estimate
 # (projection.py). VIA holds a train's last fix while it has no position. Its presence

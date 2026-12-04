@@ -539,6 +539,17 @@ fadchruthach, traenacha RS cruinn. Coinníonn traein gan líne a huimhir:
 traenacha NS buí le fáinne gorm NS, traenacha Arriva agus Keolis le cuma chárta
 na léarscáile féin. Déanach ó 3 nóiméad (sainmhíniú NS féin), an-déanach ó 10.
 
+Go dtí sin fanann traenacha NS buí lena n-uimhir, agus taispeánann an bosca a
+fheictear nuair a dhíríonn tú air an líne a rithfidh gach traein uirthi
+("Intercity 3524 (IC31 from 13 Dec)"); ar feadh bliana tar éis an athraithe
+taispeánann sé sraith traenacha 2026 a bhfuil a seirbhís ag a líne anois
+("IC31 3124 (was series 3500)"). D'athuimhrigh NS seirbhísí iomlána do 2027,
+mar sin ní hé uimhir líne a sean-sraith i gcónaí: déantar IC31 de shraith 3500
+(Dordrecht–Venlo). Taispeánann an eochair gach líne NS, a dath agus sraith
+2026 a seirbhíse:
+
+![Línte NS ón 13 Nollaig 2026, a ndathanna agus sraitheanna traenacha 2026 a seirbhísí](docs/nl_lines_2027.svg)
+
 ### Vy, Go-Ahead Norge agus SJ Nord (An Iorua)
 
 Ó Entur, gach iarnród ina iontráil féin. Is é cód na líne an lipéad (F4, RE10,

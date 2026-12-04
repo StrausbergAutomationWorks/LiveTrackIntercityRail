@@ -530,6 +530,16 @@ runda. Ett tåg utan linje behåller sitt nummer: NS tåg gula med en ring i
 NS-blått, Arrivas och Keolis tåg med kartkortets eget utseende. Försenat från
 3 minuter (NS egen definition), mycket försenat från 10.
 
+Fram till dess förblir NS tåg gula med sitt nummer, och rutan som visas när du
+pekar visar linjen varje tåg kommer att gå på ("Intercity 3524 (IC31 from 13
+Dec)"); i ett år efter bytet visar den tågserien från 2026 som linjen har
+tagit över ("IC31 3124 (was series 3500)"). NS har numrerat om hela
+förbindelser inför 2027, så en linjes nummer är inte alltid dess gamla serie:
+serie 3500 (Dordrecht–Venlo) blir IC31. Översikten visar varje NS-linje, dess
+färg och serien den ersätter:
+
+![NS linjer från 13 december 2026, deras färger och de tågserier från 2026 som de ersätter](docs/nl_lines_2027.svg)
+
 ### Vy, Go-Ahead Norge och SJ Nord (Norge)
 
 Från Entur, varje järnväg sin egen post. Etiketten är linjekoden (F4, RE10,

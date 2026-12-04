@@ -548,6 +548,16 @@ bleu NS, ceux d'Arriva et de Keolis avec l'apparence par défaut de la carte.
 En retard à partir de 3 minutes (la définition propre de NS), très en retard à
 partir de 10.
 
+D'ici là, les trains de NS restent jaunes avec leur numéro, et l'encadré au
+survol indique la ligne sur laquelle chacun circulera ("Intercity 3524 (IC31
+from 13 Dec)") ; pendant un an après le changement, il indique la série de
+trains de 2026 que sa ligne a reprise ("IC31 3124 (was series 3500)"). NS a
+renuméroté des dessertes entières pour 2027 : le numéro d'une ligne n'est donc
+pas toujours son ancienne série, la série 3500 (Dordrecht–Venlo) devient IC31.
+La légende donne chaque ligne de NS, sa couleur et la série qu'elle remplace :
+
+![Lignes de NS à partir du 13 décembre 2026, leurs couleurs et les séries de trains de 2026 qu'elles remplacent](docs/nl_lines_2027.svg)
+
 ### Vy, Go-Ahead Norge et SJ Nord (Norvège)
 
 D'après Entur, chaque compagnie dans sa propre entrée. L'étiquette est le code

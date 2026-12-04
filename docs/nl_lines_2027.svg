@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1135" viewBox="0 0 1080 1135" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="1080" height="1135" fill="#FFFFFF"/>
+<text x="20" y="34" font-size="22" font-weight="700" fill="#003082">NS · 13-12-2026</text>
+<text x="20" y="58" font-size="14" fill="#444">IC / ICD / S ← 2026</text>
+<rect x="20" y="74" width="43.2" height="22" rx="11.0" fill="#A70D17" stroke="#8C8C8C" stroke-width="3"/><text x="41.6" y="89.2" font-size="12" font-weight="700" text-anchor="middle" fill="#FFFFFF">IC5</text>
+<text x="90" y="90" font-size="13" fill="#222">← 500</text>
+<text x="230" y="90" font-size="13" fill="#444">Den Haag Centraal – Groningen</text>
+<rect x="20" y="103" width="43.2" height="22" rx="11.0" fill="#A70D17" stroke="#8C8C8C" stroke-width="3"/><text x="41.6" y="118.2" font-size="12" font-weight="700" text-anchor="middle" fill="#FFFFFF">IC6</text>
+<text x="90" y="119" font-size="13" fill="#222">← 600</text>
+<text x="230" y="119" font-size="13" fill="#444">Den Haag Centraal – Leeuwarden</text>
+<rect x="20" y="132" width="51.6" height="22" rx="11.0" fill="#ED1064" stroke="#000000" stroke-width="1.5"/><rect x="22.00" y="134.00" width="47.60" height="18.00" rx="9.00" fill="none" stroke="#FFFFFF" stroke-width="2.5"/><text x="45.8" y="147.2" font-size="12" font-weight="700" text-anchor="middle" fill="#FFFFFF">ICD7</text>
+<text x="90" y="148" font-size="13" fill="#222">← —</text>
+<text x="230" y="148" font-size="13" fill="#444">Rotterdam Centraal – Groningen</text>
+<rect x="20" y="161" width="43.2" height="22" rx="11.0" fill="#ED1064" stroke="#000000" stroke-width="1.5"/><rect x="22.00" y="163.00" width="39.20" height="18.00" rx="9.00" fill="none" stroke="#FFFFFF" stroke-width="2.5"/><text x="41.6" y="176.2" font-size="12" font-weight="700" text-anchor="middle" fill="#FFFFFF">IC8</text>
+<text x="90" y="177" font-size="13" fill="#222">← 800</text>
+<text x="230" y="177" font-size="13" fill="#444">Schiphol Airport – Leeuwarden</text>
+<rect x="20" y="190" width="43.2" height="22" rx="11.0" fill="#ED1064" stroke="#000000" stroke-width="1.5"/><rect x="22.00" y="192.00" width="39.20" height="18.00" rx="9.00" fill="none" stroke="#FFFFFF" stroke-width="2.5"/><text x="41.6" y="205.2" font-size="12" font-weight="700" text-anchor="middle" fill="#FFFFFF">IC9</text>
+<text x="90" y="206" font-size="13" fill="#222">← 900</text>
+<text x="230" y="206" font-size="13" fill="#444">Schiphol Airport – Amersfoort Schothorst</text>
+<rect x="20" y="219" width="51.6" height="22" rx="11.0" fill="#A70D17" stroke="#8C8C8C" stroke-width="3"/><text x="45.8" y="234.2" font-size="12" font-weight="700" text-anchor="middle" fill="#FFFFFF">IC15</text>
+<text x="90" y="235" font-size="13" fill="#222">← 1700</text>
+<text x="230" y="235" font-size="13" fill="#444">Den Haag Centraal – Enschede</text>
+<rect x="20" y="248" width="51.6" height="22" rx="11.0" fill="#ED1064" stroke="#000000" stroke-width="1.5"/><rect x="22.00" y="250.00" width="47.60" height="18.00" rx="9.00" fill="none" stroke="#FFFFFF" stroke-width="2.5"/><text x="45.8" y="263.2" font-size="12" font-weight="700" text-anchor="middle" fill="#FFFFFF">IC17</text>
+<text x="90" y="264" font-size="13" fill="#222">← 700</text>
+<text x="230" y="264" font-size="13" fill="#444">Schiphol Airport – Groningen</text>
+<rect x="20" y="277" width="60.0" height="22" rx="11.0" fill="#ED1064" stroke="#000000" stroke-width="1.5"/><rect x="22.00" y="279.00" width="56.00" height="18.00" rx="9.00" fill="none" stroke="#FFFFFF" stroke-width="2.5"/><text x="50.0" y="292.2" font-size="12" font-weight="700" text-anchor="middle" fill="#FFFFFF">ICD18</text>
+<text x="90" y="293" font-size="13" fill="#222">← 1800</text>
+<text x="230" y="293" font-size="13" fill="#444">Breda – Amersfoort Schothorst</text>
+<rect x="20" y="306" width="51.6" height="22" rx="11.0" fill="#ED1064" stroke="#000000" stroke-width="1.5"/><rect x="22.00" y="308.00" width="47.60" height="18.00" rx="9.00" fill="none" stroke="#FFFFFF" stroke-width="2.5"/><text x="45.8" y="321.2" font-size="12" font-weight="700" text-anchor="middle" fill="#FFFFFF">IC19</text>
+<text x="90" y="322" font-size="13" fill="#222">← 1500</text>
+<text x="230" y="322" font-size="13" fill="#444">Amsterdam Centraal – Deventer</text>
+<rect x="20" y="335" width="51.6" height="22" rx="11.0" fill="#0B917C" stroke="#000000" stroke-width="1.5"/><rect x="22.00" y="337.00" width="47.60" height="18.00" rx="9.00" fill="none" stroke="#FFFFFF" stroke-width="2.5"/><text x="45.8" y="350.2" font-size="12" font-weight="700" text-anchor="middle" fill="#FFFFFF">IC20</text>
+<text x="90" y="351" font-size="13" fill="#222">← 2100</text>
+<text x="230" y="351" font-size="13" fill="#444">Amsterdam Centraal – Den Haag Centraal</text>
+<rect x="20" y="364" width="51.6" height="22" rx="11.0" fill="#0B917C" stroke="#000000" stroke-width="1.5"/><rect x="22.00" y="366.00" width="47.60" height="18.00" rx="9.00" fill="none" stroke="#FFFFFF" stroke-width="2.5"/><text x="45.8" y="379.2" font-size="12" font-weight="700" text-anchor="middle" fill="#FFFFFF">IC21</text>
+<text x="90" y="380" font-size="13" fill="#222">← 2300</text>
+<text x="230" y="380" font-size="13" fill="#444">Amsterdam Centraal – Vlissingen</text>
+<rect x="20" y="393" width="51.6" height="22" rx="11.0" fill="#0B917C" stroke="#000000" stroke-width="1.5"/><rect x="22.00" y="395.00" width="47.60" height="18.00" rx="9.00" fill="none" stroke="#FFFFFF" stroke-width="2.5"/><text x="45.8" y="408.2" font-size="12" font-weight="700" text-anchor="middle" fill="#FFFFFF">IC22</text>
+<text x="90" y="409" font-size="13" fill="#222">← 2200</text>
+<text x="230" y="409" font-size="13" fill="#444">Amsterdam Centraal – Vlissingen</text>
+<rect x="20" y="422" width="51.6" height="22" rx="11.0" fill="#ED1064" stroke="#000000" stroke-width="1.5"/><rect x="22.00" y="424.00" width="47.60" height="18.00" rx="9.00" fill="none" stroke="#FFFFFF" stroke-width="2.5"/><text x="45.8" y="437.2" font-size="12" font-weight="700" text-anchor="middle" fill="#FFFFFF">IC23</text>
+<text x="90" y="438" font-size="13" fill="#222">← 2600</text>
+<text x="230" y="438" font-size="13" fill="#444">Amsterdam Centraal – Almere Centrum</text>
+<rect x="20" y="451" width="51.6" height="22" rx="11.0" fill="#A70D17" stroke="#8C8C8C" stroke-width="3"/><text x="45.8" y="466.2" font-size="12" font-weight="700" text-anchor="middle" fill="#FFFFFF">IC25</text>
+<text x="90" y="467" font-size="13" fill="#222">← 2000/2800</text>
+<text x="230" y="467" font-size="13" fill="#444">Rotterdam Centraal – Utrecht Centraal</text>
+<rect x="20" y="480" width="51.6" height="22" rx="11.0" fill="#0067B3" stroke="#000000" stroke-width="1.5"/><rect x="22.00" y="482.00" width="47.60" height="18.00" rx="9.00" fill="none" stroke="#FFFFFF" stroke-width="2.5"/><text x="45.8" y="495.2" font-size="12" font-weight="700" text-anchor="middle" fill="#FFFFFF">IC27</text>
+<text x="90" y="496" font-size="13" fill="#222">← 2700</text>
+<text x="230" y="496" font-size="13" fill="#444">Alkmaar – Maastricht</text>
+<rect x="20" y="509" width="51.6" height="22" rx="11.0" fill="#0067B3" stroke="#000000" stroke-width="1.5"/><rect x="22.00" y="511.00" width="47.60" height="18.00" rx="9.00" fill="none" stroke="#FFFFFF" stroke-width="2.5"/><text x="45.8" y="524.2" font-size="12" font-weight="700" text-anchor="middle" fill="#FFFFFF">IC28</text>
+<text x="90" y="525" font-size="13" fill="#222">← 3000</text>
+<text x="230" y="525" font-size="13" fill="#444">Den Helder – Nijmegen</text>
+<rect x="20" y="538" width="51.6" height="22" rx="11.0" fill="#0067B3" stroke="#000000" stroke-width="1.5"/><rect x="22.00" y="540.00" width="47.60" height="18.00" rx="9.00" fill="none" stroke="#FFFFFF" stroke-width="2.5"/><text x="45.8" y="553.2" font-size="12" font-weight="700" text-anchor="middle" fill="#FFFFFF">IC29</text>
+<text x="90" y="554" font-size="13" fill="#222">← 3900</text>
+<text x="230" y="554" font-size="13" fill="#444">Enkhuizen – Heerlen</text>
+<rect x="20" y="567" width="51.6" height="22" rx="11.0" fill="#0388CB" stroke="#000000" stroke-width="1.5"/><rect x="22.00" y="569.00" width="47.60" height="18.00" rx="9.00" fill="none" stroke="#FFFFFF" stroke-width="2.5"/><text x="45.8" y="582.2" font-size="12" font-weight="700" text-anchor="middle" fill="#FFFFFF">IC30</text>
+<text x="90" y="583" font-size="13" fill="#222">← 3100</text>
+<text x="230" y="583" font-size="13" fill="#444">Den Haag Centraal – Nijmegen</text>
+<rect x="20" y="596" width="51.6" height="22" rx="11.0" fill="#0388CB" stroke="#000000" stroke-width="1.5"/><rect x="22.00" y="598.00" width="47.60" height="18.00" rx="9.00" fill="none" stroke="#FFFFFF" stroke-width="2.5"/><text x="45.8" y="611.2" font-size="12" font-weight="700" text-anchor="middle" fill="#FFFFFF">IC31</text>
+<text x="90" y="612" font-size="13" fill="#222">← 3500</text>
+<text x="230" y="612" font-size="13" fill="#444">Dordrecht – Venlo</text>
+<rect x="20" y="625" width="51.6" height="22" rx="11.0" fill="#0388CB" stroke="#000000" stroke-width="1.5"/><rect x="22.00" y="627.00" width="47.60" height="18.00" rx="9.00" fill="none" stroke="#FFFFFF" stroke-width="2.5"/><text x="45.8" y="640.2" font-size="12" font-weight="700" text-anchor="middle" fill="#FFFFFF">IC32</text>
+<text x="90" y="641" font-size="13" fill="#222">← 3200</text>
+<text x="230" y="641" font-size="13" fill="#444">Rotterdam Centraal – Arnhem Centraal</text>
+<rect x="20" y="654" width="51.6" height="22" rx="11.0" fill="#0B917C" stroke="#000000" stroke-width="1.5"/><rect x="22.00" y="656.00" width="47.60" height="18.00" rx="9.00" fill="none" stroke="#FFFFFF" stroke-width="2.5"/><text x="45.8" y="669.2" font-size="12" font-weight="700" text-anchor="middle" fill="#FFFFFF">IC34</text>
+<text x="90" y="670" font-size="13" fill="#222">← 3400</text>
+<text x="230" y="670" font-size="13" fill="#444">Alkmaar – Haarlem</text>
+<rect x="20" y="683" width="51.6" height="22" rx="11.0" fill="#2B479E" stroke="#000000" stroke-width="1.5"/><rect x="22.00" y="685.00" width="47.60" height="18.00" rx="9.00" fill="none" stroke="#FFFFFF" stroke-width="2.5"/><text x="45.8" y="698.2" font-size="12" font-weight="700" text-anchor="middle" fill="#FFFFFF">IC35</text>
+<text x="90" y="699" font-size="13" fill="#222">← 1100</text>
+<text x="230" y="699" font-size="13" fill="#444">Den Haag Centraal – Eindhoven Centraal</text>
+<rect x="20" y="712" width="51.6" height="22" rx="11.0" fill="#4D2977" stroke="#000000" stroke-width="3"/><text x="45.8" y="727.2" font-size="12" font-weight="700" text-anchor="middle" fill="#FFFFFF">IC36</text>
+<text x="90" y="728" font-size="13" fill="#222">← 3600</text>
+<text x="230" y="728" font-size="13" fill="#444">Zwolle – Roosendaal</text>
+<rect x="20" y="741" width="51.6" height="22" rx="11.0" fill="#0067B3" stroke="#000000" stroke-width="1.5"/><rect x="22.00" y="743.00" width="47.60" height="18.00" rx="9.00" fill="none" stroke="#FFFFFF" stroke-width="2.5"/><text x="45.8" y="756.2" font-size="12" font-weight="700" text-anchor="middle" fill="#FFFFFF">IC37</text>
+<text x="90" y="757" font-size="13" fill="#222">← 3700</text>
+<text x="230" y="757" font-size="13" fill="#444">Enkhuizen – Amsterdam Centraal</text>
+<rect x="20" y="770" width="60.0" height="22" rx="11.0" fill="#ED1064" stroke="#000000" stroke-width="1.5"/><rect x="22.00" y="772.00" width="56.00" height="18.00" rx="9.00" fill="none" stroke="#FFFFFF" stroke-width="2.5"/><text x="50.0" y="785.2" font-size="12" font-weight="700" text-anchor="middle" fill="#FFFFFF">ICD38</text>
+<text x="90" y="786" font-size="13" fill="#222">← 2400/9700</text>
+<text x="230" y="786" font-size="13" fill="#444">Rotterdam Centraal – Lelystad Centrum</text>
+<rect x="20" y="799" width="51.6" height="22" rx="11.0" fill="#0067B3" stroke="#000000" stroke-width="1.5"/><rect x="22.00" y="801.00" width="47.60" height="18.00" rx="9.00" fill="none" stroke="#FFFFFF" stroke-width="2.5"/><text x="45.8" y="814.2" font-size="12" font-weight="700" text-anchor="middle" fill="#FFFFFF">IC39</text>
+<text x="90" y="815" font-size="13" fill="#222">← —</text>
+<text x="230" y="815" font-size="13" fill="#444">Enkhuizen – Maastricht</text>
+<rect x="540" y="74" width="26.0" height="26" rx="13.0" fill="#0067B3" stroke="#000000" stroke-width="1.5"/><rect x="542.00" y="76.00" width="22.00" height="22.00" rx="11.00" fill="none" stroke="#FFFFFF" stroke-width="2.5"/><text x="553.0" y="91.2" font-size="10" font-weight="700" text-anchor="middle" fill="#FFFFFF">S41</text>
+<text x="610" y="90" font-size="13" fill="#222">← 4100</text>
+<text x="750" y="90" font-size="13" fill="#444">Hoorn Kersenboogerd – Hoofddorp</text>
+<rect x="540" y="103" width="26.0" height="26" rx="13.0" fill="#0F705E" stroke="#8C8C8C" stroke-width="3"/><text x="553.0" y="120.2" font-size="10" font-weight="700" text-anchor="middle" fill="#FFFFFF">S42</text>
+<text x="610" y="119" font-size="13" fill="#222">← 4200</text>
+<text x="750" y="119" font-size="13" fill="#444">Haarlem – Den Haag Centraal</text>
+<rect x="540" y="132" width="26.0" height="26" rx="13.0" fill="#354868" stroke="#8C8C8C" stroke-width="3"/><text x="553.0" y="149.2" font-size="10" font-weight="700" text-anchor="middle" fill="#FFFFFF">S43</text>
+<text x="610" y="148" font-size="13" fill="#222">← 4300</text>
+<text x="750" y="148" font-size="13" fill="#444">Den Haag Centraal – Lelystad Centrum</text>
+<rect x="540" y="161" width="26.0" height="26" rx="13.0" fill="#354868" stroke="#8C8C8C" stroke-width="3"/><text x="553.0" y="178.2" font-size="10" font-weight="700" text-anchor="middle" fill="#FFFFFF">S44</text>
+<text x="610" y="177" font-size="13" fill="#222">← 5700</text>
+<text x="750" y="177" font-size="13" fill="#444">Leiden Centraal – Utrecht Centraal</text>
+<rect x="540" y="190" width="26.0" height="26" rx="13.0" fill="#623F99" stroke="#8C8C8C" stroke-width="3"/><text x="553.0" y="207.2" font-size="10" font-weight="700" text-anchor="middle" fill="#FFFFFF">S45</text>
+<text x="610" y="206" font-size="13" fill="#222">← 4900</text>
+<text x="750" y="206" font-size="13" fill="#444">Almere Centrum – Utrecht Centraal</text>
+<rect x="540" y="219" width="26.0" height="26" rx="13.0" fill="#0067B3" stroke="#000000" stroke-width="1.5"/><rect x="542.00" y="221.00" width="22.00" height="22.00" rx="11.00" fill="none" stroke="#FFFFFF" stroke-width="2.5"/><text x="553.0" y="236.2" font-size="10" font-weight="700" text-anchor="middle" fill="#FFFFFF">S47</text>
+<text x="610" y="235" font-size="13" fill="#222">← 4700</text>
+<text x="750" y="235" font-size="13" fill="#444">Leiden Centraal – Alphen a/d Rijn</text>
+<rect x="540" y="248" width="26.0" height="26" rx="13.0" fill="#005C2D" stroke="#000000" stroke-width="3"/><text x="553.0" y="265.2" font-size="10" font-weight="700" text-anchor="middle" fill="#FFFFFF">S48</text>
+<text x="610" y="264" font-size="13" fill="#222">← 4800</text>
+<text x="750" y="264" font-size="13" fill="#444">Amsterdam Centraal – Hoorn</text>
+<rect x="540" y="277" width="26.0" height="26" rx="13.0" fill="#005C2D" stroke="#000000" stroke-width="3"/><text x="553.0" y="294.2" font-size="10" font-weight="700" text-anchor="middle" fill="#FFFFFF">S49</text>
+<text x="610" y="293" font-size="13" fill="#222">← 5400</text>
+<text x="750" y="293" font-size="13" fill="#444">Amsterdam Centraal – Zandvoort aan Zee</text>
+<rect x="540" y="306" width="26.0" height="26" rx="13.0" fill="#005C2D" stroke="#000000" stroke-width="3"/><text x="553.0" y="323.2" font-size="10" font-weight="700" text-anchor="middle" fill="#FFFFFF">S51</text>
+<text x="610" y="322" font-size="13" fill="#222">← 5000–5200</text>
+<text x="750" y="322" font-size="13" fill="#444">Den Haag Centraal – Dordrecht</text>
+<rect x="540" y="335" width="26.0" height="26" rx="13.0" fill="#354868" stroke="#8C8C8C" stroke-width="3"/><text x="553.0" y="352.2" font-size="10" font-weight="700" text-anchor="middle" fill="#FFFFFF">S53</text>
+<text x="610" y="351" font-size="13" fill="#222">← 4600</text>
+<text x="750" y="351" font-size="13" fill="#444">Amsterdam Centraal – Almere Oostvaarders</text>
+<rect x="540" y="364" width="26.0" height="26" rx="13.0" fill="#354868" stroke="#8C8C8C" stroke-width="3"/><text x="553.0" y="381.2" font-size="10" font-weight="700" text-anchor="middle" fill="#FFFFFF">S54</text>
+<text x="610" y="380" font-size="13" fill="#222">← 5800</text>
+<text x="750" y="380" font-size="13" fill="#444">Amsterdam Centraal – Amersfoort Vathorst</text>
+<rect x="540" y="393" width="26.0" height="26" rx="13.0" fill="#623F99" stroke="#8C8C8C" stroke-width="3"/><text x="553.0" y="410.2" font-size="10" font-weight="700" text-anchor="middle" fill="#FFFFFF">S55</text>
+<text x="610" y="409" font-size="13" fill="#222">← 5500</text>
+<text x="750" y="409" font-size="13" fill="#444">Utrecht Centraal – Baarn</text>
+<rect x="540" y="422" width="26.0" height="26" rx="13.0" fill="#623F99" stroke="#8C8C8C" stroke-width="3"/><text x="553.0" y="439.2" font-size="10" font-weight="700" text-anchor="middle" fill="#FFFFFF">S56</text>
+<text x="610" y="438" font-size="13" fill="#222">← 5600</text>
+<text x="750" y="438" font-size="13" fill="#444">Utrecht Centraal – Zwolle</text>
+<rect x="540" y="451" width="26.0" height="26" rx="13.0" fill="#623F99" stroke="#8C8C8C" stroke-width="3"/><text x="553.0" y="468.2" font-size="10" font-weight="700" text-anchor="middle" fill="#FFFFFF">S57</text>
+<text x="610" y="467" font-size="13" fill="#222">← 5300</text>
+<text x="750" y="467" font-size="13" fill="#444">Amersfoort Centraal – Harderwijk</text>
+<rect x="540" y="480" width="26.0" height="26" rx="13.0" fill="#0F705E" stroke="#8C8C8C" stroke-width="3"/><text x="553.0" y="497.2" font-size="10" font-weight="700" text-anchor="middle" fill="#FFFFFF">S59</text>
+<text x="610" y="496" font-size="13" fill="#222">← 5900</text>
+<text x="750" y="496" font-size="13" fill="#444">Dordrecht – Roosendaal</text>
+<rect x="540" y="509" width="26.0" height="26" rx="13.0" fill="#ED1064" stroke="#000000" stroke-width="1.5"/><rect x="542.00" y="511.00" width="22.00" height="22.00" rx="11.00" fill="none" stroke="#FFFFFF" stroke-width="2.5"/><text x="553.0" y="526.2" font-size="10" font-weight="700" text-anchor="middle" fill="#FFFFFF">S60</text>
+<text x="610" y="525" font-size="13" fill="#222">← 9000</text>
+<text x="750" y="525" font-size="13" fill="#444">Lelystad Centrum – Leeuwarden</text>
+<rect x="540" y="538" width="26.0" height="26" rx="13.0" fill="#540013" stroke="#000000" stroke-width="3"/><text x="553.0" y="555.2" font-size="10" font-weight="700" text-anchor="middle" fill="#FFFFFF">S61</text>
+<text x="610" y="554" font-size="13" fill="#222">← 6100/6200</text>
+<text x="750" y="554" font-size="13" fill="#444">Zwolle – Groningen</text>
+<rect x="540" y="567" width="26.0" height="26" rx="13.0" fill="#2B479E" stroke="#000000" stroke-width="1.5"/><rect x="542.00" y="569.00" width="22.00" height="22.00" rx="11.00" fill="none" stroke="#FFFFFF" stroke-width="2.5"/><text x="553.0" y="584.2" font-size="10" font-weight="700" text-anchor="middle" fill="#FFFFFF">S64</text>
+<text x="610" y="583" font-size="13" fill="#222">← 6400</text>
+<text x="750" y="583" font-size="13" fill="#444">Tilburg Universiteit – Weert</text>
+<rect x="540" y="596" width="26.0" height="26" rx="13.0" fill="#2B479E" stroke="#000000" stroke-width="1.5"/><rect x="542.00" y="598.00" width="22.00" height="22.00" rx="11.00" fill="none" stroke="#FFFFFF" stroke-width="2.5"/><text x="553.0" y="613.2" font-size="10" font-weight="700" text-anchor="middle" fill="#FFFFFF">S65</text>
+<text x="610" y="612" font-size="13" fill="#222">← 6500</text>
+<text x="750" y="612" font-size="13" fill="#444">&#x27;s-Hertogenbosch – Deurne</text>
+<rect x="540" y="625" width="26.0" height="26" rx="13.0" fill="#354868" stroke="#8C8C8C" stroke-width="3"/><text x="553.0" y="642.2" font-size="10" font-weight="700" text-anchor="middle" fill="#FFFFFF">S66</text>
+<text x="610" y="641" font-size="13" fill="#222">← 6600</text>
+<text x="750" y="641" font-size="13" fill="#444">Arnhem Centraal – Dordrecht</text>
+<rect x="540" y="654" width="26.0" height="26" rx="13.0" fill="#354868" stroke="#8C8C8C" stroke-width="3"/><text x="553.0" y="671.2" font-size="10" font-weight="700" text-anchor="middle" fill="#FFFFFF">S67</text>
+<text x="610" y="670" font-size="13" fill="#222">← 7600</text>
+<text x="750" y="670" font-size="13" fill="#444">Wijchen – Zutphen</text>
+<rect x="540" y="683" width="26.0" height="26" rx="13.0" fill="#0067B3" stroke="#000000" stroke-width="1.5"/><rect x="542.00" y="685.00" width="22.00" height="22.00" rx="11.00" fill="none" stroke="#FFFFFF" stroke-width="2.5"/><text x="553.0" y="700.2" font-size="10" font-weight="700" text-anchor="middle" fill="#FFFFFF">S68</text>
+<text x="610" y="699" font-size="13" fill="#222">← 6800</text>
+<text x="750" y="699" font-size="13" fill="#444">Den Haag Centraal – Gouda Goverwelle</text>
+<rect x="540" y="712" width="26.0" height="26" rx="13.0" fill="#0067B3" stroke="#000000" stroke-width="1.5"/><rect x="542.00" y="714.00" width="22.00" height="22.00" rx="11.00" fill="none" stroke="#FFFFFF" stroke-width="2.5"/><text x="553.0" y="729.2" font-size="10" font-weight="700" text-anchor="middle" fill="#FFFFFF">S69</text>
+<text x="610" y="728" font-size="13" fill="#222">← 8900</text>
+<text x="750" y="728" font-size="13" fill="#444">Bodegraven – Houten Castellum</text>
+<rect x="540" y="741" width="26.0" height="26" rx="13.0" fill="#A70D17" stroke="#8C8C8C" stroke-width="3"/><text x="553.0" y="758.2" font-size="10" font-weight="700" text-anchor="middle" fill="#FFFFFF">S70</text>
+<text x="610" y="757" font-size="13" fill="#222">← 7000</text>
+<text x="750" y="757" font-size="13" fill="#444">Apeldoorn – Almelo</text>
+<rect x="540" y="770" width="26.0" height="26" rx="13.0" fill="#0388CB" stroke="#000000" stroke-width="1.5"/><rect x="542.00" y="772.00" width="22.00" height="22.00" rx="11.00" fill="none" stroke="#FFFFFF" stroke-width="2.5"/><text x="553.0" y="787.2" font-size="10" font-weight="700" text-anchor="middle" fill="#FFFFFF">S72</text>
+<text x="610" y="786" font-size="13" fill="#222">← 7500</text>
+<text x="750" y="786" font-size="13" fill="#444">Ede-Wageningen – Arnhem Centraal</text>
+<rect x="540" y="799" width="26.0" height="26" rx="13.0" fill="#002E6E" stroke="#000000" stroke-width="3"/><text x="553.0" y="816.2" font-size="10" font-weight="700" text-anchor="middle" fill="#FFFFFF">S73</text>
+<text x="610" y="815" font-size="13" fill="#222">← 7300</text>
+<text x="750" y="815" font-size="13" fill="#444">Breukelen – Rhenen</text>
+<rect x="540" y="828" width="26.0" height="26" rx="13.0" fill="#002E6E" stroke="#000000" stroke-width="3"/><text x="553.0" y="845.2" font-size="10" font-weight="700" text-anchor="middle" fill="#FFFFFF">S74</text>
+<text x="610" y="844" font-size="13" fill="#222">← 7400</text>
+<text x="750" y="844" font-size="13" fill="#444">Uitgeest – Driebergen-Zeist</text>
+<rect x="540" y="857" width="26.0" height="26" rx="13.0" fill="#002E6E" stroke="#000000" stroke-width="3"/><text x="553.0" y="874.2" font-size="10" font-weight="700" text-anchor="middle" fill="#FFFFFF">S75</text>
+<text x="610" y="873" font-size="13" fill="#222">← 4000</text>
+<text x="750" y="873" font-size="13" fill="#444">Uitgeest – Rotterdam Centraal</text>
+<rect x="540" y="886" width="26.0" height="26" rx="13.0" fill="#0067B3" stroke="#000000" stroke-width="1.5"/><rect x="542.00" y="888.00" width="22.00" height="22.00" rx="11.00" fill="none" stroke="#FFFFFF" stroke-width="2.5"/><text x="553.0" y="903.2" font-size="10" font-weight="700" text-anchor="middle" fill="#FFFFFF">S77</text>
+<text x="610" y="902" font-size="13" fill="#222">← 6000</text>
+<text x="750" y="902" font-size="13" fill="#444">Den Haag Centraal – &#x27;s-Hertogenbosch</text>
+<rect x="540" y="915" width="26.0" height="26" rx="13.0" fill="#0067B3" stroke="#000000" stroke-width="1.5"/><rect x="542.00" y="917.00" width="22.00" height="22.00" rx="11.00" fill="none" stroke="#FFFFFF" stroke-width="2.5"/><text x="553.0" y="932.2" font-size="10" font-weight="700" text-anchor="middle" fill="#FFFFFF">S78</text>
+<text x="610" y="931" font-size="13" fill="#222">← 6900</text>
+<text x="750" y="931" font-size="13" fill="#444">Den Haag Centraal – Tiel</text>
+<rect x="540" y="944" width="26.0" height="26" rx="13.0" fill="#0067B3" stroke="#000000" stroke-width="1.5"/><rect x="542.00" y="946.00" width="22.00" height="22.00" rx="11.00" fill="none" stroke="#FFFFFF" stroke-width="2.5"/><text x="553.0" y="961.2" font-size="10" font-weight="700" text-anchor="middle" fill="#FFFFFF">S79</text>
+<text x="610" y="960" font-size="13" fill="#222">← 6700/8800</text>
+<text x="750" y="960" font-size="13" fill="#444">Bodegraven – &#x27;s-Hertogenbosch</text>
+<rect x="540" y="973" width="26.0" height="26" rx="13.0" fill="#002E6E" stroke="#000000" stroke-width="3"/><text x="553.0" y="990.2" font-size="10" font-weight="700" text-anchor="middle" fill="#FFFFFF">S81</text>
+<text x="610" y="989" font-size="13" fill="#222">← 8100–8400</text>
+<text x="750" y="989" font-size="13" fill="#444">Amsterdam Centraal – Hoofddorp</text>
+<rect x="540" y="1002" width="26.0" height="26" rx="13.0" fill="#623F99" stroke="#8C8C8C" stroke-width="3"/><text x="553.0" y="1019.2" font-size="10" font-weight="700" text-anchor="middle" fill="#FFFFFF">S85</text>
+<text x="610" y="1018" font-size="13" fill="#222">← —</text>
+<text x="750" y="1018" font-size="13" fill="#444">Utrecht Centraal – Utrecht Maliebaan</text>
+<rect x="540" y="1031" width="26.0" height="26" rx="13.0" fill="#354868" stroke="#8C8C8C" stroke-width="3"/><text x="553.0" y="1048.2" font-size="10" font-weight="700" text-anchor="middle" fill="#FFFFFF">S86</text>
+<text x="610" y="1047" font-size="13" fill="#222">← 8600/8700</text>
+<text x="750" y="1047" font-size="13" fill="#444">Alphen a/d Rijn – Gouda</text>
+<rect x="540" y="1060" width="26.0" height="26" rx="13.0" fill="#60758A" stroke="#8C8C8C" stroke-width="3"/><text x="553.0" y="1077.2" font-size="10" font-weight="700" text-anchor="middle" fill="#FFFFFF">RS41</text>
+<text x="610" y="1076" font-size="13" fill="#222">← —</text>
+<text x="750" y="1076" font-size="13" fill="#444">Dordrecht – Geldermalsen</text>
+<text x="20" y="1119" font-size="11" fill="#777">Colours: NS Lijnnummerkaart (Editie December 2026). Series to line by service: OVapi timetable (CC0), 2026-11-28. Live Track.</text>
+</svg>

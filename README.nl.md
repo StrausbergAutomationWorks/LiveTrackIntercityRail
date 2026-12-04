@@ -542,6 +542,16 @@ zonder lijn houdt zijn nummer: de treinen van NS geel met een NS-blauwe ring,
 die van Arriva en Keolis met het eigen uiterlijk van de kaart. Te laat vanaf 3
 minuten (de eigen definitie van NS), zeer te laat vanaf 10.
 
+Tot dan blijven de treinen van NS geel met hun nummer, en toont het hoverblok
+de lijn waarop elke trein gaat rijden ("Intercity 3524 (IC31 from 13 Dec)");
+een jaar lang na de overstap toont het de treinserie van 2026 die zijn lijn
+heeft overgenomen ("IC31 3124 (was series 3500)"). NS heeft voor 2027 hele
+verbindingen hernummerd, dus het nummer van een lijn is niet altijd de oude
+serie: serie 3500 (Dordrecht–Venlo) wordt IC31. De legenda toont elke lijn van
+NS, haar kleur en de serie die ze vervangt:
+
+![Lijnen van NS vanaf 13 december 2026, hun kleuren en de treinseries van 2026 die ze vervangen](docs/nl_lines_2027.svg)
+
 ### Vy, Go-Ahead Norge en SJ Nord (Noorwegen)
 
 Uit Entur, elke spoorweg een eigen invoer. Het label is de lijncode (F4,

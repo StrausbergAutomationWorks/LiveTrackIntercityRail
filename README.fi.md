@@ -540,6 +540,17 @@ junat keltaisina NS:n sinisellä renkaalla, Arrivan ja Keoliksen junat
 karttakortin omalla ulkoasulla. Myöhässä 3 minuutista alkaen (NS:n oma
 määritelmä), paljon myöhässä 10 minuutista.
 
+Siihen asti NS:n junat pysyvät keltaisina numeroineen, ja osoitettaessa
+avautuva ruutu näyttää linjan, jolla kukin juna tulee kulkemaan ("Intercity
+3524 (IC31 from 13 Dec)"); vuoden ajan muutoksen jälkeen se näyttää vuoden
+2026 junasarjan, jonka linja on ottanut hoitaakseen ("IC31 3124 (was series
+3500)"). NS numeroi vuodeksi 2027 kokonaisia yhteyksiä uudelleen, joten linjan
+numero ei aina ole sen vanha sarja: sarjasta 3500 (Dordrecht–Venlo) tulee
+IC31. Selite näyttää jokaisen NS:n linjan, sen värin ja sarjan, jonka se
+korvaa:
+
+![NS:n linjat 13. joulukuuta 2026 alkaen, niiden värit ja vuoden 2026 junasarjat, jotka ne korvaavat](docs/nl_lines_2027.svg)
+
 ### Vy, Go-Ahead Norge ja SJ Nord (Norja)
 
 Enturista, kukin rautatie omana kohtanaan. Nimenä on linjatunnus (F4, RE10,
