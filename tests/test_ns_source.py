@@ -344,7 +344,8 @@ class Look(unittest.TestCase):
 
 class Switch(unittest.TestCase):
     """saw-livetrack 0.2.45 (2026-12-04): before 13 December 2026 on the Dutch calendar every train keeps the look
-    on the box until then; the hover carries the coming line, after the switch the 2026 series."""
+    on the box until then, except NS's Intercity trains, NS's yellow pill since 0.1.6; the hover carries the coming
+    line, after the switch the 2026 series."""
 
     def test_lines_live_rides_record_only(self):
         snap = src.NsRealtime().parse([train(lines_live=False)], NOW, geo())
@@ -354,12 +355,18 @@ class Switch(unittest.TestCase):
         t = {"number": "703670", "type": "IC", "lat": 52.0, "lon": 5.0, "observed_at": NOW - 30, "operator": "ns"}
         self.assertNotIn("lines_live", src.NsRealtime().parse([t], NOW, geo()).extras["703670"])
 
-    def test_before_the_switch_every_train_keeps_its_look(self):
-        old = dict(lib.LEGACY_LOOK)
+    def test_before_the_switch_ns_is_the_yellow_pill_and_the_others_keep_their_look(self):
+        # 0.1.6 (2026-12-04): NS's yellow pill, its blue ring and the number outlined in the yellow, in place of the
+        # yellow disc; written out here, not read from the library.
+        pill = {"marker_color": "#FFC917", "marker_ring_color": "#003082", "marker_ring_width": 3,
+                "marker_label_color": "#003082", "marker_label_outline_color": "#FFC917",
+                "marker_arrow_color": "#FFC917", "marker_arrow_outline_color": "#003082", "marker_shape": "pill"}
         for rec in ({"train": "1126", "route_code": "Intercity", "lines_live": False},
                     {"train": "28485", "route_code": "IC28", "lines_live": False},
                     {"train": "703670", "lines_live": False}):
-            self.assertEqual(operators.OPERATORS["ns"].marker_keys(rec), dict(old, marker_label=rec["train"]))
+            self.assertEqual(operators.OPERATORS["ns"].marker_keys(rec), dict(pill, marker_label=rec["train"]))
+        self.assertEqual(operators.OPERATORS["ns"].marker_keys({"route_code": "Intercity", "lines_live": False}),
+                         pill)
         for op_id in ("arriva", "keolis"):
             self.assertEqual(operators.OPERATORS[op_id].marker_keys(
                 {"train": "8038", "route_code": "RS20", "brand": "Blauwnet", "lines_live": False}),
@@ -389,9 +396,8 @@ class Switch(unittest.TestCase):
                                       line_note="IC35 from 13 Dec")], "nsv1:x")
         rec = run(c._async_update_data())["vehicles"]["1126-11"]
         a = attributes.to_attributes(rec, "ns")
-        self.assertEqual((a["marker_label"], a["marker_color"], a["marker_label_outline_color"]),
-                         ("1126", "#FFC917", "none"))
-        self.assertNotIn("marker_shape", a)
+        self.assertEqual((a["marker_label"], a["marker_color"], a["marker_label_outline_color"], a["marker_shape"]),
+                         ("1126", "#FFC917", "#FFC917", "pill"))
         self.assertTrue(a["line_name"].startswith("Intercity 1126 (IC35 from 13 Dec) \u00b7 "))
         self.assertNotIn("lines_live", a)
 
