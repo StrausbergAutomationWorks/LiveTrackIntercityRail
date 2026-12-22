@@ -33,6 +33,7 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from saw_livetrack import AmtrakerError, RateLimited
+from saw_livetrack.dataudveksleren import FeedReader, parse_subscription
 from saw_livetrack.digitraffic_rail import DigitrafficError
 from saw_livetrack.entur import INTERCITY_LETTERS, EnturError
 from saw_livetrack.gtfs import Fleet, decode
@@ -44,14 +45,20 @@ from saw_livetrack.ns import AuthRefused as NsAuthRefused, KeyedError as NsKeyed
 
 from .fetch import read_capped
 from .const import (
+    ACCOUNT_KEYS,
+    ACCOUNT_REFUSED_S,
     CONF_API_KEY,
+    CONF_CLIENT_ID,
+    CONF_CLIENT_SECRET,
     CONF_SCAN_INTERVAL,
+    CONF_SUBSCRIPTION,
+    CONF_TENANT,
     SOURCE_GAP_S,
     USER_AGENT,
 )
 from . import projection
 from .operators import (SOURCE_AMTRAKER, SOURCE_BRIGHTLINE_RT, SOURCE_DIGITRAFFIC, SOURCE_ENTUR, SOURCE_ENTUR_ET,
-                        SOURCE_IRISH_RAIL, SOURCE_JOURNEY_BEYOND, SOURCE_NS, SOURCE_QRT, SOURCE_RENFE, SOURCE_TRANSPERTH,
+                        SOURCE_IRISH_RAIL, SOURCE_JOURNEY_BEYOND, SOURCE_NS, SOURCE_QRT, SOURCE_REJSEPLAN, SOURCE_RENFE, SOURCE_TRANSPERTH,
                         SOURCE_RENFE_LD, SOURCE_TFNSW, SOURCE_TRAFIKVERKET, SOURCE_TRANSPORT_VIC, SOURCE_VIA, Operator)
 from .route_store import RouteStore
 from .shared_coordinator import get_shared_client, release_shared_client
@@ -60,12 +67,14 @@ from .shared_entur import get_shared_entur_client, release_shared_entur_client
 from .shared_irish_rail import get_shared_irish_rail_client, release_shared_irish_rail_client
 from .shared_transperth import get_shared_transperth_client, release_shared_transperth_client
 from .shared_ns import get_shared_ns_client, release_shared_ns_client
+from .shared_rejseplan import get_shared_rejseplan_client, release_shared_rejseplan_client
 from .shared_renfe import get_shared_renfe_client, release_shared_renfe_client
 from .shared_tfnsw import get_shared_tfnsw_client, release_shared_tfnsw_client
 from .shared_trafikverket import get_shared_trafikverket_client, release_shared_trafikverket_client
 from .shared_transport_vic import get_shared_transport_vic_client, release_shared_transport_vic_client
 from .sources import amtraker, entur, entur_et, irish_rail, renfe, renfe_ld, tfnsw, trafikverket, vline
 from .sources import journey_beyond as jb_source
+from .sources import denmark as dk_source
 from .sources import qrt as qrt_source
 from .sources import transperth as transperth_source
 from .sources import ns as ns_source
@@ -85,7 +94,7 @@ class IntercityRailCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     """One poll of one railroad's source per cycle, shared by every platform."""
 
     def __init__(self, hass: HomeAssistant, entry: ConfigEntry, op: Operator) -> None:
-        opts = {**entry.data, **entry.options}
+        opts = opts_all = {**entry.data, **entry.options}
         super().__init__(
             hass,
             _LOGGER,
@@ -145,6 +154,15 @@ class IntercityRailCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._qrt_client: qrt_source.QrtClient | None = None
         self._qrt: qrt_source.QrtService | None = None
         self._qrt_view: qrt_source.StaticView | None = None
+        # Denmark: the shared timetable, and this entry's own live feed (sources/denmark.py).
+        self._rp_client = None
+        self._dk: dk_source.DenmarkTimetable | None = None
+        self._dk_view: dk_source.StaticView | None = None
+        self._dk_oresund: dk_source.OresundDenmark | None = None
+        self._dk_live: dk_source.LiveFeed | None = None
+        self._dk_reader: FeedReader | None = None
+        self._dk_task: asyncio.Task | None = None
+        self._dk_reauth = False
         self._session = async_get_clientsession(hass)
         if op.source == SOURCE_AMTRAKER:
             # On the event loop, as shared_coordinator requires.
@@ -262,8 +280,67 @@ class IntercityRailCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             self._qrt_view = qrt_source.StaticView()
             self._qrt = qrt_source.QrtService()
             self.routes.static_client = self._qrt_view
+        elif op.source == SOURCE_REJSEPLAN:
+            # On the event loop, as shared_rejseplan requires. One copy of Rejseplanen's timetable, cut to its trains, for
+            # every Danish entry of every Live Track integration; the live times are this entry's own subscription.
+            self._rp_client = get_shared_rejseplan_client(hass)
+            self._dk_view = dk_source.StaticView(self._rp_client, op.source_options["feed"])
+            self._make_live_feed(op.source_options["dataset"], opts_all)
+            self._dk = dk_source.DenmarkTimetable(self._dk_live)
+            self.routes.static_client = self._dk_view
         else:  # pragma: no cover - an operator naming a source not built
             raise ValueError(f"unknown source {op.source!r} for {op.id}")
+        if op.optional_dataset is not None:
+            # Oresundstag west of the bridge: the timetable needs no account; its live times come with one, set in the
+            # entry's options.
+            self._rp_client = get_shared_rejseplan_client(hass)
+            self._make_live_feed(op.optional_dataset, opts_all)
+            self._dk_oresund = dk_source.OresundDenmark(dk_source.OresundView(self._rp_client), self._dk_live)
+
+    def _make_live_feed(self, dataset: str, opts: dict[str, Any]) -> None:
+        """The reader of this entry's subscription, when it has one; started at the first poll."""
+        if not all(opts.get(k) for k in ACCOUNT_KEYS):
+            return
+        _, subscription = parse_subscription(opts[CONF_SUBSCRIPTION])
+        live = dk_source.LiveFeed(dataset, self.hass.config.path(".storage"))
+        try:
+            self._dk_reader = FeedReader(self._session, opts[CONF_TENANT], opts[CONF_CLIENT_ID], opts[CONF_CLIENT_SECRET],
+                                         dataset, subscription, on_message=live.inbox.append)
+        except ValueError as err:
+            _LOGGER.warning("%s: the Dataudveksleren account was not read (%s); the trains run on the timetable",
+                            self.operator.name, err)
+            return
+        self._dk_live = live
+
+    def _watch_live_feed(self) -> None:
+        """Start the reader once, and ask for new values, once, when the service keeps refusing these. The trains run on
+        the timetable meanwhile, so this never fails a poll."""
+        if self._dk_reader is None:
+            return
+        if self._dk_task is None or self._dk_task.done():
+            self._dk_task = self.config_entry.async_create_background_task(
+                self.hass, self._dk_reader.run(), f"{self.operator.id} live times")
+        if self._dk_reader.refused_for(time.time()) < ACCOUNT_REFUSED_S:
+            self._dk_reauth = False
+        elif not self._dk_reauth and self.operator.needs_account:
+            self._dk_reauth = True
+            self.config_entry.async_start_reauth(self.hass)
+
+    def live_feed_status(self) -> dict[str, Any] | None:
+        """For diagnostics: how the live feed is doing. No secret and no id in it."""
+        if self._dk_reader is None or self._dk_live is None:
+            return None
+        return {**self._dk_reader.status(), "unread": self._dk_live.bad, "journeys": len(self._dk_live.times.journeys)}
+
+    async def async_save_live(self) -> None:
+        """Keep the live times across a restart or a reload (sources/denmark.py, RESTARTS)."""
+        if self._dk_live is not None:
+            await self.hass.async_add_executor_job(self._save_live)
+
+    def _save_live(self) -> None:
+        now = time.time()
+        self._dk_live.take(now)
+        self._dk_live.save(now)
 
     def async_release(self) -> None:
         """Drop this entry's claim on a shared client. Idempotent."""
@@ -309,6 +386,14 @@ class IntercityRailCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             self._ns_client = None
             self.routes.static_client = None
             release_shared_ns_client(self.hass, self.operator.source_options["consumer"])
+        if self._dk_task is not None:
+            self._dk_task.cancel()
+            self._dk_task = None
+        if self._rp_client is not None:
+            client, self._rp_client = self._rp_client, None
+            if self._dk is not None:
+                self.routes.static_client = None
+            release_shared_rejseplan_client(self.hass, client)
         if self._tp_client is not None:
             self._tp_client = None
             self.routes.static_client = None
@@ -507,8 +592,24 @@ class IntercityRailCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             return None
         self.routes.note_static(version)
         projector = self.routes.projector
+        now = time.time()
+        snap = await self.hass.async_add_executor_job(
+            self._trv.parse, runs, stations, now, projector.geometry if projector else None)
+        if self._dk_oresund is None:
+            return snap
+        self._watch_live_feed()
         return await self.hass.async_add_executor_job(
-            self._trv.parse, runs, stations, time.time(), projector.geometry if projector else None)
+            self._dk_oresund.merge, snap, now, projector.geometry if projector else None)
+
+    async def _fetch_denmark(self) -> Snapshot | None:
+        """This railroad's trains from the timetable on disk and the live times received since the last poll. Nothing is
+        asked for here; the view's version tells the route store when to distill the timetable again."""
+        self._watch_live_feed()
+        version = await self.hass.async_add_executor_job(dk_source.read, self._dk_view)
+        self.routes.note_static(version)
+        projector = self.routes.projector
+        return await self.hass.async_add_executor_job(
+            self._dk.parse, time.time(), projector.geometry if projector else None)
 
     async def _fetch_irish_rail(self) -> Snapshot | None:
         """Irish Rail's trains for this consumer from the shared client, in the executor (synchronous urllib). A
@@ -576,6 +677,8 @@ class IntercityRailCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
     async def _fetch(self) -> Snapshot | None:
         op = self.operator
+        if self._dk is not None:
+            return await self._fetch_denmark()
         if self._ns is not None:
             return await self._fetch_ns()
         if self._ir is not None:

@@ -103,6 +103,9 @@ def _operator(op_id: str) -> Operator:
         needs_key=True,
         key_url=KEY_URL,
         gtfs_from_source=True,
+        # West of the bridge Trafikverket stops: Denmark's timetable carries the train on, and dataset 800's live times
+        # when the user has a subscription (sources/denmark.py, OresundDenmark; decided 2026-12-21).
+        optional_dataset="800" if op_id == "oresundstag" else None,
     )
 
 

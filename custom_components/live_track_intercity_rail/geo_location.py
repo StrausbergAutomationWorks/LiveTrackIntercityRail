@@ -66,11 +66,16 @@ class IntercityTrain(GeolocationEvent):
         self._coordinator = coordinator
         self._vehicle_id = vehicle_id
         op = coordinator.operator
-        self._attr_attribution = op.attribution
         self._attr_name = f"{op.short} train {vehicle_id}"
 
     def _rec(self) -> dict[str, Any] | None:
         return ((self._coordinator.data or {}).get("vehicles") or {}).get(self._vehicle_id)
+
+    @property
+    def attribution(self) -> str | None:
+        """The railroad's credit, or this train's own where another source draws it (sources/base.py, `credit`)."""
+        rec = self._rec()
+        return (rec.get("credit") if rec else None) or self._coordinator.operator.attribution
 
     @callback
     def async_schedule_removal(self) -> None:

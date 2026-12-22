@@ -14,6 +14,16 @@ CONF_SCAN_INTERVAL = "scan_interval"
 # diagnostics.
 CONF_API_KEY = "api_key"
 
+# Dataudveksleren (Denmark; Operator.needs_account): the user's tenant, service account id, its password, and the
+# subscription to this railroad's dataset. In the entry, or, for Oresundstag's Danish stretch, in its options. Redacted.
+CONF_TENANT = "tenant_id"
+CONF_CLIENT_ID = "service_account_id"
+CONF_CLIENT_SECRET = "service_account_password"
+CONF_SUBSCRIPTION = "subscription"
+ACCOUNT_KEYS = (CONF_TENANT, CONF_CLIENT_ID, CONF_CLIENT_SECRET, CONF_SUBSCRIPTION)
+# Refused this long, the user is asked for new values (saw_livetrack._keyed's rule for keys).
+ACCOUNT_REFUSED_S = 600.0
+
 DEFAULT_SCAN_INTERVAL = 30
 MIN_SCAN_INTERVAL = 15
 MAX_SCAN_INTERVAL = 600

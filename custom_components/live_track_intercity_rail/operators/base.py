@@ -56,9 +56,13 @@ SOURCE_JOURNEY_BEYOND = "journey_beyond"
 # Queensland Rail Travel (Australia): QRT's Service Updates page's own JSON, read by each install (05 B18;
 # sources/qrt.py). Every train from its calls' times.
 SOURCE_QRT = "qrt"
+# Rejseplanen (Denmark): every train from the open timetable, corrected by the live times each user's own Dataudveksleren
+# subscription pushes; saw_livetrack.rejseplan and .dataudveksleren (sources/denmark.py).
+SOURCE_REJSEPLAN = "rejseplan"
 SOURCES = (SOURCE_AMTRAKER, SOURCE_BRIGHTLINE_RT, SOURCE_VIA, SOURCE_DIGITRAFFIC, SOURCE_TFNSW,
            SOURCE_TRANSPORT_VIC, SOURCE_RENFE, SOURCE_RENFE_LD, SOURCE_ENTUR, SOURCE_ENTUR_ET, SOURCE_TRAFIKVERKET,
-           SOURCE_IRISH_RAIL, SOURCE_NS, SOURCE_TRANSPERTH, SOURCE_JOURNEY_BEYOND, SOURCE_QRT)
+           SOURCE_IRISH_RAIL, SOURCE_NS, SOURCE_TRANSPERTH, SOURCE_JOURNEY_BEYOND, SOURCE_QRT,
+           SOURCE_REJSEPLAN)
 
 
 @dataclass(frozen=True)
@@ -144,6 +148,11 @@ class Operator:
     # (Lee 2026-11-02, D1). key_url: where a user gets one.
     needs_key: bool = False
     key_url: str | None = None
+    # The live times come through the user's own Dataudveksleren service account and a subscription to
+    # source_options["dataset"] (Denmark): the setup flow asks for its four values. key_url: the portal.
+    needs_account: bool = False
+    # The dataset this railroad MAY read too, from its options (Oresundstag west of the bridge, sources/denmark.py).
+    optional_dataset: str | None = None
     # The timetable comes from the source's shared client, on disk, not from
     # gtfs_url; distilled by TRIP, since a trip's own shape is its line and its
     # own stop times give the next stop (geometry.distill, trip_keys; NSW TrainLink).
@@ -185,6 +194,7 @@ class Operator:
 REGIONS: dict[str, str] = {
     "AU": "Australia",
     "CA": "Canada",
+    "DK": "Denmark",
     "ES": "Spain",
     "FI": "Finland",
     "IE": "Ireland",

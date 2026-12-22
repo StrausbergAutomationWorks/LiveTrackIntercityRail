@@ -28,11 +28,39 @@
         "data": {
           "api_key": "API key"
         }
+      },
+      "account": {
+        "title": "{name}: your Dataudveksleren account",
+        "description": "{name}'s live times come through your own free account at Denmark's national access point, {url}. There, make a service account and subscribe it to dataset {dataset}, then copy the four values here. The README walks you through it.",
+        "data": {
+          "tenant_id": "Tenant ID",
+          "service_account_id": "Service account ID",
+          "service_account_password": "Service account password",
+          "subscription": "Subscription (AMQP URL)"
+        },
+        "data_description": {
+          "subscription": "Paste the whole address the portal shows for this dataset. Each Home Assistant needs a subscription of its own: two readers on one subscription each get only part of the messages."
+        }
+      },
+      "reauth_account": {
+        "title": "{name}: new Dataudveksleren values",
+        "description": "Dataudveksleren has been refusing this account for ten minutes. The trains run on the timetable meanwhile. Check the service account and its subscription to dataset {dataset} at {url}, and enter the values again.",
+        "data": {
+          "tenant_id": "Tenant ID",
+          "service_account_id": "Service account ID",
+          "service_account_password": "Service account password",
+          "subscription": "Subscription (AMQP URL)"
+        },
+        "data_description": {
+          "subscription": "Paste the whole address the portal shows for this dataset. Each Home Assistant needs a subscription of its own: two readers on one subscription each get only part of the messages."
+        }
       }
     },
     "error": {
       "invalid_key": "The source refused that key.",
-      "cannot_connect": "The source did not answer. Try again in a minute."
+      "cannot_connect": "The source did not answer. Try again in a minute.",
+      "invalid_auth": "The sign-in was refused. Check the tenant ID, the service account ID and its password.",
+      "invalid_subscription": "The sign-in worked, but this subscription did not open the dataset named above. Check the AMQP URL."
     },
     "abort": {
       "already_configured": "This railroad is already set up.",
@@ -50,7 +78,27 @@
         "data_description": {
           "scan_interval": "How often to read the railroad's source. Amtraker refreshes about every 30 seconds."
         }
+      },
+      "init_oresundstag": {
+        "title": "Öresundståg",
+        "description": "West of the Öresund bridge these trains are drawn from Denmark's timetable. To correct them by Denmark's live times too, enter your own free Dataudveksleren account from {url}, subscribed to dataset {dataset}. Leave the four fields empty to run on the timetable.",
+        "data": {
+          "scan_interval": "Poll interval",
+          "tenant_id": "Tenant ID",
+          "service_account_id": "Service account ID",
+          "service_account_password": "Service account password",
+          "subscription": "Subscription (AMQP URL)"
+        },
+        "data_description": {
+          "scan_interval": "How often to read the railroad's source. Amtraker refreshes about every 30 seconds.",
+          "subscription": "Paste the whole address the portal shows for this dataset. Each Home Assistant needs a subscription of its own: two readers on one subscription each get only part of the messages."
+        }
       }
+    },
+    "error": {
+      "invalid_auth": "The sign-in was refused. Check the tenant ID, the service account ID and its password.",
+      "invalid_subscription": "The sign-in worked, but this subscription did not open the dataset named above. Check the AMQP URL.",
+      "cannot_connect": "The source did not answer. Try again in a minute."
     }
   },
   "issues": {

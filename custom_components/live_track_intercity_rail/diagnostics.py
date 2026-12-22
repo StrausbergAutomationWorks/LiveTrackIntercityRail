@@ -1,4 +1,4 @@
-"""Diagnostics download. The one secret, a user's key, is redacted."""
+"""Diagnostics download. The secrets, a user's key or Dataudveksleren account, are redacted."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from homeassistant.components.diagnostics import async_redact_data
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 
-from .const import CONF_API_KEY, DOMAIN
+from .const import ACCOUNT_KEYS, CONF_API_KEY, DOMAIN
 
 
 async def async_get_config_entry_diagnostics(
@@ -17,8 +17,8 @@ async def async_get_config_entry_diagnostics(
     coordinator = hass.data[DOMAIN][entry.entry_id]
     data = coordinator.data or {}
     return {
-        "entry": {"data": async_redact_data(dict(entry.data), {CONF_API_KEY}),
-                  "options": dict(entry.options)},
+        "entry": {"data": async_redact_data(dict(entry.data), {CONF_API_KEY, *ACCOUNT_KEYS}),
+                  "options": async_redact_data(dict(entry.options), {CONF_API_KEY, *ACCOUNT_KEYS})},
         "operator": coordinator.operator.id,
         "source": coordinator.operator.source,
         "counts": {k: data.get(k) for k in
@@ -28,4 +28,5 @@ async def async_get_config_entry_diagnostics(
         "fleet": coordinator.fleet.stats(),
         "route_lines": coordinator.routes.info,
         "placement": coordinator.placement,
+        "live_feed": coordinator.live_feed_status(),
     }

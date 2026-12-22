@@ -22,6 +22,7 @@ from homeassistant.config_entries import (
     OptionsFlow,
 )
 from homeassistant.core import callback
+from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.selector import (
     NumberSelector,
     NumberSelectorConfig,
@@ -35,11 +36,19 @@ from homeassistant.helpers.selector import (
     TextSelectorType,
 )
 
+from saw_livetrack import dataudveksleren
+from saw_livetrack.dataudveksleren import PORTAL_URL
+
 from .const import (
+    ACCOUNT_KEYS,
     CONF_API_KEY,
+    CONF_CLIENT_ID,
+    CONF_CLIENT_SECRET,
     CONF_OPERATOR,
     CONF_REGION,
     CONF_SCAN_INTERVAL,
+    CONF_SUBSCRIPTION,
+    CONF_TENANT,
     DEFAULT_SCAN_INTERVAL,
     DOMAIN,
     MAX_SCAN_INTERVAL,
@@ -58,6 +67,28 @@ def _dropdown(options: list[SelectOptionDict]) -> SelectSelector:
 def _key_schema() -> vol.Schema:
     return vol.Schema({vol.Required(CONF_API_KEY): TextSelector(
         TextSelectorConfig(type=TextSelectorType.PASSWORD))})
+
+
+def _account_schema(required: bool = True) -> vol.Schema:
+    """The four values the Dataudveksleren portal shows (Denmark)."""
+    key = vol.Required if required else vol.Optional
+    text, secret = TextSelector(), TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD))
+    return vol.Schema({key(name): (secret if name == CONF_CLIENT_SECRET else text) for name in ACCOUNT_KEYS})
+
+
+async def _check_account(hass: Any, dataset: str, values: Mapping[str, Any]) -> str | None:
+    """None when the values open the feed, else the form's error. Uses up one message (saw_livetrack.dataudveksleren)."""
+    return await dataudveksleren.check(async_get_clientsession(hass), values.get(CONF_TENANT), values.get(CONF_CLIENT_ID),
+                                       values.get(CONF_CLIENT_SECRET), dataset, values.get(CONF_SUBSCRIPTION))
+
+
+def _clean(user_input: Mapping[str, Any]) -> dict[str, str]:
+    """The account's values, trimmed. The subscription may be the whole AMQP address the portal shows: it is kept whole,
+    dataset and all, and read by saw_livetrack.dataudveksleren.parse_subscription."""
+    out = {k: str(user_input.get(k) or "").strip() for k in ACCOUNT_KEYS}
+    said, sub = dataudveksleren.parse_subscription(out[CONF_SUBSCRIPTION])
+    # An address of another dataset is left whole, so the check can refuse it.
+    return out if sub is None or said is not None else {**out, CONF_SUBSCRIPTION: sub}
 
 
 class IntercityRailConfigFlow(ConfigFlow, domain=DOMAIN):
@@ -112,6 +143,9 @@ class IntercityRailConfigFlow(ConfigFlow, domain=DOMAIN):
             if op.needs_key:
                 self._operator = op
                 return await self.async_step_key()
+            if op.needs_account:
+                self._operator = op
+                return await self.async_step_account()
             return self.async_create_entry(title=op.name,
                                            data={CONF_OPERATOR: op.id})
         schema = vol.Schema({vol.Required(CONF_OPERATOR): _dropdown(
@@ -137,7 +171,55 @@ class IntercityRailConfigFlow(ConfigFlow, domain=DOMAIN):
             step_id="key", data_schema=schema, errors=errors,
             description_placeholders={"name": op.name, "url": op.key_url or ""})
 
+    def _account_in_use(self) -> dict[str, str]:
+        """The account another entry of this integration holds, offered in the form: one account serves every Danish
+        railroad, each with a subscription of its own (Oresundstag's is in its options)."""
+        for entry in self._async_current_entries(include_ignore=False):
+            held = {**entry.data, **(getattr(entry, "options", None) or {})}
+            if all(held.get(k) for k in ACCOUNT_KEYS):
+                return {k: held[k] for k in ACCOUNT_KEYS if k != CONF_SUBSCRIPTION}
+        return {}
+
+    async def async_step_account(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        """Denmark: the user's own Dataudveksleren service account and this railroad's subscription."""
+        op = self._operator
+        errors: dict[str, str] = {}
+        suggested = self._account_in_use()
+        if user_input is not None:
+            values = _clean(user_input)
+            error = await _check_account(self.hass, op.source_options["dataset"], values)
+            if error is None:
+                return self.async_create_entry(title=op.name, data={CONF_OPERATOR: op.id, **values})
+            errors["base"], suggested = error, values
+        return self._account_form("account", op, suggested, errors)
+
+    def _account_form(self, step: str, op: Operator, suggested: Mapping[str, str], errors: dict[str, str]
+                      ) -> ConfigFlowResult:
+        schema = _account_schema()
+        if suggested:
+            schema = self.add_suggested_values_to_schema(schema, suggested)
+        return self.async_show_form(
+            step_id=step, data_schema=schema, errors=errors,
+            description_placeholders={"name": op.name, "url": op.key_url or "", "dataset": op.source_options["dataset"]})
+
+    async def async_step_reauth_account(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        entry = self._get_reauth_entry()
+        op = OPERATORS[entry.data[CONF_OPERATOR]]
+        errors: dict[str, str] = {}
+        # Everything but the password, which a new service account changes.
+        suggested = {k: entry.data.get(k, "") for k in ACCOUNT_KEYS if k != CONF_CLIENT_SECRET}
+        if user_input is not None:
+            values = _clean(user_input)
+            error = await _check_account(self.hass, op.source_options["dataset"], values)
+            if error is None:
+                return self.async_update_reload_and_abort(entry, data_updates=values)
+            errors["base"], suggested = error, values
+        return self._account_form("reauth_account", op, suggested, errors)
+
     async def async_step_reauth(self, entry_data: Mapping[str, Any]) -> ConfigFlowResult:
+        op = OPERATORS.get(entry_data.get(CONF_OPERATOR, ""))
+        if op is not None and op.needs_account:
+            return await self.async_step_reauth_account()
         return await self.async_step_reauth_confirm()
 
     async def async_step_reauth_confirm(self, user_input: dict[str, Any] | None = None
@@ -164,13 +246,25 @@ class IntercityRailConfigFlow(ConfigFlow, domain=DOMAIN):
 class IntercityRailOptionsFlow(OptionsFlow):
     async def async_step_init(self, user_input: dict[str, Any] | None = None
                               ) -> ConfigFlowResult:
+        op = OPERATORS.get(self.config_entry.data.get(CONF_OPERATOR, ""))
+        dataset = op.optional_dataset if op is not None else None
+        errors: dict[str, str] = {}
+        cur = self.config_entry.options
         if user_input is not None:
             user_input[CONF_SCAN_INTERVAL] = int(user_input[CONF_SCAN_INTERVAL])
-            return self.async_create_entry(title="", data=user_input)
-        cur = self.config_entry.options
+            if dataset is not None:
+                values = _clean(user_input)
+                kept = {k: v for k, v in user_input.items() if k not in ACCOUNT_KEYS}
+                if not any(values.values()):
+                    return self.async_create_entry(title="", data=kept)       # no account: the timetable alone
+                error = await _check_account(self.hass, dataset, values)
+                if error is None:
+                    return self.async_create_entry(title="", data={**kept, **values})
+                errors["base"], cur = error, {**kept, **values}
+            else:
+                return self.async_create_entry(title="", data=user_input)
         # The railroad's own interval when the user has not set one
         # (operators/base.py scan_interval_s; Brightline 60 s).
-        op = OPERATORS.get(self.config_entry.data.get(CONF_OPERATOR, ""))
         default = op.scan_interval_s if op is not None else DEFAULT_SCAN_INTERVAL
         schema = vol.Schema({
             vol.Required(CONF_SCAN_INTERVAL,
@@ -179,4 +273,13 @@ class IntercityRailOptionsFlow(OptionsFlow):
                     min=MIN_SCAN_INTERVAL, max=MAX_SCAN_INTERVAL, step=1,
                     unit_of_measurement="s", mode=NumberSelectorMode.BOX)),
         })
-        return self.async_show_form(step_id="init", data_schema=schema)
+        if dataset is None:
+            return self.async_show_form(step_id="init", data_schema=schema)
+        schema = schema.extend(_account_schema(required=False).schema)
+        schema = self.add_suggested_values_to_schema(schema, {k: cur.get(k, "") for k in ACCOUNT_KEYS})
+        return self.async_show_form(step_id="init_oresundstag", data_schema=schema, errors=errors,
+                                    description_placeholders={"url": PORTAL_URL, "dataset": dataset})
+
+    async def async_step_init_oresundstag(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        """Oresundstag's options have a text of their own; the step is the same."""
+        return await self.async_step_init(user_input)

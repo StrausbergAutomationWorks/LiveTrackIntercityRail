@@ -27,16 +27,19 @@ The Netherlands' NS (IC), Arriva and Keolis (the regional trains) read NS's vehi
 OVapi's timetable and delays, through the shared client, one entry per company, the thirteenth (2026-11-11, SSOT
 8.11; operators/ns.py). Transwa (Western Australia) reads the PTA's timetable alone, no realtime existing, through the
 shared client, the fourteenth (2026-11-14, SSOT 8.12;
-operators/wa_trains.py, entry "WA Trains").
+operators/wa_trains.py, entry "WA Trains"). DSB, DSB Vores Tog, Nordjyske Jernbaner and Midtjyske Jernbaner (Denmark)
+run on Rejseplanen's timetable, corrected by the live times each user's own Dataudveksleren subscription pushes, the
+seventeenth (operators/denmark.py, backlog 395).
 """
 
 from __future__ import annotations
 
 from .amtrak import AMTRAK
 from .base import (REGIONS, SOURCE_AMTRAKER, SOURCE_BRIGHTLINE_RT, SOURCE_DIGITRAFFIC, SOURCE_ENTUR, SOURCE_ENTUR_ET,
-                   SOURCE_IRISH_RAIL, SOURCE_JOURNEY_BEYOND, SOURCE_NS, SOURCE_QRT, SOURCE_RENFE, SOURCE_RENFE_LD, SOURCE_TFNSW, SOURCE_TRAFIKVERKET, SOURCE_TRANSPERTH, SOURCE_TRANSPORT_VIC,
+                   SOURCE_IRISH_RAIL, SOURCE_JOURNEY_BEYOND, SOURCE_NS, SOURCE_QRT, SOURCE_REJSEPLAN, SOURCE_RENFE, SOURCE_RENFE_LD, SOURCE_TFNSW, SOURCE_TRAFIKVERKET, SOURCE_TRANSPERTH, SOURCE_TRANSPORT_VIC,
                    SOURCE_VIA, SOURCES, Operator)
 from .brightline import BRIGHTLINE
+from .denmark import DENMARK
 from .go_ahead_norge import GO_AHEAD_NORGE
 from .irish_rail import IRISH_RAIL
 from .journey_beyond import JOURNEY_BEYOND
@@ -56,7 +59,7 @@ from .vy import VY
 OPERATORS: dict[str, Operator] = {op.id: op for op in (AMTRAK, BRIGHTLINE, GO_AHEAD_NORGE, IRISH_RAIL, JOURNEY_BEYOND, NSW_TRAINLINK,
                                                        QUEENSLAND_RAIL_TRAVEL,
                                                        RENFE_REGIONALS, RENFE_SPAIN, SJ_NORD, VIA_RAIL, VLINE, VR, VY,
-                                                       WA_TRAINS) + SWEDEN + NETHERLANDS}
+                                                       WA_TRAINS) + SWEDEN + NETHERLANDS + DENMARK}
 
 
 def regions_in_use() -> dict[str, str]:
@@ -76,6 +79,6 @@ def operators_in(region: str) -> list[Operator]:
 
 
 __all__ = ["OPERATORS", "REGIONS", "SOURCES", "SOURCE_AMTRAKER", "SOURCE_BRIGHTLINE_RT", "SOURCE_DIGITRAFFIC",
-           "SOURCE_ENTUR", "SOURCE_ENTUR_ET", "SOURCE_IRISH_RAIL", "SOURCE_JOURNEY_BEYOND", "SOURCE_NS", "SOURCE_QRT", "SOURCE_RENFE", "SOURCE_RENFE_LD", "SOURCE_TFNSW", "SOURCE_TRAFIKVERKET",
+           "SOURCE_ENTUR", "SOURCE_ENTUR_ET", "SOURCE_IRISH_RAIL", "SOURCE_JOURNEY_BEYOND", "SOURCE_NS", "SOURCE_QRT", "SOURCE_REJSEPLAN", "SOURCE_RENFE", "SOURCE_RENFE_LD", "SOURCE_TFNSW", "SOURCE_TRAFIKVERKET",
            "SOURCE_TRANSPERTH", "SOURCE_TRANSPORT_VIC", "SOURCE_VIA",
            "Operator", "operators_in", "regions_in_use"]
