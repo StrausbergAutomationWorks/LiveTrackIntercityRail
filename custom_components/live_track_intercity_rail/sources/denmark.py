@@ -291,6 +291,8 @@ def add_run(snap: Snapshot, run: rp.Run, geo: Mapping[str, Any], now: float, key
     ends = tuple(run.run.get("ends") or (names.get(calls[0][0], ""), names.get(calls[-1][0], "")))
     extra: dict[str, Any] = {"line_name": hover(feed, run.run, ends), NO_FIX_KEY: True,
                              "service_family": run.run["product"]}
+    if run.run["kind"] == rp.BUS:
+        extra["replacement_bus"] = True
     legs = (geo.get("dk_lines") or {}).get(run.rid)
     if legs:
         # The stretch it is on, counted on the timetable's own calls: a cancelled one is not in `times`.

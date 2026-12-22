@@ -47,9 +47,11 @@ from saw_livetrack.gtfs.realtime import Obs  # noqa: F401  (re-exported)
 # the bridge: Rejseplanen's; geo_location.py shows it).
 EXTRA_KEYS = ("line_name", "speed_kmh", "heading_octant", "destination", "marker_status",
               "departure_date", "santa_express", "stalled", "route_code", "route_color", "toward_hub",
-              "service_family", "trip_km", "observed_at_source", "brand", "service_direction", "lines_live", "credit")
+              "service_family", "trip_km", "observed_at_source", "brand", "service_direction", "lines_live", "credit",
+              "replacement_bus")
 RECORD_ONLY_KEYS = ("destination", "departure_date", "santa_express", "route_code", "route_color",
-                    "toward_hub", "service_family", "trip_km", "brand", "service_direction", "lines_live", "credit")
+                    "toward_hub", "service_family", "trip_km", "brand", "service_direction", "lines_live", "credit",
+                    "replacement_bus")
 # In an adapter's extras only, never copied to the record (not in EXTRA_KEYS):
 # the speed a HELD fix was reported with, for the along-route estimate
 # (projection.py). VIA holds a train's last fix while it has no position. Its presence

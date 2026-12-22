@@ -19,7 +19,7 @@ from its own published data.
 > railroads and countries. Is yours missing? [Suggest it](#help-it-grow), or
 > add it yourself: we will help you do it.
 
-**Status: 0.1.8, released; 0.1.9, with Denmark, is coming next.** In the Marketplace's catalog ([install it
+**Status: 0.1.10, released.** In the Marketplace's catalog ([install it
 below](#install-it-step-by-step)).
 
 Original work by StrausbergAutomationWorks. Not affiliated with, or endorsed
@@ -557,8 +557,8 @@ The label is the train number. Late from 3 minutes.
   Skjern changes colour there, from red to green.
 * **Nordjyske Jernbaner**: from Skagen and Hirtshals through Aalborg to Hobro.
 * **Midtjyske Jernbaner**: Holstebro to Skjern, and Vemb to Thyborøn.
-* **Replacement buses** (Togbus) are drawn as trains are, in the colour of the
-  line they replace.
+* **DSB's replacement buses** (Togbus) are placed as trains are and drawn as a
+  bus, in the colour of the line they replace.
 
 A train is shown from 5 minutes before it leaves. If the live times stop, the
 trains keep running on the timetable and the last delay known. After a restart,

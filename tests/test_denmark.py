@@ -155,6 +155,9 @@ class OnTheMap(unittest.TestCase):
         self.assertTrue(a["line_name"].startswith("Togbus 10128 · "), a["line_name"])
         # No train of the cut timetable calls where it does, so DSB's own red; the rule itself: Lines.test_replaced.
         self.assertEqual(a["marker_color"], look.DSB_RED)
+        self.assertEqual(a["marker_shape"], "bus")
+        self.assertNotIn("replacement_bus", a)
+        self.assertNotIn("marker_shape", look.dsb_styling({"service_family": "RE"}))
         rec = {"service_family": "RØD", "route_code": "RE"}
         self.assertEqual(look.dsb_styling(rec)["marker_color"], look.DSB_PRODUCTS["RE"])
 

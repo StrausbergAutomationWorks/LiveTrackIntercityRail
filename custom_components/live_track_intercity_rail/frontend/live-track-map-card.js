@@ -1,4 +1,4 @@
-/*! live-track-map-card 0.1.17+b2fef30 */
+/*! live-track-map-card 0.1.21+bbd642c */
 /*!
  * Third-party notices for the packages bundled in this file:
  *
@@ -15437,9 +15437,10 @@ function parseRingWidth(value) {
  * with a maple leaf and a wide outer band, VIA Rail's (Lee 2026-10-11 00:02). "shamrock": three heart-shaped
  * leaves and a stem, Irish Rail's InterCity trains (Lee 2026-11-09 00:53).
  * "pill": a stadium as tall as the marker and as wide as its label, the Netherlands' Intercity trains (D4a-pill,
- * 2026-11-28).
+ * 2026-11-28). "bus": a bus seen from the side with its label on the body, a railroad's replacement bus (D4a-bus,
+ * 2026-12-21).
  */
-const MARKER_SHAPES = Object.freeze(["star", "maple", "shamrock", "pill"]);
+const MARKER_SHAPES = Object.freeze(["star", "maple", "shamrock", "pill", "bus"]);
 
 /**
  * Where an emitter may ask for its label with `marker_label_placement`
@@ -15970,6 +15971,44 @@ class GeoJsonLayerConfig {
       opacity: this.opacity
     };
   }
+}
+
+/**
+ * The label of a publisher's checkbox in the layer control (Lee, 2026-11-19).
+ *
+ * A publisher (shapes D12, points D19) is a sensor, and Home Assistant builds
+ * its `friendly_name` as the DEVICE name followed by the entity's own name:
+ * "Live Track Weather" + "Storm reports". With a dozen of them the device
+ * name repeats on every line and makes each one too long. So the label drops
+ * the device name when the friendly name starts with it, as Home Assistant's
+ * own frontend does for an entity with a name of its own: "Storm reports".
+ * Any integration, nothing named in this file.
+ *
+ * - The dashboard's own `name` for the layer always wins, as before.
+ * - No device, a device name the friendly name does not start with, or a
+ *   friendly name that IS only the device name: the friendly name as before.
+ * - No friendly name: the entity id, as before.
+ *
+ * `former` is the label the card used before this change (the full friendly
+ * name) when it differs: a viewer's ticks are stored per label, so the
+ * control reads a choice stored under the old label once and keeps it.
+ * @param {object} hass Home Assistant's frontend object (states, entities, devices)
+ * @param {string} id the publisher's entity id
+ * @param {?string} itemName the dashboard's own `name`, if any
+ * @returns {{name: string, former: (string|undefined)}}
+ */
+function layerLabel(hass, id, itemName) {
+  if (itemName !== null && itemName !== undefined) return { name: itemName || id, former: undefined };
+  const fn = hass?.states?.[id]?.attributes?.friendly_name;
+  if (typeof fn !== "string" || fn === "") return { name: id, former: undefined };
+  const deviceId = hass?.entities?.[id]?.device_id;
+  const device = deviceId ? hass?.devices?.[deviceId] : undefined;
+  const deviceName = device?.name_by_user || device?.name;
+  if (typeof deviceName === "string" && deviceName !== "" && fn.startsWith(deviceName + " ")) {
+    const own = fn.slice(deviceName.length + 1).trim();
+    if (own !== "") return { name: own, former: fn };
+  }
+  return { name: fn, former: undefined };
 }
 
 /**
@@ -17030,7 +17069,7 @@ const LINKS_MAX = 4;
 
 const isObj$4 = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 const https = (v) => (typeof v === "string" && /^https:\/\/[^\s"'<>]+$/.test(v) ? v : null);
-const str = (v, max) => (typeof v === "string" && v.trim() ? v.trim().slice(0, max) : null);
+const str$1 = (v, max) => (typeof v === "string" && v.trim() ? v.trim().slice(0, max) : null);
 const int = (v) => (Number.isInteger(v) && v > 0 && v < 10000 ? v : null);
 
 /**
@@ -17041,13 +17080,13 @@ const int = (v) => (Number.isInteger(v) && v > 0 && v < 10000 ? v : null);
  */
 function photoOf(v) {
   if (!isObj$4(v)) return null;
-  const url = https(v.url), page = https(v.page), credit = str(v.credit, 120);
+  const url = https(v.url), page = https(v.page), credit = str$1(v.credit, 120);
   if (!url || !page || !credit) return null;
   return {
     url, page, credit,
-    licence: str(v.licence, 60),
+    licence: str$1(v.licence, 60),
     licence_url: https(v.licence_url),
-    source: str(v.source, 60),
+    source: str$1(v.source, 60),
     width: int(v.width),
     height: int(v.height),
   };
@@ -17062,7 +17101,7 @@ function linksOf(v) {
   if (!Array.isArray(v)) return [];
   const out = [];
   for (const l of v) {
-    const url = https(l?.url), label = str(l?.label, 40);
+    const url = https(l?.url), label = str$1(l?.label, 40);
     if (url && label) out.push({ label, url });
     if (out.length === LINKS_MAX) break;
   }
@@ -17177,6 +17216,9 @@ function extrasHtml(attrs, title, trackShown = false) {
  *
  * With no route and no next stop, the names alone make the second line
  * (D4b, 2026-12-06): "Alpha Field → Bravo Town", the missing side blank.
+ *
+ * An aircraft with no route says what it is instead, its type and registration
+ * ("Airbus A350-900 · B-307Y"; 2026-12-17).
  *
  * Last, a photo with its credit when the entity publishes `marker_photo`
  * (06_MAP_CONTRACT.md D4g, backlog 346; Lee 2026-11-16): MarkerExtras.js.
@@ -17382,6 +17424,47 @@ function sourceText(a) {
 }
 
 /**
+ * Is this marker an aircraft? One on the map's air layers whose identity is its 24-bit address, as Live Track Aircraft
+ * and Live Track SALT publish it ("~" first when a ground station made the track).
+ * @param {object} a attributes
+ * @returns {boolean}
+ */
+function isAircraft(a) {
+  return (a?.map_layer === "air" || a?.map_layer === "air_low") && /^~?[0-9a-f]{6}$/i.test(text(a?.identity) ?? "");
+}
+
+/**
+ * The type as a person reads it: its name, else its designator.
+ * @param {object} a attributes
+ * @returns {string|null}
+ */
+function typeText(a) {
+  return text(a?.aircraft_name) ?? text(a?.aircraft_type);
+}
+
+/**
+ * The registration, from the feed, else from the list or registry that knows this address.
+ * @param {object} a attributes
+ * @returns {string|null}
+ */
+function registrationText(a) {
+  return text(a?.registration) ?? text(a?.list_registration);
+}
+
+/**
+ * The hover box's line for an aircraft with no route: "Airbus A350-900 · B-307Y"; null with a route, or with neither.
+ * The registration is left out when the box already opens with it (a private aircraft's call sign).
+ * @param {object} a attributes
+ * @returns {string|null}
+ */
+function typeLine(a) {
+  if (!isAircraft(a) || routeText(a)) return null;
+  const reg = registrationText(a);
+  const same = reg !== null && reg.replace(/-/g, "") === (flightText(a) ?? "").replace(/-/g, "");
+  return [typeText(a), same ? null : reg].filter(Boolean).join(OPERATOR_SEPARATOR) || null;
+}
+
+/**
  * The whole box as HTML, every line escaped.
  * @param {object} a attributes
  * @param {string} fallback the first line when there is nothing better
@@ -17393,6 +17476,8 @@ function hoverHtml(a, fallback, nowMs) {
   const first = escapeHtml(titleLine(a, fallback));
   const second = detailLine(a, nowMs);
   let html = second ? `${first}<br>${escapeHtml(second)}` : first;
+  const type = typeLine(a);
+  if (type) html += `<br>${escapeHtml(type)}`;
   const names = airportLines(a);
   if (names.length) html += `<div class="hover-airports">${names.map(escapeHtml).join("<br>")}</div>`;
   const source = sourceText(a);
@@ -17412,14 +17497,14 @@ const STORM_SOURCE_TEXT = Object.freeze({
   jtwc_eonet: "JTWC via NASA EONET",
 });
 
-const POINTS16 = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE",
+const POINTS16$1 = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE",
   "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
 
 /**
  * @param {*} v
  * @returns {number|null} a finite number, else null
  */
-function num(v) {
+function num$1(v) {
   return typeof v === "number" && Number.isFinite(v) ? v : null;
 }
 
@@ -17438,16 +17523,16 @@ function isStorm(a) {
  */
 function stormLines(a) {
   const out = [];
-  const kmh = num(a?.max_wind_kmh);
-  const hpa = num(a?.pressure_hpa);
+  const kmh = num$1(a?.max_wind_kmh);
+  const hpa = num$1(a?.pressure_hpa);
   const parts = [];
   if (kmh !== null) parts.push(`${Math.round(kmh / 1.852)} kt (${Math.round(kmh)} km/h)`);
   if (hpa !== null) parts.push(`${Math.round(hpa)} hPa`);
   if (parts.length) out.push(parts.join(", "));
-  const c = num(a?.course_deg);
-  const s = num(a?.speed_kmh);
+  const c = num$1(a?.course_deg);
+  const s = num$1(a?.speed_kmh);
   if (c !== null && s !== null) {
-    const point = POINTS16[Math.round((((c % 360) + 360) % 360) / 22.5) % 16];
+    const point = POINTS16$1[Math.round((((c % 360) + 360) % 360) / 22.5) % 16];
     out.push(`Moving ${point} at ${Math.round(s)} km/h`);
   }
   return out;
@@ -17461,7 +17546,7 @@ function stormLines(a) {
 function stormSourceText(a) {
   const s = text(a?.storm_source);
   if (!s || !Object.prototype.hasOwnProperty.call(STORM_SOURCE_TEXT, s)) return null;
-  const n = num(a?.advisory_number);
+  const n = num$1(a?.advisory_number);
   return n !== null ? `${STORM_SOURCE_TEXT[s]}, advisory ${Math.round(n)}` : STORM_SOURCE_TEXT[s];
 }
 
@@ -17476,6 +17561,323 @@ function stormHtml(a, fallback) {
   if (src) html += `<div class="hover-source">${escapeHtml(src)}</div>`;
   return html;
 }
+
+/**
+ * An aircraft's own click box (06_MAP_CONTRACT.md D4l): what the integration knows, in one place, photo or not.
+ *
+ * Home Assistant's dialog for a `geo_location` shows its distance and its history and keeps every attribute behind its
+ * menu, so a click on an aircraft without a photo told the viewer nothing about it. Every aircraft answers a click with
+ * this box now: the flight, the route with its time and airports, then the type, registration, operator, hex code,
+ * altitude, speed and the rest, then the photo (D4g, D4i) and "Details", which opens that dialog.
+ *
+ * Only published attributes are shown, and an absent one leaves no row. Feed text is escaped.
+ */
+
+const FT_PER_M = 3.28084;
+const KMH_PER_KT = 1.852;
+const LEVEL_MS = 2.5;                                  // under about 500 ft a minute is level
+const POINTS16 = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE",
+  "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
+
+const str = (v) => (typeof v === "string" && v.trim() ? v.trim() : null);
+const num = (v) => (typeof v === "number" && Number.isFinite(v) ? v : null);
+const whole = (v) => Math.round(v).toLocaleString("en-US");
+
+/**
+ * The altitude as pilots and as everyone else read it, and which way it is going.
+ * @param {object} a attributes
+ * @returns {string|null}
+ */
+function altitudeText(a) {
+  const m = num(a?.altitude_m);
+  if (m === null) return null;
+  const rate = num(a?.vertical_rate_ms);
+  const way = str(a?.climb_status) ?? (rate === null ? null : rate > LEVEL_MS ? "climbing" : rate < -LEVEL_MS ? "descending" : "level");
+  return `${whole(m * FT_PER_M)} ft (${whole(m)} m)${way ? `, ${way}` : ""}`;
+}
+
+/**
+ * How this viewer's Home Assistant writes a time of day: their 12 or 24 hour choice, and the server's zone when they
+ * chose it. Anything not chosen is the browser's.
+ * @param {object} hass
+ * @returns {object} Intl.DateTimeFormat options
+ */
+function clockOptions(hass) {
+  const out = {}, locale = hass?.locale;
+  if (locale?.time_format === "12") out.hour12 = true;
+  if (locale?.time_format === "24") out.hourCycle = "h23";
+  if (locale?.time_zone === "server" && str(hass?.config?.time_zone)) out.timeZone = hass.config.time_zone;
+  return out;
+}
+
+/**
+ * @param {*} iso an instant
+ * @param {object} options clockOptions
+ * @returns {string|null} its time of day
+ */
+function clock$2(iso, options) {
+  const t = typeof iso === "string" ? Date.parse(iso) : NaN;
+  return Number.isFinite(t)
+    ? new Date(t).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit", ...options }) : null;
+}
+
+/**
+ * The box's rows: what is known, in order, as plain text.
+ * @param {object} a attributes
+ * @param {object} [options] clockOptions
+ * @returns {[string, string][]}
+ */
+function aircraftRows(a, options = {}) {
+  const code = str(a?.aircraft_type), type = typeText(a);
+  const speed = num(a?.speed_kmh), course = num(a?.course_deg) ?? num(a?.heading_deg);
+  const callsign = str(a?.callsign), hex = str(a?.identity);
+  return [
+    ["Type", type && code && !type.includes(code) ? `${type} (${code})` : type],
+    ["Registration", registrationText(a)],
+    ["Operator", str(a?.operator) ?? str(a?.airline_short)],
+    ["Call sign", callsign && callsign !== flightText(a) ? callsign : null],
+    ["Hex code", hex && (a?.identity_hidden === true ? `${hex.toUpperCase()} (temporary, for privacy)` : hex.toUpperCase())],
+    ["Altitude", altitudeText(a)],
+    ["Speed", speed === null ? null : `${whole(speed / KMH_PER_KT)} kt (${whole(speed)} km/h)`],
+    ["Direction", course === null ? null
+      : `${POINTS16[Math.round((((course % 360) + 360) % 360) / 22.5) % 16]} (${Math.round(((course % 360) + 360) % 360)}°)`],
+    ["Squawk", str(a?.squawk)],
+    ["Last heard", clock$2(a?.last_seen ?? a?.observed_at, options)],
+  ].filter((r) => r[1]);
+}
+
+/**
+ * The box above its photo, as HTML, every text escaped.
+ * @param {object} a attributes
+ * @param {string} title the hover box's first line
+ * @param {number} nowMs epoch milliseconds
+ * @param {object} [options] clockOptions
+ * @returns {string}
+ */
+function aircraftHtml(a, title, nowMs, options = {}) {
+  const line = detailLine(a, nowMs), names = airportLines(a), source = sourceText(a);
+  const route = line ? `<div class="ltmc-route"><b>${escapeHtml$1(line)}</b>`
+    + names.map((n) => `<br>${escapeHtml$1(n)}`).join("")
+    + (source ? `<div class="ltmc-route-source">Route from ${escapeHtml$1(source)}</div>` : "") + `</div>` : "";
+  const rows = aircraftRows(a, options).map(([k, v]) => `<tr><th>${k}</th><td>${escapeHtml$1(v)}</td></tr>`).join("");
+  return `<div class="ltmc-aircraft"><div class="ltmc-title">${escapeHtml$1(title)}</div>${route}`
+    + (rows ? `<table>${rows}</table>` : "") + `</div>`;
+}
+
+/**
+ * The hover box keeps itself inside the map (06_MAP_CONTRACT.md D4b).
+ *
+ * Leaflet opens a tooltip on the side it is told and lets the map's edge cut it off. Opened upward, a box with a photo
+ * is about 215 px tall, so for a marker in the top of the map its first lines, the flight and the route, were cut away
+ * and only the photo was left. Here the box goes above its marker when it fits there, else below, else beside it,
+ * slides along the edge to stay on the map, and keeps clear of the map's own controls and the overview panel.
+ */
+
+/** Between the box and the map's edge, px. */
+const EDGE_PAD = 4;
+/** Leaflet's stylesheet moves a tooltip this far off its marker, for the little arrow, px. */
+const ARROW = 6;
+/** The arrow stays this far from the box's corners, px. */
+const ARROW_INSET = 12;
+
+/**
+ * How much of a box cannot be seen, px²: outside the view, or under an obstacle.
+ * @param {{x: number, y: number}} p the box's top left corner
+ * @param {{w: number, h: number}} box
+ * @param {{w: number, h: number}} view
+ * @param {{x0: number, y0: number, x1: number, y1: number}[]} obstacles
+ * @returns {number}
+ */
+function hidden(p, box, view, obstacles) {
+  const over = (x0, y0, x1, y1) => Math.max(0, Math.min(p.x + box.w, x1) - Math.max(p.x, x0))
+    * Math.max(0, Math.min(p.y + box.h, y1) - Math.max(p.y, y0));
+  let out = box.w * box.h - over(0, 0, view.w, view.h);
+  for (const o of obstacles) out += over(o.x0, o.y0, o.x1, o.y1);
+  return out;
+}
+
+/**
+ * Where the box goes. All in the map container's pixels; the result is the box as SEEN, its arrow's margin included.
+ * @param {{x: number, y: number}} at the marker's centre
+ * @param {number} gap from the marker's centre to the arrow's tip
+ * @param {{w: number, h: number}} box
+ * @param {{w: number, h: number}} view the map's size
+ * @param {{x0: number, y0: number, x1: number, y1: number}[]} [obstacles] what lies over the map
+ * @returns {{side: string, x: number, y: number, tip: number}} `tip`: how far the arrow is off the box's middle
+ */
+function placeBox(at, gap, box, view, obstacles = []) {
+  // The start wins when the box is larger than the map: its first lines are the ones to read.
+  const slide = (v, len, size) => Math.max(EDGE_PAD, Math.min(v, size - len - EDGE_PAD));
+  const x = slide(at.x - box.w / 2, box.w, view.w);
+  const y = slide(at.y - box.h / 2, box.h, view.h);
+  const off = gap + ARROW;
+  let best = null;
+  for (const c of [
+    { side: "top", x, y: at.y - off - box.h },
+    { side: "bottom", x, y: at.y + off },
+    { side: "right", x: at.x + off, y },
+    { side: "left", x: at.x - off - box.w, y },
+  ]) {
+    const h = hidden(c, box, view, obstacles);
+    if (best === null || h < best.h - 1) best = { ...c, h };   // in this order when two are as good
+    if (best.h < 1) break;
+  }
+  const along = best.side === "top" || best.side === "bottom"
+    ? [at.x - (best.x + box.w / 2), box.w] : [at.y - (best.y + box.h / 2), box.h];
+  const room = Math.max(0, along[1] / 2 - ARROW_INSET);
+  return { side: best.side, x: best.x, y: best.y, tip: Math.max(-room, Math.min(room, along[0])) };
+}
+
+/**
+ * What lies over the map: its controls and the card's own buttons, and the overview panel beside it.
+ * @param {HTMLElement} container the map's container
+ * @returns {{x0: number, y0: number, x1: number, y1: number}[]} in the container's pixels
+ */
+function obstaclesOf(container) {
+  const c = container.getBoundingClientRect();
+  // The locate and grouping buttons are the card's own, straight in the map's element.
+  const found = [...container.querySelectorAll(".leaflet-control, :scope > ha-icon-button")];
+  const overview = container.getRootNode?.()?.querySelector?.("#overview");
+  // On a phone the panel is a sheet along the bottom, in the page's top layer: the element around it has no size.
+  if (overview) found.push(overview.shadowRoot?.querySelector(".sheet") ?? overview);
+  const out = [];
+  for (const el of found) {
+    const r = el.getBoundingClientRect();
+    if (r.width > 0 && r.height > 0) {
+      out.push({ x0: r.left - c.left, y0: r.top - c.top, x1: r.right - c.left, y1: r.bottom - c.top });
+    }
+  }
+  return out;
+}
+
+/** A Leaflet tooltip placed by placeBox. Option `gap`: from the marker's centre to the arrow's tip, px. */
+const HoverBox = leafletSrcExports.Tooltip.extend({
+  _setPosition(pos) {
+    const map = this._map, el = this._container;
+    const at = map.layerPointToContainerPoint(pos), size = map.getSize();
+    const p = placeBox(at, this.options.gap ?? 0, { w: el.offsetWidth, h: el.offsetHeight }, { w: size.x, h: size.y },
+      obstaclesOf(map.getContainer()));
+    for (const side of ["top", "bottom", "left", "right"]) el.classList.toggle(`leaflet-tooltip-${side}`, side === p.side);
+    el.style.setProperty("--ltmc-tip", `${Math.round(p.tip)}px`);
+    // Leaflet's stylesheet adds the arrow's margin on this side: the element sits that much short of where it is seen.
+    const m = { top: [0, ARROW], bottom: [0, -ARROW], left: [ARROW, 0], right: [-ARROW, 0] }[p.side];
+    leafletSrcExports.DomUtil.setPosition(el, pos.add(new leafletSrcExports.Point(Math.round(p.x - at.x + m[0]), Math.round(p.y - at.y + m[1]))));
+  },
+});
+
+/**
+ * The click box opens clear of what lies over the map (06_MAP_CONTRACT.md D4b): the overview panel, the zoom, locate
+ * and layer buttons, the credits.
+ *
+ * Leaflet moves the map when a popup opens, just far enough to bring it inside the map's edges. It knows nothing of
+ * what lies over the map, so in a narrow window the box opened partly behind the panel and the zoom buttons, its
+ * title and route under them. Here the map moves by the least that leaves the box clear of those too, and for every
+ * popup of the card: an aircraft's, a ship's, a warning area's.
+ */
+
+/** Between the box and what lies over the map, px. A box is moved only once it is covered, and then this far off. */
+const CLEARANCE = 8;
+/** How often one opening may look again after moving the map: the panel can have changed, or the map may not go there. */
+const LOOKS = 3;
+
+/**
+ * Where a box goes so that nothing lies over it, as near as can be to where it is. All in the map container's pixels.
+ * @param {{x: number, y: number, w: number, h: number}} box where Leaflet has it
+ * @param {{w: number, h: number}} view the map's size
+ * @param {{x: number, y: number}} pad kept free along the map's edges
+ * @param {{x0: number, y0: number, x1: number, y1: number}[]} [obstacles] what lies over the map
+ * @returns {{x: number, y: number}} its top left corner; where it is now when that is good, or cannot be bettered
+ */
+function clearPlace(box, view, pad, obstacles = []) {
+  const covered = (p, grow) => obstacles.reduce((sum, o) => sum
+    + Math.max(0, Math.min(p.x + box.w, o.x1 + grow) - Math.max(p.x, o.x0 - grow))
+    * Math.max(0, Math.min(p.y + box.h, o.y1 + grow) - Math.max(p.y, o.y0 - grow)), 0);
+  // The start wins when the box is larger than the map: its first lines are the ones to read.
+  const inX = (v) => Math.max(pad.x, Math.min(v, view.w - box.w - pad.x));
+  const inY = (v) => Math.max(pad.y, Math.min(v, view.h - box.h - pad.y));
+  const here = { x: inX(box.x), y: inY(box.y) };
+  if (covered(here, 0) < 1) return here;
+  // Beside, above or below each obstacle: the nearest clear place has one of these for each of its two edges.
+  const xs = [here.x], ys = [here.y];
+  for (const o of obstacles) {
+    xs.push(inX(o.x1 + CLEARANCE), inX(o.x0 - CLEARANCE - box.w));
+    ys.push(inY(o.y1 + CLEARANCE), inY(o.y0 - CLEARANCE - box.h));
+  }
+  let best = { ...here, hidden: covered(here, CLEARANCE - 1), far: 0 };
+  for (const x of xs) {
+    for (const y of ys) {
+      const p = { x, y, hidden: covered({ x, y }, CLEARANCE - 1), far: (x - here.x) ** 2 + (y - here.y) ** 2 };
+      if (p.hidden < best.hidden - 1 || (p.hidden < best.hidden + 1 && p.far < best.far)) best = p;
+    }
+  }
+  return { x: best.x, y: best.y };
+}
+
+/**
+ * The most height a box can have somewhere on the map with nothing over it: the whole map's beside a panel, less
+ * below one in a window too narrow for both, or above the overview's sheet on a phone.
+ * @param {number} w the box's width
+ * @param {{w: number, h: number}} view the map's size
+ * @param {{x0: number, y0: number, x1: number, y1: number}[]} obstacles
+ * @returns {number} px
+ */
+function freeHeight(w, view, obstacles) {
+  const inX = (v) => Math.max(0, Math.min(v, view.w - w));
+  let best = 0;
+  for (const x of [0, view.w, ...obstacles.flatMap((o) => [o.x1, o.x0 - w])].map(inX)) {
+    let from = 0;
+    for (const o of obstacles.filter((b) => b.x0 < x + w && b.x1 > x).sort((a, b) => a.y0 - b.y0)) {
+      best = Math.max(best, Math.min(o.y0, view.h) - from);
+      from = Math.max(from, o.y1);
+    }
+    best = Math.max(best, view.h - from);
+  }
+  return best;
+}
+
+const leaflet = { adjustPan: leafletSrcExports.Popup.prototype._adjustPan, onAdd: leafletSrcExports.Popup.prototype.onAdd, getEvents: leafletSrcExports.Popup.prototype.getEvents };
+
+leafletSrcExports.Popup.include({
+  onAdd(map) {
+    this._ltmcHeld = this._ltmcPanning = false;
+    return leaflet.onAdd.call(this, map);
+  },
+
+  getEvents() {
+    return { ...leaflet.getEvents.call(this), dragstart: this._ltmcHold };
+  },
+
+  /** The viewer moved the map: it stays where they put it, and an open box no longer pulls it along. */
+  _ltmcHold() {
+    this._ltmcHeld = true;
+  },
+
+  /** Leaflet calls this when the box opens, when its content changes and when its marker moves. */
+  _adjustPan() {
+    if (this.options.keepInView) leaflet.adjustPan.call(this);
+    else if (this.options.autoPan && !this._ltmcHeld && !this._ltmcPanning) this._ltmcClear(LOOKS);
+  },
+
+  /**
+   * Move the map so that the box is clear, and look again when the map has come to rest.
+   * @param {number} looks how often it may still look
+   */
+  _ltmcClear(looks) {
+    const map = this._map, el = this._container, size = map.getSize(), pad = new leafletSrcExports.Point(...[].concat(this.options.autoPanPadding));
+    const h = el.offsetHeight + (parseInt(leafletSrcExports.DomUtil.getStyle(el, "marginBottom"), 10) || 0);
+    const at = map.layerPointToContainerPoint(leafletSrcExports.DomUtil.getPosition(el).add(new leafletSrcExports.Point(this._containerLeft, -h - this._containerBottom)));
+    const to = clearPlace({ x: at.x, y: at.y, w: this._containerWidth, h }, { w: size.x, h: size.y }, pad, obstaclesOf(map.getContainer()));
+    const by = new leafletSrcExports.Point(at.x - to.x, at.y - to.y).round();
+    if (!by.x && !by.y) return;
+    map._panAnim?.stop();
+    this._ltmcPanning = true;
+    map.once("moveend", () => {
+      this._ltmcPanning = false;
+      if (this._map === map && !this._ltmcHeld && looks > 1) this._ltmcClear(looks - 1);
+    });
+    map.fire("autopanstart").panBy(by);
+  },
+});
 
 /**
  * A marker's photo, looked up when the viewer first hovers it (06_MAP_CONTRACT.md D4i `marker_photo_lookup`,
@@ -18232,7 +18634,10 @@ class CanvasMarker {
     // The hover clock must see THIS object as the entity's marker (Entity._startTooltipClock).
     dom.off("tooltipopen");
     dom.off("tooltipclose");
-    dom.on("tooltipopen", () => entity._startTooltipClock?.(self));
+    dom.on("tooltipopen", () => {
+      entity._startTooltipClock?.(self);
+      entity._closeHoverBehindPopup?.(dom);   // off() above took this with it: the hover box stayed behind the popup
+    });
     dom.on("tooltipclose", () => entity._stopTooltipClock?.());
     // A click popup PINS the promoted marker in the DOM: taking the DOM marker off the map closes
     // its popup (Leaflet binds `remove: closePopup`), so on mouseout the popup vanished before the
@@ -20081,8 +20486,14 @@ class Entity {
     this._currentLatLng = new leafletSrcExports.LatLng(entry.latitude, entry.longitude);
   }
 
+  /**
+   * The entity's name as a marker shows it. Home Assistant puts the device's name in front of it ("Air Warfare Crimean
+   * Bridge road"); the marker leaves that off, as the layer list does (util/LayerLabel.js).
+   * @returns {string} the name, or the entity id without one
+   */
   get friendlyName() {
-    return this.attributes.friendly_name ?? this.id;
+    if (typeof this.attributes.friendly_name !== "string") return this.attributes.friendly_name ?? this.id;
+    return layerLabel(this.hass, this.id, null).name;
   }
 
   /** @returns {string} */
@@ -20160,6 +20571,8 @@ class Entity {
       if (!ok || this.removed) return;
       this.refreshTooltip();
       this.refreshMarkerPopup();
+      // An aircraft's box that is open already gets its photo (D4l); its buttons are answered on the popup itself.
+      if (this._hasAircraftBox() && this.marker?.isPopupOpen?.()) this.marker.getPopup?.()?.update();
     });
   }
 
@@ -20345,6 +20758,7 @@ class Entity {
       }
 
       this.refreshMarkerPopup();
+      this._refreshAircraftBox();
       this.refreshMarkerPicture();
       this.refreshMarkerRotation();
       this.refreshMarkerColor();
@@ -20596,22 +21010,35 @@ class Entity {
     this._currentArrow = wanted;
   }
   /**
-   * Does a click open the popup: D4e's `marker_info`, or D4g's photo or links?
+   * Does a click open the popup: D4e's `marker_info`, D4g's photo or links, or an aircraft's own box (D4l)?
    * @returns {boolean}
    */
   _wantsPopup() {
-    return infoOf(this.attributes?.marker_info) !== null || hasExtras(this._photoAttrs());
+    return infoOf(this.attributes?.marker_info) !== null || hasExtras(this._photoAttrs()) || this._hasAircraftBox();
   }
 
   /**
-   * The click popup: D4e's text, then D4g's photo, credit and links, and "Details", which opens Home
-   * Assistant's own dialog for the entity (the click no longer does). Content is a function: read on open.
+   * An aircraft answers a click with its own box (D4l), unless the dashboard gives it another tap action.
+   * @returns {boolean}
+   */
+  _hasAircraftBox() {
+    return isAircraft(this.attributes) && (this.config.tapAction?.action ?? "more-info") === "more-info";
+  }
+
+  /**
+   * The click popup: an aircraft's own box (D4l) or D4e's text, then D4g's photo, credit and links, and "Details",
+   * which opens Home Assistant's own dialog for the entity (the click no longer does). Content is a function: read on
+   * open, and again when a photo arrives.
    * @param {object} marker
    */
   _bindPopup(marker) {
     marker.bindPopup(() => {
       const info = infoOf(this.attributes?.marker_info);
       const attrs = this._photoAttrs();   // D4i: a looked-up photo counts as the entity's own
+      if (this._hasAircraftBox()) {
+        this._fitPopup(marker);
+        return this._aircraftHtml() + (info ? infoHtml(info) : "") + extrasHtml(attrs, undefined, Boolean(this._track));
+      }
       if (!hasExtras(attrs)) return info ? infoHtml(info) : "";
       // D4e's text carries its own title; otherwise the popup is named as the hover box is (it closes now)
       const shown = Boolean(this._track);
@@ -20622,29 +21049,79 @@ class Entity {
     marker._ltmcPopupWired = true;
     // The hover box must not sit behind the popup. Leaflet 1.9 opens a hover tooltip on `click` as well as on
     // mouseover (leaflet-src.js _initTooltipInteractions), after the popup's own click handler: close it a tick later.
-    marker.on("tooltipopen", () => {
-      if (marker.isPopupOpen?.()) setTimeout(() => { if (marker.isPopupOpen?.()) marker.closeTooltip(); }, 0);
-    });
+    marker.on("tooltipopen", () => this._closeHoverBehindPopup(marker));
     marker.on("popupopen", (e) => {
       marker.closeTooltip?.();
+      this._askPhoto();   // D4i: a tap on a phone opens this without a hover before it
       const box = e.popup?.getElement?.();
-      // D4h: "Track" fetches and draws the track, "Hide track" takes it off; the popup closes so the line shows.
-      const track = box?.querySelector(".ltmc-track-button");
-      if (track) {
-        track.onclick = () => {
+      if (!box) return;
+      // On the popup, not on its buttons: the content is written again when a photo arrives, and the popup stays.
+      box.onclick = (ev) => {
+        if (ev.target?.closest?.(".ltmc-track-button")) {
+          // D4h: "Track" fetches and draws the track, "Hide track" takes it off; the popup closes so the line shows.
           marker.closePopup();
           this.toggleTrack();
-        };
-      }
-      const button = box?.querySelector(".ltmc-details-button");
-      if (!button) return;
-      button.onclick = () => {
-        marker.closePopup();
-        const ev = new Event("hass-action", { bubbles: true, composed: true });
-        ev.detail = { config: { entity: this.id, tap_action: { action: "more-info" } }, action: "tap" };
-        (marker.getElement?.() ?? this.map.getContainer()).dispatchEvent(ev);
+        } else if (ev.target?.closest?.(".ltmc-details-button")) {
+          marker.closePopup();
+          this._openDialog();
+        }
       };
     });
+  }
+
+  /**
+   * The hover box closes a tick after it opens while the click popup is open. Called here for a page element's marker,
+   * and by CanvasMarker, which takes the marker's own tooltip handlers off and puts its own on.
+   * @param {object} marker
+   */
+  _closeHoverBehindPopup(marker) {
+    if (marker.isPopupOpen?.()) setTimeout(() => { if (marker.isPopupOpen?.()) marker.closeTooltip(); }, 0);
+  }
+
+  /**
+   * Open Home Assistant's own dialog for this entity. ! ASKED FROM THE CARD, NEVER FROM THE MARKER: a marker drawn on
+   * the canvas has no element of its own (CanvasMarker.getElement answers a stand-in that cannot dispatch), and a
+   * hovered one loses its element when its popup closes, so "Details" closed the popup and opened nothing
+   * (seen live 2026-12-17). CanvasMarkerLayer._tap asks the same way.
+   */
+  _openDialog() {
+    const container = this.map.getContainer();
+    const ev = new Event("hass-action", { bubbles: true, composed: true });
+    ev.detail = { config: { entity: this.id, tap_action: { action: "more-info" } }, action: "tap" };
+    (container.getRootNode?.()?.host ?? container).dispatchEvent(ev);
+  }
+
+  /**
+   * The aircraft's box above its photo (D4l).
+   * @returns {string}
+   */
+  _aircraftHtml() {
+    const a = this.attributes ?? {};
+    return aircraftHtml(a, titleLine(a, this.tooltip), Date.now(), clockOptions(this.hass));
+  }
+
+  /**
+   * The aircraft's box is taller than a text popup: as tall as the map leaves room for clear of the
+   * overview and the buttons, and it scrolls beyond that.
+   * Set while Leaflet reads the content, before it lays the popup out.
+   * @param {object} marker
+   */
+  _fitPopup(marker) {
+    const popup = marker.getPopup?.();
+    const size = this.map.getSize?.(), box = this.map.getContainer?.();
+    if (!popup || !size?.y) return;
+    const AIRCRAFT_BOX_WIDTH = 330;   // 280 px of lines (MapCard's stylesheet) in Leaflet's frame
+    const height = box?.getBoundingClientRect ? freeHeight(AIRCRAFT_BOX_WIDTH, { w: size.x, h: size.y }, obstaclesOf(box)) : size.y;
+    popup.options.maxHeight = Math.max(160, height - 90);
+  }
+
+  /**
+   * An open box follows its aircraft: the lines are written again, the photo and the buttons are left alone.
+   */
+  _refreshAircraftBox() {
+    if (!this.marker?.isPopupOpen?.() || !this._hasAircraftBox()) return;
+    const el = this.marker.getPopup?.()?.getElement?.()?.querySelector(".ltmc-aircraft");
+    if (el) el.outerHTML = this._aircraftHtml();
   }
 
   /**
@@ -21273,10 +21750,10 @@ class Entity {
     if (hasInfo) this._bindPopup(marker);
     this._hasPopup = hasInfo;
     if (!this.config.distanceEntity) {
-      marker.bindTooltip(() => this.tooltipHtml(), {
-        direction: "top",
-        offset: [0, -this.config.size / 2 - 4]
-      });
+      // HoverBox: above the marker when it fits there, else where it does (D4b, 2026-12-17).
+      const box = new HoverBox({ direction: "top", gap: this.config.size / 2 + 4 });
+      box.setContent(() => this.tooltipHtml());
+      marker.bindTooltip(box);
       marker.on("tooltipopen", () => this._startTooltipClock(marker));
       marker.on("tooltipclose", () => this._stopTooltipClock());
     }
@@ -22007,7 +22484,7 @@ class MapConfig {
 
 }
 
-/* global "0.1.17+b2fef30" */
+/* global "0.1.21+bbd642c" */
 
 /**
  * This card's version, stamped in at build time by build/stamp-version.js:
@@ -22017,7 +22494,7 @@ class MapConfig {
  * "0.0.0-unbuilt", which can never be mistaken for a release.
  * @type {string}
  */
-const VERSION = "0.1.17+b2fef30" ;
+const VERSION = "0.1.21+bbd642c" ;
 
 class HaUrlResolveService {
   hass;
@@ -22125,6 +22602,285 @@ class LayerUrl {
   }
 }
 
+/**
+ * The land and water boundary between Crimea and the rest of Ukraine, west to east, from the territorial sea's line in
+ * the Black Sea to the one in the Sea of Azov: OpenStreetMap's boundary of the Autonomous Republic of Crimea (relation
+ * 72639, read 2026-12-19), as an encoded polyline at 5 decimals (latitude, longitude).
+ * (c) OpenStreetMap contributors, ODbL 1.0: https://www.openstreetmap.org/copyright
+ */
+const CRIMEA_LINE = "oouvGk|_gE{g@_hRk~Fq_R}gI{pi@{kGuya@sgG_ia@srHmzHeaGbvB{fBo|Aw_BskDe@}BoC{MmEkXyEkYqDiUeBeKgB{KoB{MqDkRS_@_GyKkWrb@kW~DuJ~A_H`AyFdAqN~BuE`BmJfAoK~A}CJqYhFaz@xMms@lLqfAfQkf@dImdAdObAbU@|EcAlAgCYaAaDsCeN}@oDgTdDwi@xI_D}c@wCoAQaAl@}BjAu@@gDqEyw@mFspAQgE|@{AhDaGjD}I~BwD|A{DdCiIhEwOtDwNdDqLlAcG`KaVvv@o\\p`@yzA~FuPfAqD`BgPC_CnAcNx@qJV_C~BsKjm@icBjy@e}B`AqIn@iDC{Dz@cCwBiLwA}FGgHuGca@yYwr@Wu@Si@wKs\\}S{u@cUssAsJebAWsNM_HIsFUeIW}JGcHQ}FIwEY_KxXqhFhCgIpAwEx@kCdDyKpBuG|DmMzGuTviCaqEpI_NxbBcmG`sAuaEhg@epAzr@qsAljA}kFf@}Bp^ebBgB}Ls@iF}FeN_C{EwEqK{J}U}BqGgD}JuAcEiD_XAkm@h_AqcFfBwHlBaI~AsFbCuFnC_HrDqJ|DaInCuEtD{G`CwDfGoIxDiFbGeIdFwE~HwHdDsCdL_KrL{JbL{Jb{@ktBzN}]nCmIlBsGnFeLnJcR`CkEzAeEdD_IdC{JtC{Jf@qDXaDnAsMj~@uzGlAmKVaCdCgS`AaJrBkPj@mHzAyK@iD@cGDcMIkDk@wFw@mMaA}Mu@yJy@uJw@cLgrAwwIfs@{mAdAiGrBqM^yBnD}OlBeH~DgOzGwT~iGaqIj@w@~OqT`W{Oba@aPnCeA|Hv@`Jg@hIyAjJ_DhFsBnHcC|DaDxHyGnFoDfGoFjJ}IzEsEvJyJtFoFjIeJxI_KtGkHvHuJrDaDtCeE`GyHlH{IrFqGhHwKnFuGhEyFdFwGzEyIzDkGzBgDnHgLvDkGnFeKzCqFzEwIbNmWtH_RlAeDvDuInD}HnBuHlF}RbCeLXuATiAfC{L`CmQbBqMn@eKN{AVcKToEBcKJgIAeG]{EG{I?mWgAyG_BkHiAwEeDsIoCuG}DmJaDcI}DoJiC_EuGqMkD}GcE}HcIaPkF{JaAqAeCeCeGqIcCsC_GiIqFwFkI}H}IkJoIiIyIaJ]]yA}AaD{COOgAeAe@c@aI}HeIqIkIiKqFgF{DsDoLyBuC^sLkJgPcS}KyHaKqEKEy@_@mLqH_J_OwEkLuEaMOs[mBoMEaCoAcYi@mPEcI@{YNwU|@iQZiKh@gNr@kOv@}Tj@cN~@eDjB_Q`@cGzBoGzAuI~CaRdDqPnEaUvFmX`Hs\\z@_FtHmUvF{Q|CcKjG_T|D{MdH{UvImYxEkNlAcChAeFbDuIlE}LlF}LrF{L`HsPjLeV~I}MtK{RrJoOlHuLxEkIhEsGxG{KjJgPxDqGtHmMxGeLvI{NjDgFtIcOxHsMjHyKlGwIrJuO`DkEjGmJzH{LrHwJ`GsIjH}KlA}ApDeEjFgKtEgGfHwLzK}PnIcNfIkN~P{X~OiWnQeZvOkXjJ}ObAuAn@eB~AyQtC{[|BkU~CiXfBsVtCqZdAqJtBkUnDs_@zCk\\tCgYfByP\\gJjQ\\tKJpU?tTv@tLLdOLnUVbQVlKPvVLb\\Nf[f@bg@`@nYVxWf@pTLb^NtVj@pKEfTn@tJ@zUj@nQThVh@~Q?hPf@~HI|DuUtD{UvGkb@tHke@dHua@xE_[bH{a@|CmT|DyV~EqZzDaVzI{i@pHqf@vAcK~DyObFaX|Ho_@jK{a@zGkX`GkUnFgS~GuUtJ}[zMmd@rIuXnJ}^zFeRpG}UxG_VfHgW~Kwa@xJs_@fJkYxKiWdLyVvHuSxIaTiH}XyDmPyCoMaFqOiEgRQ}@k|AijXo{AkbX";
+
+/**
+ * Crimea on OpenStreetMap's standard tiles (2026-12-18).
+ *
+ * Those tiles draw a country border across Crimea's north and, at zoom 5 and 6,
+ * name it "Республика Крым". Every free raster map drawn from OpenStreetMap's
+ * data draws that border (six looked at, 2026-12-19), so no other tile address
+ * puts it right. Crimea is Ukraine: on the tiles concerned, and only those, the
+ * border is taken out and the line any two oblasts have put in its place, and
+ * the label reads "Автономна Республіка Крим", as the same tiles write it
+ * themselves at zoom 7.
+ *
+ * - Only for OpenStreetMap's standard tiles (usesOsmStandard). A dashboard's
+ *   own `tile_layer_url` is drawn as it comes.
+ * - The border, the names written along it and the old label: those pixels
+ *   take the colours round them, so land, water and roads close over them.
+ * - Nothing else on a tile changes, and a tile that cannot be read back is
+ *   shown as it came.
+ */
+
+const SIZE = 256;
+const MIN_ZOOM = 5;
+const LABEL_MAX_ZOOM = 6;
+/** Where the tiles write the label: its centre, the same at zoom 5, 6 and 7 (read off the tiles 2026-12-19). */
+const LABEL = Object.freeze({ lat: 45.235, lng: 34.43, lines: ["Автономна", "Республіка", "Крим"] });
+/** The box the old label fills, in pixels from its centre: half its width and half its height. */
+const LABEL_BOX = { x: 32, y: 16 };
+/** From this zoom the tiles write the names of both sides along the line ("Россия", "Республика Крым"): they go too. */
+const NAMES_MIN_ZOOM = 11;
+/** How far from the line that lettering reaches, pixels. */
+const NAMES_REACH = 17;
+const LINE_COLOUR = "rgba(141, 97, 141, 0.6)";
+const LABEL_COLOUR = "#8d618b";
+
+/**
+ * Half the width, in pixels, of the strip the tiles' border covers at a zoom, its pale halo included.
+ * @param {number} z zoom
+ * @returns {number} pixels
+ */
+function borderHalfWidth(z) {
+  if (z <= 6) return 2.5;
+  if (z === 7) return 3;
+  if (z <= 9) return 4;
+  if (z <= 11) return 5;
+  return z <= 13 ? 6 : 7.5;
+}
+
+/**
+ * @param {string} url a tile address with {z}, {x} and {y}
+ * @returns {boolean} true for OpenStreetMap's standard tiles
+ */
+function usesOsmStandard(url) {
+  return typeof url === "string" && /^https?:\/\/([abc]\.|\{s\}\.)?tile\.openstreetmap\.org\/\{z\}\/\{x\}\/\{y\}\.png$/.test(url);
+}
+
+/**
+ * @param {number} lat latitude
+ * @param {number} lng longitude
+ * @param {number} z zoom
+ * @returns {[number, number]} pixels from the top left of the world at that zoom
+ */
+function project(lat, lng, z) {
+  const n = SIZE * 2 ** z;
+  const s = Math.sin((lat * Math.PI) / 180);
+  return [((lng + 180) / 360) * n, (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * n];
+}
+
+/**
+ * @param {string} text an encoded polyline at 5 decimals
+ * @returns {Array<[number, number]>} [latitude, longitude] points
+ */
+function decode(text) {
+  const out = [];
+  let i = 0;
+  let lat = 0;
+  let lng = 0;
+  const next = () => {
+    let shift = 0;
+    let v = 0;
+    let b;
+    do {
+      b = text.charCodeAt(i++) - 63;
+      v |= (b & 31) << shift;
+      shift += 5;
+    } while (b >= 32);
+    return v & 1 ? ~(v >> 1) : v >> 1;
+  };
+  while (i < text.length) {
+    lat += next();
+    lng += next();
+    out.push([lat / 1e5, lng / 1e5]);
+  }
+  return out;
+}
+
+let points = null;
+const byZoom = new Map();
+
+/**
+ * The line in world pixels at a zoom, worked out once.
+ * @param {number} z zoom
+ * @returns {Array<[number, number]>} points
+ */
+function lineAt(z) {
+  points ??= decode(CRIMEA_LINE);
+  if (!byZoom.has(z)) byZoom.set(z, points.map(([la, lo]) => project(la, lo, z)));
+  return byZoom.get(z);
+}
+
+/**
+ * Whether a tile shows the border or the old label.
+ * @param {{x: number, y: number, z: number}} coords the tile
+ * @returns {boolean} true when the tile is to be changed
+ */
+function concerns({ x, y, z }) {
+  if (!(z >= MIN_ZOOM)) return false;
+  const left = x * SIZE;
+  const top = y * SIZE;
+  const near = (a, b, mx, my) => a > left - mx && a < left + SIZE + mx && b > top - my && b < top + SIZE + my;
+  if (z <= LABEL_MAX_ZOOM && near(...project(LABEL.lat, LABEL.lng, z), 40, 24)) return true;
+  const m = z >= NAMES_MIN_ZOOM ? NAMES_REACH + 3 : borderHalfWidth(z) + 1;
+  const line = lineAt(z);
+  for (let i = 1; i < line.length; i++) {
+    const [ax, ay] = line[i - 1];
+    const [bx, by] = line[i];
+    if (Math.max(ax, bx) > left - m && Math.min(ax, bx) < left + SIZE + m
+        && Math.max(ay, by) > top - m && Math.min(ay, by) < top + SIZE + m) return true;
+  }
+  return false;
+}
+
+/**
+ * Marks the pixels within `half` of the line.
+ * @param {Uint8Array} mask one byte a pixel, set to `value` where marked
+ * @param {Array<[number, number]>} line the line in the tile's own pixels
+ * @param {number} half pixels
+ * @param {number} value what to mark with
+ */
+function markLine(mask, line, half, value = 1) {
+  for (let i = 1; i < line.length; i++) {
+    const [ax, ay] = line[i - 1];
+    const [bx, by] = line[i];
+    const x0 = Math.max(0, Math.floor(Math.min(ax, bx) - half));
+    const x1 = Math.min(SIZE - 1, Math.ceil(Math.max(ax, bx) + half));
+    const y0 = Math.max(0, Math.floor(Math.min(ay, by) - half));
+    const y1 = Math.min(SIZE - 1, Math.ceil(Math.max(ay, by) + half));
+    const dx = bx - ax;
+    const dy = by - ay;
+    const len2 = dx * dx + dy * dy || 1;
+    for (let py = y0; py <= y1; py++) {
+      for (let px = x0; px <= x1; px++) {
+        const cx = px + 0.5;
+        const cy = py + 0.5;
+        const f = Math.min(1, Math.max(0, ((cx - ax) * dx + (cy - ay) * dy) / len2));
+        if (Math.hypot(cx - ax - f * dx, cy - ay - f * dy) <= half) mask[py * SIZE + px] = value;
+      }
+    }
+  }
+}
+
+/**
+ * Marks the lettering of boundary names, which the tiles write in one purple with a pale halo, where `where` allows.
+ * @param {{data: Uint8ClampedArray}} image the tile's pixels
+ * @param {Uint8Array} mask set to 1 where marked
+ * @param {Function} where (x, y) => boolean, the pixels that may be lettering
+ */
+function markLettering(image, mask, where) {
+  const d = image.data;
+  for (let y = 0; y < SIZE; y++) {
+    for (let x = 0; x < SIZE; x++) {
+      if (!where(x, y)) continue;
+      const i = (y * SIZE + x) * 4;
+      const [r, g, b] = [d[i], d[i + 1], d[i + 2]];
+      // Purple, dark, and no bluer than red: the pale purple of works areas and the border over water are not.
+      if (!(r - g >= 14 && b - g >= 10 && b - r <= 8 && r + g + b < 620)) continue;
+      for (let v = Math.max(0, y - 2); v <= Math.min(SIZE - 1, y + 2); v++) {
+        for (let u = Math.max(0, x - 2); u <= Math.min(SIZE - 1, x + 2); u++) mask[v * SIZE + u] = 1;
+      }
+    }
+  }
+}
+
+const RAYS = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]];
+
+/**
+ * Closes the picture over the marked pixels: each takes the nearest unmarked colours in eight directions, the nearer
+ * the more. A pixel with none in reach keeps its own.
+ * @param {{data: Uint8ClampedArray}} image the tile's pixels, changed in place
+ * @param {Uint8Array} mask 1 where a pixel is to go
+ */
+function closeOver(image, mask) {
+  const src = new Uint8ClampedArray(image.data);
+  for (let y = 0; y < SIZE; y++) {
+    for (let x = 0; x < SIZE; x++) {
+      if (!mask[y * SIZE + x]) continue;
+      const sum = [0, 0, 0];
+      let all = 0;
+      for (const [dx, dy] of RAYS) {
+        for (let r = 1; r <= 30; r++) {
+          const u = x + dx * r;
+          const v = y + dy * r;
+          if (u < 0 || v < 0 || u >= SIZE || v >= SIZE) break;
+          if (mask[v * SIZE + u]) continue;
+          const w = 1 / (r * r * (dx && dy ? 2 : 1));
+          for (let c = 0; c < 3; c++) sum[c] += src[(v * SIZE + u) * 4 + c] * w;
+          all += w;
+          break;
+        }
+      }
+      if (all) for (let c = 0; c < 3; c++) image.data[(y * SIZE + x) * 4 + c] = sum[c] / all;
+    }
+  }
+}
+
+/**
+ * Draws a tile with the border and the label put right.
+ * @param {object} ctx the canvas's 2D context, 256 by 256
+ * @param {object} img the tile as loaded
+ * @param {{x: number, y: number, z: number}} coords the tile
+ */
+function drawPatched(ctx, img, coords) {
+  const { x, y, z } = coords;
+  ctx.drawImage(img, 0, 0, SIZE, SIZE);
+  const image = ctx.getImageData(0, 0, SIZE, SIZE);      // throws when the tile may not be read back
+  const left = x * SIZE;
+  const top = y * SIZE;
+  const line = lineAt(z).map(([px, py]) => [px - left, py - top]);
+  const mask = new Uint8Array(SIZE * SIZE);
+  if (z >= NAMES_MIN_ZOOM) {
+    const band = new Uint8Array(SIZE * SIZE);
+    markLine(band, line, NAMES_REACH);
+    markLettering(image, mask, (px, py) => band[py * SIZE + px] === 1);
+  }
+  markLine(mask, line, borderHalfWidth(z));
+  const [lx, ly] = project(LABEL.lat, LABEL.lng, z);
+  const cx = lx - left;
+  const cy = ly - top;
+  const labelled = z <= LABEL_MAX_ZOOM;
+  if (labelled) {
+    markLettering(image, mask, (px, py) => Math.abs(px - cx) <= LABEL_BOX.x && Math.abs(py - cy) <= LABEL_BOX.y);
+  }
+  closeOver(image, mask);
+  ctx.putImageData(image, 0, 0);
+
+  ctx.save();
+  ctx.strokeStyle = LINE_COLOUR;
+  ctx.lineWidth = z <= 7 ? 0.8 : z <= 10 ? 1.2 : 1.8;
+  ctx.setLineDash(z <= 7 ? [4, 2] : [8, 3]);
+  ctx.lineJoin = "round";
+  ctx.beginPath();
+  line.forEach(([px, py], i) => (i ? ctx.lineTo(px, py) : ctx.moveTo(px, py)));
+  ctx.stroke();
+  ctx.restore();
+
+  if (labelled) {
+    ctx.save();
+    ctx.font = "italic 10px 'Noto Sans', 'Open Sans', Roboto, Arial, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.lineJoin = "round";
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.6)";
+    ctx.fillStyle = LABEL_COLOUR;
+    LABEL.lines.forEach((t, i) => {
+      const ty = cy + (i - 1) * 12;
+      ctx.strokeText(t, cx, ty);
+      ctx.fillText(t, cx, ty);
+    });
+    ctx.restore();
+  }
+}
+
 // adapted from @barryhunter's implementation:
 // https://github.com/Leaflet/Leaflet/issues/6659#issuecomment-491545545
 // https://gist.github.com/barryhunter/e42f0c4756e34d5d07db4a170c7ec680
@@ -22176,6 +22932,46 @@ function redraw(layerInstance) {
 }
 
 class TileLayer extends L$2.TileLayer {
+
+  /**
+   * With the option `crimeaPatch` (MapCard sets it for OpenStreetMap's standard tiles), the few tiles that show
+   * Crimea's northern border or its label are drawn on a canvas with both put right (CrimeaPatch.js). Every other
+   * tile, and one that fails to load or may not be read back, is Leaflet's own image as before.
+   * @param {object} coords the tile
+   * @param {Function} done called with an error or null, and the tile
+   * @returns {HTMLElement} the tile's element
+   */
+  createTile(coords, done) {
+    if (!this.options.crimeaPatch || !concerns(coords)) return super.createTile(coords, done);
+    const url = this.getTileUrl(coords);
+    const canvas = document.createElement("canvas");
+    canvas.width = 256;
+    canvas.height = 256;
+    canvas.setAttribute("role", "presentation");
+    // Leaflet and Redraw.js read these two off a tile as they do off an image.
+    canvas.src = url;
+    canvas.complete = false;
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    // As Leaflet does for its own images: Home Assistant's pages send no referrer, and OpenStreetMap refuses without.
+    if (typeof this.options.referrerPolicy === "string") img.referrerPolicy = this.options.referrerPolicy;
+    img.onload = () => {
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      try {
+        drawPatched(ctx, img, coords);
+      } catch {
+        ctx.drawImage(img, 0, 0, 256, 256);
+      }
+      canvas.complete = true;
+      done(null, canvas);
+    };
+    img.onerror = (e) => {
+      canvas.complete = true;
+      done(e, canvas);
+    };
+    img.src = url;
+    return canvas;
+  }
 
   redraw() {
     redraw(this);
@@ -26536,44 +27332,6 @@ class GeoJsonRenderService {
     });
     this.layers.clear();
   }
-}
-
-/**
- * The label of a publisher's checkbox in the layer control (Lee, 2026-11-19).
- *
- * A publisher (shapes D12, points D19) is a sensor, and Home Assistant builds
- * its `friendly_name` as the DEVICE name followed by the entity's own name:
- * "Live Track Weather" + "Storm reports". With a dozen of them the device
- * name repeats on every line and makes each one too long. So the label drops
- * the device name when the friendly name starts with it, as Home Assistant's
- * own frontend does for an entity with a name of its own: "Storm reports".
- * Any integration, nothing named in this file.
- *
- * - The dashboard's own `name` for the layer always wins, as before.
- * - No device, a device name the friendly name does not start with, or a
- *   friendly name that IS only the device name: the friendly name as before.
- * - No friendly name: the entity id, as before.
- *
- * `former` is the label the card used before this change (the full friendly
- * name) when it differs: a viewer's ticks are stored per label, so the
- * control reads a choice stored under the old label once and keeps it.
- * @param {object} hass Home Assistant's frontend object (states, entities, devices)
- * @param {string} id the publisher's entity id
- * @param {?string} itemName the dashboard's own `name`, if any
- * @returns {{name: string, former: (string|undefined)}}
- */
-function layerLabel(hass, id, itemName) {
-  if (itemName !== null && itemName !== undefined) return { name: itemName || id, former: undefined };
-  const fn = hass?.states?.[id]?.attributes?.friendly_name;
-  if (typeof fn !== "string" || fn === "") return { name: id, former: undefined };
-  const deviceId = hass?.entities?.[id]?.device_id;
-  const device = deviceId ? hass?.devices?.[deviceId] : undefined;
-  const deviceName = device?.name_by_user || device?.name;
-  if (typeof deviceName === "string" && deviceName !== "" && fn.startsWith(deviceName + " ")) {
-    const own = fn.slice(deviceName.length + 1).trim();
-    if (own !== "") return { name: own, former: fn };
-  }
-  return { name: fn, former: undefined };
 }
 
 /**
@@ -36271,7 +37029,7 @@ class MapCard extends i {
 
     if (this._config.tileLayer) {
       let tileUrl = this.urlResolver.resolveUrl(this._config.tileLayer.url);
-      let layer = new TileLayer(tileUrl, this._config.tileLayer.options);
+      let layer = new TileLayer(tileUrl, { ...this._config.tileLayer.options, crimeaPatch: usesOsmStandard(tileUrl) });
       map.addLayer(layer);
       this.urlResolver.registerLayer(layer, this._config.tileLayer.url);
     }
@@ -36780,6 +37538,49 @@ class MapCard extends i {
         margin-top: 2px;
         white-space: normal;
       }
+      /* HoverBox: the box slides along the map's edge and its arrow stays on the marker. */
+      .leaflet-tooltip-top::before,
+      .leaflet-tooltip-bottom::before {
+        left: calc(50% + var(--ltmc-tip, 0px));
+      }
+      .leaflet-tooltip-left::before,
+      .leaflet-tooltip-right::before {
+        top: calc(50% + var(--ltmc-tip, 0px));
+      }
+      /* D4l: an aircraft's own click box, above its photo. */
+      .ltmc-aircraft {
+        width: 280px;
+        max-width: 100%;
+        margin-bottom: 8px;
+      }
+      .ltmc-aircraft .ltmc-title {
+        font-weight: bold;
+        font-size: 115%;
+        margin-bottom: 4px;
+      }
+      .ltmc-aircraft .ltmc-route {
+        margin-bottom: 6px;
+      }
+      .ltmc-aircraft .ltmc-route-source {
+        font-size: 85%;
+        opacity: 0.75;
+      }
+      .ltmc-aircraft table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      .ltmc-aircraft th {
+        font-weight: normal;
+        opacity: 0.7;
+        text-align: start;
+        white-space: nowrap;
+        padding: 1px 10px 1px 0;
+        vertical-align: top;
+      }
+      .ltmc-aircraft td {
+        padding: 1px 0;
+        width: 100%;
+      }
       .ltmc-extras {
         width: 280px;
         max-width: 100%;
@@ -37129,6 +37930,76 @@ function pillPulseStyle(w, size, out) {
   if (!(w > size)) return "";
   const k = (size + 2 * out) / (w + 2 * out);
   return ` --ltmc-pulse-sx: ${+(1 + 0.8 * k).toFixed(3)}; --ltmc-pulse-sx-rm: ${+(1 + 0.4 * k).toFixed(3)};`;
+}
+
+/** The bus's front end, kept clear of its label, and its padding each side, CSS px at 28 px tall (D4a-bus). */
+const BUS_FRONT_PX = 11;
+const BUS_PAD_PX = 7;
+/** How far the wheels reach below the body, as a fraction of the size. */
+const BUS_WHEEL_DROP = 5.3 / 28;
+/** The windscreen, on any fill. */
+const BUS_GLASS = "#CFE6F5";
+
+/**
+ * The bus's width for its label at body height `h` (06_MAP_CONTRACT.md D4a-bus): the text (the pill's estimate), its
+ * padding and the windscreen, never under twice as wide as tall.
+ * @param {*} title the label
+ * @param {number} h the marker's size, the body's height
+ * @returns {number}
+ */
+function busWidthPx(title, h) {
+  const n = String(title ?? "").length;
+  return Math.max(2 * h, Math.round(n * PILL_CHAR_PX + 2 * BUS_PAD_PX + (BUS_FRONT_PX * h) / 28));
+}
+
+/**
+ * Whether the bus faces west: its bearing has a westward part. It is seen from the side and stays upright, so it only
+ * ever turns left or right; without a bearing, or due north or south, it faces east.
+ * @param {*} deg degrees, any number (accumulated angles allowed)
+ * @returns {boolean}
+ */
+function busFacesWest(deg) {
+  if (deg == null || String(deg).trim() === "") return false;
+  return Math.sin(((Number(deg) || 0) * Math.PI) / 180) < -1e-6;
+}
+
+/**
+ * How far from the bus's centre its arrow's base stands along a bearing (0 = north, clockwise): the nearest place where
+ * the whole base is outside the box round the body, and on the southern half round the wheels too.
+ * @param {*} deg degrees, any number; not a number: north
+ * @param {number} w
+ * @param {number} h
+ * @returns {number}
+ */
+function busEdgePx(deg, w, h) {
+  const t = ((Number(deg) || 0) * Math.PI) / 180;
+  const ux = Math.abs(Math.sin(t)), uy = Math.abs(Math.cos(t));
+  const b = h / 2 + (Math.cos(t) < 0 ? h * BUS_WHEEL_DROP : 0);
+  const half = arrowSize(h).w / 2;
+  return Math.min(ux > 1e-9 ? (w / 2 + half * uy) / ux : Infinity, uy > 1e-9 ? (b + half * ux) / uy : Infinity);
+}
+
+/**
+ * The bus's body and windscreen as SVG paths in CSS px, facing east, the body `w` by `h` with its outline `line` px
+ * wide wholly inside that box.
+ * @param {number} w
+ * @param {number} h
+ * @param {number} line
+ * @returns {{body: string, glass: string, wheels: number[], wheelY: number, wheelR: number}}
+ */
+function busParts(w, h, line) {
+  const k = h / 28, i = line / 2, x0 = i, x1 = w - i, y0 = i, y1 = h - i;
+  const p = (...v) => v.map((n) => +n.toFixed(2)).join(" ");
+  return {
+    body: `M${p(x0 + 3.5 * k, y0)} L${p(x1 - 8.5 * k, y0)} Q${p(x1 - 2.5 * k, y0, x1 - 1.5 * k, y0 + 6.5 * k)}`
+      + ` L${p(x1, y0 + 14 * k)} L${p(x1, y1 - 3 * k)} Q${p(x1, y1, x1 - 3 * k, y1)} L${p(x0 + 3 * k, y1)}`
+      + ` Q${p(x0, y1, x0, y1 - 3 * k)} L${p(x0, y0 + 3.5 * k)} Q${p(x0, y0, x0 + 3.5 * k, y0)} Z`,
+    glass: `M${p(w - 12.5 * k, 4.5 * k)} L${p(w - 9.5 * k, 4.5 * k)} Q${p(w - 6.8 * k, 4.5 * k, w - 5.9 * k, 8.5 * k)}`
+      + ` L${p(w - 4.6 * k, 15 * k)} L${p(w - 12.5 * k, 15 * k)} Z`,
+    wheels: [+(12 * k).toFixed(2), +(w - 12 * k).toFixed(2)],
+    wheelY: +(h + 0.5 * k).toFixed(2),
+    wheelR: +(4.3 * k).toFixed(2),
+  };
 }
 
 /**
@@ -37585,8 +38456,26 @@ class MapCardEntityMarker extends i {
           @click=${this._badgeTap}
           >
           ${this._pulse(pw)}
-          ${tag ? this._tag() : this._pillArrow(pw)}
+          ${tag ? this._tag() : this._edgeArrow(pw, pillEdgePx(this.arrow, pw, this.size))}
           ${tag ? this._delayOpposite() : this._inner(pw)}
+        </div>
+      `;
+    }
+    if (this.shape === "bus" && !this.picture && !this.icon) {
+      // The bus (D4a-bus, 2026-12-21): seen from the side, its body `size` tall and as wide as its label and
+      // windscreen, centred on the icon box, the wheels below it; upright, facing east or west. The arrow, pulse and
+      // delay badge as on the pill. With its label as a heading tag the body is empty.
+      const bw = busWidthPx(tag ? "" : this.title, this.size);
+      return b`
+        <div
+          class="marker bus ${this.extraCssClasses ? this.extraCssClasses : ""}"
+          style="${labelTextStyle(this.color, this.labelColor, this.labelOutline)} height: ${this.size}px; width: ${bw}px;${pillLeftStyle(bw, this.size)}"
+          @click=${this._badgeTap}
+          >
+          ${this._pulse(bw)}
+          ${this._bus(bw)}
+          ${tag ? this._tag() : this._edgeArrow(bw, busEdgePx(this.arrow, bw, this.size))}
+          ${tag ? this._delayOpposite() : this._inner(bw)}
         </div>
       `;
     }
@@ -37870,13 +38759,14 @@ class MapCardEntityMarker extends i {
   }
 
   /**
-   * The pill's arrow (D4a-pill): its frame is a square as wide as the pill, centred on it and turned as the disc's;
-   * the arrow sits on the stadium's outer edge along the bearing (pillEdgePx), not on a circle. Colours as the
-   * disc's arrow. Nothing without an angle.
-   * @param {number} pw the pill's width
+   * The arrow of a pill or a bus (D4a-pill, D4a-bus): its frame is a square as wide as the marker, centred on it and
+   * turned as the disc's; the arrow sits on the shape's outer edge along the bearing (pillEdgePx, busEdgePx), not on
+   * a circle. Colours as the disc's arrow. Nothing without an angle.
+   * @param {number} pw the marker's width
+   * @param {number} d from its centre to its edge along the bearing, px
    * @returns {unknown}
    */
-  _pillArrow(pw) {
+  _edgeArrow(pw, d) {
     const style = arrowStyle(this.arrow, this.rotationTransition);
     if (!style) return "";
     const own = typeof this.arrowColor === "string" ? this.arrowColor.trim() : "";
@@ -37885,7 +38775,6 @@ class MapCardEntityMarker extends i {
     const ol = typeof this.arrowOutline === "string" ? this.arrowOutline.trim() : "";
     const stroke = ol !== "" ? ol : "rgba(0, 0, 0, 0.8)";
     const { w, h } = arrowSize(this.size);
-    const d = pillEdgePx(this.arrow, pw, this.size);
     return b`
       <div class="arrow-frame" style="${style} inset: auto; left: 50%; top: 50%; width: ${pw}px; height: ${pw}px; margin-left: ${-pw / 2}px; margin-top: ${-pw / 2}px;">
         <svg class="arrow" width="${w}" height="${h}" viewBox="0 0 10 7.5"
@@ -37894,6 +38783,28 @@ class MapCardEntityMarker extends i {
                 stroke="${stroke}" stroke-width="1" stroke-linejoin="round"></path>
         </svg>
       </div>`;
+  }
+
+  /**
+   * The bus under its label (D4a-bus): the body in `marker_color` outlined in `marker_ring_color` (else the fill),
+   * its windscreen, and two wheels ringed white so they show on a dark map. Mirrored when it runs west.
+   * @param {number} w its width
+   * @returns {unknown}
+   */
+  _bus(w) {
+    const ring = typeof this.ringColor === "string" && this.ringColor.trim() !== "" ? this.ringColor.trim() : this.color;
+    const line = drawnBorderPx(ringWidthPx(this.ringWidth));
+    const b$1 = busParts(w, this.size, line);
+    return b`
+      <svg class="bus-shape" width="${w}" height="${this.size}" viewBox="0 0 ${w} ${this.size}"
+           style="${busFacesWest(this.arrow) ? "transform: scaleX(-1);" : ""}">
+        <path d="${b$1.body}" fill="${this.color}" stroke="${ring}" stroke-width="${line}" stroke-linejoin="round"></path>
+        <path d="${b$1.glass}" fill="${BUS_GLASS}"></path>
+        <circle cx="${b$1.wheels[0]}" cy="${b$1.wheelY}" r="${b$1.wheelR}" fill="#1B1B1B" stroke="#FFFFFF" stroke-width="1"></circle>
+        <circle cx="${b$1.wheels[0]}" cy="${b$1.wheelY}" r="${+(b$1.wheelR * 0.38).toFixed(2)}" fill="#D9D9D9"></circle>
+        <circle cx="${b$1.wheels[1]}" cy="${b$1.wheelY}" r="${b$1.wheelR}" fill="#1B1B1B" stroke="#FFFFFF" stroke-width="1"></circle>
+        <circle cx="${b$1.wheels[1]}" cy="${b$1.wheelY}" r="${+(b$1.wheelR * 0.38).toFixed(2)}" fill="#D9D9D9"></circle>
+      </svg>`;
   }
 
   /**
@@ -37956,6 +38867,11 @@ class MapCardEntityMarker extends i {
       return b`<ha-icon icon="${this.icon}" style="color: ${this.color}; --icon-primary-color: ${this.color}; --mdc-icon-size: ${this.size - 10}px;">icon</ha-icon>`
     }
     if (!this.prefix && !this.suffix) {
+      if (this.shape === "bus") {
+        // Centred on the panel behind the windscreen, not on the whole bus.
+        const off = (BUS_FRONT_PX * this.size) / 56;
+        return this._withBadge(b`<span class="bus-label" style="left: ${+(busFacesWest(this.arrow) ? off : -off).toFixed(2)}px;">${this.title}</span>`, width);
+      }
       const scale = this.shape === "star" ? starLabelScale(this.title) : 1;
       return this._withBadge(scale === 1 ? this.title
         : b`<span class="star-label" style="font-size: ${Math.round(scale * 100)}%;">${this.title}</span>`, width);
@@ -38099,6 +39015,24 @@ class MapCardEntityMarker extends i {
         font-weight: 700;
         isolation: isolate;
       }
+      /* D4a-bus: the shape is drawn in SVG under the label. Its stall pulse is a rounded box, scaled as the pill's. */
+      .marker.bus {
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        white-space: nowrap;
+        isolation: isolate;
+      }
+      .bus-shape {
+        position: absolute;
+        inset: 0;
+        overflow: visible;
+        pointer-events: none;
+        z-index: -1;
+      }
+      .bus-label {
+        position: relative;
+      }
       /* D4a-pill: a stadium; the render sets its width and centres it on the icon box. The stall pulse follows its
          shape (LATENESS_CSS's 50% would be an ellipse round a pill). */
       .marker.pill {
@@ -38109,6 +39043,10 @@ class MapCardEntityMarker extends i {
         border-radius: 999px;
         animation-name: ltmc-stall-pulse-pill;
       }
+      .marker.bus .stall-pulse {
+        border-radius: 8px;
+        animation-name: ltmc-stall-pulse-pill;
+      }
       @keyframes ltmc-stall-pulse-pill {
         0% { transform: scale(1); opacity: 1; }
         80% { transform: scale(var(--ltmc-pulse-sx, 1.8), 1.8); opacity: 0; }
@@ -38116,6 +39054,10 @@ class MapCardEntityMarker extends i {
       }
       @media (prefers-reduced-motion: reduce) {
         .marker.pill .stall-pulse {
+          animation: none;
+          transform: scale(var(--ltmc-pulse-sx-rm, 1.4), 1.4);
+        }
+        .marker.bus .stall-pulse {
           animation: none;
           transform: scale(var(--ltmc-pulse-sx-rm, 1.4), 1.4);
         }
@@ -38221,7 +39163,8 @@ class MapCardEntityMarker extends i {
          (64d611a), because this rule comes after .marker.star. */
       .marker.star.dark,
       .marker.shamrock.dark,
-      .marker.maple.dark {
+      .marker.maple.dark,
+      .marker.bus.dark {
         background: transparent;
       }
       .prefix {

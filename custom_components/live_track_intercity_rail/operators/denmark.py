@@ -61,8 +61,10 @@ def look(fill: str) -> dict[str, Any]:
 
 
 def dsb_styling(rec: Mapping[str, Any]) -> dict[str, Any]:
-    # A bus's `route_code` is the product it replaces; a train's product is its own.
-    return look(DSB_PRODUCTS.get(rec.get("route_code") or rec.get("service_family"), DSB_RED))
+    # A bus's `route_code` is the product it replaces; a train's product is its own. A bus is drawn as one (contract
+    # D4a-bus, LiveTrackMapCard 0.1.21); an older card draws its disc.
+    keys = look(DSB_PRODUCTS.get(rec.get("route_code") or rec.get("service_family"), DSB_RED))
+    return {**keys, "marker_shape": "bus"} if rec.get("replacement_bus") else keys
 
 
 def vores_tog_styling(rec: Mapping[str, Any]) -> dict[str, Any]:
