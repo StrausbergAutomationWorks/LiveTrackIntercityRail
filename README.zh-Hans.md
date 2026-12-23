@@ -4,13 +4,17 @@
 
 **为 Home Assistant 显示城际列车，全部在一张地图上。** Live Track Intercity Rail 把你选择的城际和长途铁路的每一列列车放到你的 Home Assistant 地图上：它在哪里、它的车次、按铁路自己的规则是否晚点，以及它的下一站。每条铁路单独添加，使用它自己发布的数据。
 
+![丹麦和瑞典南部的列车](docs/live-track-intercity-rail.png)
+
+*丹麦和瑞典南部的列车。地图 © [OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright)。列车数据：[Rejseplanen](https://www.rejseplanen.dk/), CC BY 4.0，位置根据时间估计（丹麦）；Trafikverket，CC0（瑞典）。*
+
 > **Live Track Intercity Rail 是 Live Track 的一个模块**。Live Track 是一组 Home Assistant 集成，把一切移动的东西，以及它们穿过的天气，画在同一张共享地图上：飞机、船只、列车和天气。可以单独安装，也可以和其他模块一起安装（[见下方列表](#live-track-的组成部分其他模块)）。
 
-> **不断扩展，欢迎提出想法。** Live Track Intercity Rail 目前覆盖 3 大洲 9 个国家的 33 条铁路，我们还在添加更多铁路和国家。缺少你的铁路吗？[提出建议](#帮助它成长)，或者自己添加：我们会帮你完成。
+> **不断扩展，欢迎提出想法。** Live Track Intercity Rail 目前覆盖 3 大洲 10 个国家的 37 条铁路，我们还在添加更多铁路和国家。缺少你的铁路吗？[提出建议](#帮助它成长)，或者自己添加：我们会帮你完成。
 
 **状态：0.1.11，已发布。** 已在 Marketplace 的目录中（[安装方法见下文](#安装步骤)）。
 
-StrausbergAutomationWorks 的原创作品。与 Amtrak、Amtraker、Brightline、VIA Rail、Fintraffic、VR、Transport for NSW、NSW TrainLink、Transport Victoria、V/Line、Queensland Rail、Journey Beyond、Public Transport Authority of Western Australia、Transwa、Renfe、Rodalies de Catalunya、Entur、Vy、Go-Ahead Norge、SJ Nord、Trafikverket、SJ、VR Snabbtåg、Snälltåget、Öresundståg、Pågatågen、Mälartåg、Västtågen、Krösatågen、Östgötapendeln、Norrtåg、Tåg i Bergslagen、X-Tåget、Värmlandstrafik、Tågab、Inlandsbanan、Irish Rail、National Transport Authority（爱尔兰）、NS、Arriva、Keolis、OVapi 或任何其他铁路均无关联，也未获其认可。
+StrausbergAutomationWorks 的原创作品。与 Amtrak、Amtraker、Brightline、VIA Rail、Fintraffic、VR、Transport for NSW、NSW TrainLink、Transport Victoria、V/Line、Queensland Rail、Journey Beyond、Public Transport Authority of Western Australia、Transwa、Renfe、Rodalies de Catalunya、Entur、Vy、Go-Ahead Norge、SJ Nord、Trafikverket、SJ、VR Snabbtåg、Snälltåget、Öresundståg、Pågatågen、Mälartåg、Västtågen、Krösatågen、Östgötapendeln、Norrtåg、Tåg i Bergslagen、X-Tåget、Värmlandstrafik、Tågab、Inlandsbanan、Irish Rail、National Transport Authority（爱尔兰）、NS、Arriva、Keolis、OVapi、DSB、Vores Tog、Nordjyske Jernbaner、Nordjyllands Trafikselskab、Midtjyske Jernbaner、Rejseplanen、丹麦道路管理局（Vejdirektoratet）或任何其他铁路均无关联，也未获其认可。
 
 ---
 
@@ -47,7 +51,7 @@ StrausbergAutomationWorks 的原创作品。与 Amtrak、Amtraker、Brightline�
 | **晚点**：按铁路自己的规则，列车显示为晚点或严重晚点；铁路没有公布规则的，按列车行驶的距离判断 | 每条报告延误的铁路 | 每条铁路自己的数据源 |
 | **下一站及其时间**：列车接下来停靠的车站，以及预计到达那里的时间 | 数据源或时刻表提供这些信息的每条铁路 | 每条铁路自己的数据源和时刻表 |
 | **沿轨道行驶的列车**：两次报告之间，列车以最后的速度沿自己的线路前进，而不是走直线 | 线路已知的每条铁路 | 每条铁路的时刻表，或随集成提供的线路 |
-| **按时刻表显示的列车**：铁路不公布位置的，每列车按其时间放在线路上，并标记为估计 | Journey Beyond、Queensland Rail Travel 和 WA Trains（澳大利亚），SJ Nord（挪威）；Irish Rail 结合其最新延误 | 每条铁路的时刻表或时间 |
+| **按时刻表显示的列车**：铁路不公布位置的，每列车按其时间放在线路上，并标记为估计 | Journey Beyond、Queensland Rail Travel 和 WA Trains（澳大利亚），SJ Nord（挪威）；四条丹麦铁路和丹麦境内的 Öresundståg 结合其实时时间；Irish Rail 结合其最新延误 | 每条铁路的时刻表或时间 |
 | **部分列车的图画**：圣诞老人快车和夏日小屋（芬兰），Journey Beyond 列车的动物，Queensland Rail Travel 每条线路各一幅图画 | 芬兰、澳大利亚 | 为本集成绘制 |
 | **停在边境**：停在美国与加拿大边境口岸的列车显示 "Customs"，代替其延误 | 往返加拿大的 Amtrak 列车 | Amtrak 的位置 |
 | **每条铁路一个计数**：运营中的列车 | 每条铁路 | 同一份数据 |
@@ -60,8 +64,9 @@ StrausbergAutomationWorks 的原创作品。与 Amtrak、Amtraker、Brightline�
 | **Transport Victoria Open Data** 密钥 | V/Line 的长途列车（澳大利亚维多利亚州） |
 | **NS API 门户**密钥 | NS Intercity，以及 Arriva 和 Keolis 的区域列车（荷兰）；一个密钥适用于全部三家 |
 | **Trafikverket** 密钥 | 15 条瑞典铁路；一个密钥适用于全部十五条 |
+| **Dataudveksleren** 账户 | DSB、Vores Tog、Nordjyske Jernbaner 和 Midtjyske Jernbaner（丹麦），以及 Öresundståg 在丹麦的实时时间；一个账户适用于全部 |
 
-每个密钥只需几分钟即可获得：[见下方的步骤](#解锁更多功能的免费密钥)。其余 13 条铁路不需要密钥。
+每个密钥只需几分钟即可获得：[见下方的步骤](#解锁更多功能的免费密钥)。Dataudveksleren 账户最长可能需要一周。其余 13 条铁路不需要密钥。
 
 ---
 
@@ -74,12 +79,13 @@ StrausbergAutomationWorks 的原创作品。与 Amtrak、Amtraker、Brightline�
 | **澳大利亚**：昆士兰州 | Queensland Rail Travel：Spirit of Queensland、Spirit of the Outback、Tilt Train、Westlander、Inlander、Kuranda Scenic Railway、Gulflander，按其公布的时间显示（[原因](#queensland-rail-travel澳大利亚)） | Queensland Rail Travel | 无 |
 | **澳大利亚**：维多利亚州 | V/Line 的长途列车（其通勤线路在 Live Track Commuter Rail 中），也开往新南威尔士州 | Transport Victoria | 一个免费密钥 |
 | **澳大利亚**：西澳大利亚州 | WA Trains：Australind、Prospector、MerredinLink 和 AvonLink，仅按时刻表显示（[原因](#wa-trains西澳大利亚州澳大利亚)） | Public Transport Authority of Western Australia | 无 |
+| **欧洲**：丹麦 | DSB 的列车，也开往德国和捷克；Vores Tog，也开往德国；Nordjyske Jernbaner；Midtjyske Jernbaner；以及它们的替代巴士，按时刻表和实时时间定位（[原因](#丹麦铁路丹麦)） | Rejseplanen、Dataudveksleren | 一个免费账户 |
 | **欧洲**：芬兰 | VR 的长途列车 | Fintraffic Digitraffic | 无 |
 | **欧洲**：爱尔兰 | Irish Rail 的 InterCity 列车，以及从都柏林开往贝尔法斯特（英国）的 Enterprise | Irish Rail、National Transport Authority | 无 |
 | **欧洲**：荷兰 | NS Intercity，以及 Arriva（Arriva、RRReis、Blauwnet）和 Keolis（Blauwnet、RRReis）的区域列车；NS 的 Sprinter 在 Live Track Commuter Rail 中 | NS、OVapi | 一个免费密钥 |
 | **欧洲**：挪威 | Vy 的 F、RE、RX 和 R 线（F1 也开往瑞典），Go-Ahead Norge 的 F5 和 R50，SJ Nord 的 F6、F7 以及 R60 至 R75 | Entur | 无 |
 | **欧洲**：西班牙 | Renfe 的 AVE、Avlo、Alvia、Avant、Euromed、Intercity、MD 和 Regional 列车，也开往法国和葡萄牙；Rodalies de Catalunya 的区域线路 R11 至 R17 | Renfe | 无 |
-| **欧洲**：瑞典 | SJ、VR Snabbtåg、Snälltåget、Öresundståg、Pågatågen、Mälartåg、Västtågen、Krösatågen、Östgötapendeln、Norrtåg、Tåg i Bergslagen、X-Tåget、Värmlandstrafik、Tågab 和 Inlandsbanan，各自作为一条铁路；Öresundståg 也开往丹麦 | Trafikverket | 一个免费密钥 |
+| **欧洲**：瑞典 | SJ、VR Snabbtåg、Snälltåget、Öresundståg、Pågatågen、Mälartåg、Västtågen、Krösatågen、Östgötapendeln、Norrtåg、Tåg i Bergslagen、X-Tåget、Värmlandstrafik、Tågab 和 Inlandsbanan，各自作为一条铁路；Öresundståg 也开往丹麦 | Trafikverket；Rejseplanen（丹麦境内） | 一个免费密钥 |
 | **北美**：加拿大 | VIA Rail，所有线路 | VIA Rail | 无 |
 | **北美**：美国 | Amtrak，所有线路，也开往加拿大 | Amtraker | 无 |
 | **北美**：美国 | Brightline（佛罗里达州） | Brightline | 无 |
@@ -122,7 +128,7 @@ Live Track 是一组 Home Assistant 集成，每种移动的东西一个，全�
 * **Home Assistant** 2026.11 或更高版本。
 * 你的 Home Assistant 中安装了 **Marketplace**（HACS），可以用简单的方式安装和更新。没有它也可以手动复制文件。
 * Home Assistant 需要**互联网连接**：每列车都来自其铁路自己发布的数据。
-* 无需付费。33 条铁路中有 13 条不需要账户；其余 20 条需要你自己的免费密钥，四个密钥即可覆盖全部（[见上方](#用你自己的免费密钥或账户开启)）。
+* 无需付费。37 条铁路中有 13 条不需要账户；20 条需要你自己的免费密钥，四个密钥即可覆盖全部；四条丹麦铁路只需要一个免费账户（[见上方](#用你自己的免费密钥或账户开启)）。
 * 集成第一次加载时，Home Assistant 会自行安装所需的 Python 包（`saw-livetrack`、`gtfs-realtime-bindings` 和 `tzdata`）。
 
 ---
@@ -156,23 +162,26 @@ Live Track 是一组 Home Assistant 集成，每种移动的东西一个，全�
 2. 选择**添加集成**（右下角），搜索 **Live Track Intercity Rail**。
 3. **Region**（地区）：选择铁路所在的国家。只列出至少有一条铁路的国家。选择**提交**。
 4. **Railroad**（铁路）：选择铁路。选择**提交**。
-5. **API key**（API 密钥）：仅用于 NSW TrainLink、V/Line、三家荷兰铁路和十五条瑞典铁路。粘贴你的密钥（[如何获取](#解锁更多功能的免费密钥)），然后选择**提交**。其他铁路跳过这一步。
+5. **API key**（API 密钥）：仅用于 NSW TrainLink、V/Line、三家荷兰铁路和十五条瑞典铁路。粘贴你的密钥（[如何获取](#解锁更多功能的免费密钥)），然后选择**提交**。四条丹麦铁路则要求填写你的 Dataudveksleren 账户中的四个值（[如何获取](#dataudveksleren四条丹麦铁路和-öresundståg)）。其他铁路跳过这一步。
 
 就这样。列车会在一两分钟内出现。线路来自时刻表的铁路，在时刻表下载完成后，列车就开始沿线路行驶，第一次可能需要几分钟。要关注另一条铁路，就再添加一次集成。同一条铁路添加两次会被拒绝。
 
 ### 更改显示内容：选项
 
-在要更改的铁路上打开**设置 → 设备与服务 → Live Track Intercity Rail → 配置**（齿轮图标）。只有一个选项：
+在要更改的铁路上打开**设置 → 设备与服务 → Live Track Intercity Rail → 配置**（齿轮图标）。只有一个选项（Öresundståg 还有另一个）：
 
 | 选项 | 作用 | 默认值 |
 |---|---|---|
 | **Poll interval**（轮询间隔） | 读取铁路数据源的频率，15 到 600 秒。比数据源自身的刷新更短的间隔不会显示更多内容 | 按铁路设定：Renfe (Spain) 和三家荷兰铁路为 15 秒；Brightline、NSW TrainLink、Irish Rail 和 SJ Nord 为 60 秒；其他为 30 秒 |
+| **Tenant ID**, **Service account ID**, **Service account password**, **Subscription (AMQP URL)** | 仅限 Öresundståg：厄勒海峡大桥以西列车的丹麦实时时间（[如何获取](#dataudveksleren四条丹麦铁路和-öresundståg)）。四个都填，或都不填 | 空：在丹麦境内列车按时刻表行驶 |
 
 ---
 
 ## 解锁更多功能的免费密钥
 
 二十条铁路要求每位用户使用自己的密钥，来自四个提供方。这些密钥全部免费，每位安装 Live Track Intercity Rail 的用户都获取自己的密钥。设置对话框要求时粘贴密钥（[上方第 5 步](#设置步骤)）。只要求密钥：不需要密码，也不需要其他机密信息。密钥与集成一起保存在 Home Assistant 中，只发送给它自己的提供方，绝不会写入日志。如果提供方连续十分钟拒绝它，Home Assistant 会要求你提供新的密钥。
+
+丹麦有所不同：四条丹麦铁路共用一个免费账户，并且也会要求输入该账户的密码（[见下方](#dataudveksleren四条丹麦铁路和-öresundståg)）。
 
 ### Transport for NSW（NSW TrainLink，澳大利亚新南威尔士州）
 
@@ -201,6 +210,33 @@ Live Track 是一组 Home Assistant 集成，每种移动的东西一个，全�
 2. 填写 **Email**、**Displayname**（显示名称）、**Password**（密码）和 **Confirm password**，勾选 **Accept license and Agreement**，然后选择 **Register**。
 3. 打开 <https://data.trafikverket.se/get-started>，在 **Create a key** 下选择 **Create key**。用你创建的账户登录，然后创建密钥。
 4. 添加瑞典铁路时，把它粘贴到 **API key** 中。一个密钥适用于全部十五条。
+
+### Dataudveksleren（四条丹麦铁路和 Öresundståg）
+
+Dataudveksleren 是丹麦的国家交通数据接入点，由丹麦道路管理局（Vejdirektoratet）运营。每条铁路的实时时间在那里是一个**数据集**。你创建一个**服务账户**（service account），即供程序使用的登录凭据，并用它订阅你想要的每条铁路的数据集。如果你没有欧洲电子身份（eID），最长可能需要一周。
+
+1. **获取个人资料。**
+   * 如果有丹麦 MitID Erhverv 或其他欧洲国家的电子身份，打开 <https://du-portal-ui.dataudveksler.app.vd.dk> 并用它登录。
+   * 如果没有，填写 <https://www.vejdirektoratet.dk/side/profile-creation-foreign-users> 上的表单。登录信息会在 5 个工作日内通过电子邮件发送。然后在上面的地址登录，并选择 **User Catalog**。
+2. **首次登录。** 输入你的电话号码（先输入国家代码）和姓名，阅读条款，并接受两项必选条款。第三项面向发布数据的人，是可选的，这里不需要。选择 **Save**。
+3. **创建服务账户**：打开你的个人资料，然后打开 **Service accounts**。⚠ **密码只显示一次。** 请立即保存：它无法再次显示，也无法重置。如果丢失，请创建新的服务账户并重新订阅。如果你已经为 Live Track Commuter Rail 创建过服务账户，请使用同一个。
+4. 用服务账户**订阅**你想要的每条铁路的数据集。按编号搜索：
+
+   | 铁路 | 数据集 |
+   |---|---|
+   | DSB | 785, Realtime data for DSB |
+   | Vores Tog | 789, Realtime data for DSB Vores Tog |
+   | Nordjyske Jernbaner | 787, Realtime data for NT |
+   | Midtjyske Jernbaner | 783, Midttrafik and Aarhus Letbane |
+   | 丹麦境内的 Öresundståg（可选） | 800, Öresundståg and Skånetrafiken |
+
+   选择 **Subscribe**，选择你的服务账户，并用几个词说明用途，例如 "personal use: train times in my own Home Assistant"。
+5. 打开你的个人资料，然后打开 **My subscriptions**。门户会为每个订阅显示三个值：服务账户 ID（**service account ID**）、租户 ID（**tenant ID**）和 **AMQP URL**。
+6. 在 Home Assistant 中添加铁路并填写四个字段。在 **Subscription (AMQP URL)** 中粘贴以 `amqps://` 开头的完整地址。添加下一条丹麦铁路时，前三个字段已经填好：只需粘贴它自己的 AMQP URL。对于 Öresundståg，请在它的[选项](#更改显示内容选项)中填写。
+
+⚠ **每个 Home Assistant 使用一个订阅。** 消息一经读取就会消失，因此共用一个订阅的两个 Home Assistant 各自只能得到一部分实时时间。
+
+这四个值与集成一起保存在 Home Assistant 中，只发送给 Dataudveksleren 使用的 Microsoft 登录服务和 Dataudveksleren 本身，绝不会写入日志或诊断下载文件。
 
 ---
 
@@ -306,6 +342,20 @@ lovelace:
 
 ⚠ **不公布实时位置。** 每列车都根据 Public Transport Authority of Western Australia 的时刻表绘制：按计划时间沿线路放置，标记为估计，没有延误。时刻表每天检查一次。标签是线路名称的前三个字母：AUS（Australind，紫色）、PRO（Prospector，橙色）、MER（MerredinLink，绿色）和 AVO（AvonLink，绿色），两个方向相同。
 
+### 丹麦铁路（丹麦）
+
+丹麦不公布列车位置，只公布时刻表、每列车的线路和实时时间。因此每列车按时刻表放在自己的线路上，用实时时间修正，并标记为估计。实时时间需要你自己的 [Dataudveksleren 账户](#dataudveksleren四条丹麦铁路和-öresundståg)。标签是车次。晚点 3 分钟起算晚点。
+
+* **DSB**：InterCityLyn、InterCity、区域列车和国际列车，各用其产品的颜色。S-tog 列车不在本模块中，而在 [Live Track Commuter Rail](https://github.com/StrausbergAutomationWorks/LiveTrackCommuterRail) 中。
+* **Vores Tog**：DSB 在日德兰半岛和菲英岛的列车，使用该线路时刻表的颜色。在 Aarhus 和 Skjern 之间经过 Herning 的列车会在那里变色，由红变绿。
+* **Nordjyske Jernbaner**：从 Skagen 和 Hirtshals 经 Aalborg 到 Hobro。
+* **Midtjyske Jernbaner**：Holstebro 到 Skjern，以及 Vemb 到 Thyborøn。
+* **DSB 的替代巴士**（Togbus）与列车一样定位，并画成巴士，使用其所替代线路的颜色。
+
+列车从发车前 5 分钟开始显示。如果实时时间中断，列车会按时刻表和最后已知的延误继续行驶。重启后，集成会从已保存的实时时间继续。
+
+**Öresundståg** 在瑞典境内来自 Trafikverket。在厄勒海峡大桥以西，同一标记按丹麦时刻表继续驶往 Østerport，延误与在瑞典时相同；如果你在它的选项中填写了账户，则按丹麦自己的实时时间行驶。⚠ 2026 年 12 月 21 日，数据集 800 中没有任何消息，因此该账户目前可能还不会带来额外内容。
+
 ### VR（芬兰）
 
 来自 Fintraffic 的 Digitraffic，大约每 30 秒一个新位置。标签是列车类型和车次，按 VR 的写法（`IC 23`）。离开赫尔辛基时为 VR 绿色带深色圆环，驶向赫尔辛基时互换。数据没有方向，因此箭头沿线路方向。晚点 6 分钟起算晚点（VR 把晚点超过五分钟的列车视为晚点），12 分钟起为严重晚点。
@@ -391,12 +441,13 @@ recorder:
 | V/Line（澳大利亚） | 来自两个数据源的 14 KB | 58 MB（Transport Victoria 311 MB 文件中 V/Line 的部分，单独读取），有变化时下载，每天检查 |
 | WA Trains（澳大利亚） | 无：没有实时数据源 | 28 MB，有变化时下载，每天检查 |
 | VR（芬兰） | 位置数据压缩后 1.4 KB；当天的列车，第一次压缩后 0.5 MB，之后只读取变化，每分钟一次 | 3.1 MB，每天 |
+| DSB、Vores Tog、Nordjyske Jernbaner、Midtjyske Jernbaner（丹麦），测量于 2026 年 12 月 21 日 | 轮询时无：实时时间在变化时到达，单条铁路最多每秒 4 KB | 52 MB，全丹麦一个文件，有变化时下载，每天检查；下载的文件会被删除，保留 15 MB 的列车数据 |
 | Irish Rail（爱尔兰） | 0.2 KB，最多每 55 秒一次 | 6.6 MB，有变化时下载，每天检查；车站列表 46 KB，每周一次 |
 | NS、Arriva、Keolis（荷兰） | 1.5 KB，最多每 9 秒一次；来自 OVapi 的延误 5.3 MB，每 5 分钟且仅在有变化时 | OVapi 的时刻表 267 MB，最多每周一次且仅在有变化时；NS 的轨道地图 1.3 MB，每天 |
 | Vy、Go-Ahead Norge、SJ Nord（挪威） | Vy 来自两个数据源的 510 KB，Go-Ahead Norge 7 KB，SJ Nord 0.7 KB 每分钟一次 | Vy 67 MB，Go-Ahead Norge 20 MB，SJ Nord 26 MB，有变化时下载，每天检查 |
 | Renfe (Spain) | 来自两个数据源的 2.1 KB | 0.7 MB，每天；其线路随集成提供 |
 | Renfe Regionals (Catalunya)（西班牙） | 来自两个数据源的 0.2 KB，包含 Renfe 的所有地方网络 | 16 MB，每天 |
-| 瑞典铁路（瑞典） | 第一次 474 KB，之后变化部分 5 到 9 KB | 无；车站列表 0.15 MB，每天；线路随集成提供 |
+| 瑞典铁路（瑞典） | 第一次 474 KB，之后变化部分 5 到 9 KB | 无；车站列表 0.15 MB，每天；线路随集成提供。Öresundståg 还会读取丹麦的时刻表（见上） |
 | VIA Rail（加拿大） | 353 KB，压缩后以 33 KB 发送 | 1.0 MB，每周一次 |
 | Amtrak（美国） | 1.2 MB，压缩后以 113 KB 发送 | 18.6 MB，每周一次 |
 | Brightline（美国） | 来自两个数据源的 1.3 KB | 29 KB，每周一次 |
@@ -469,6 +520,7 @@ Live Track Intercity Rail 仍在成长。我们发现新的铁路和国家就会
 * **Trafikverket**（瑞典）：数据采用 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)。
 * **Irish Rail**（爱尔兰）：实时数据；Irish Rail 未公布条款。时刻表来自 [National Transport Authority](https://www.transportforireland.ie/transitData/PT_Data.html)（爱尔兰），CC BY 4.0，按原样提供。
 * **NS**（荷兰）：车辆数据和轨道地图，使用你自己的密钥，遵守 [NS API 门户](https://apiportal.ns.nl/)的条款。时刻表和延误来自 [OVapi](https://gtfs.ovapi.nl/)，CC0。
+* **Rejseplanen**（丹麦）：时刻表、线路和实时时间。数据：Rejseplanen（[rejseplanen.dk](https://www.rejseplanen.dk/)），[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，此处有改动：仅保留列车，并根据时间估计位置。实时时间通过丹麦道路管理局的 [Dataudveksleren](https://du-portal-ui.dataudveksler.app.vd.dk) 获取，使用你自己的账户。
 * **`data/` 中随附的文件**：Journey Beyond、Queensland Rail Travel、Renfe (Spain) 和瑞典的线路走向，由 [OpenStreetMap](https://www.openstreetmap.org/copyright) 构建，© OpenStreetMap 贡献者，采用 [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/)；Renfe 行程终点站所在的市镇（OpenStreetMap，ODbL 1.0）及其人口（Wikidata 属性 P1082，CC0，否则为 OpenStreetMap）；瑞典终点城市人口来自瑞典统计局（SCB）和 Trafikverket，均为 CC0 1.0；挪威终点城市人口来自挪威统计局，表 04859，CC BY 4.0。
 * **地图卡片**是 [LiveTrackMapCard](https://github.com/StrausbergAutomationWorks/LiveTrackMapCard)，MIT，是 nathan-gs 的 [ha-map-card](https://github.com/nathan-gs/ha-map-card)（MIT）的副本，随附于 `frontend/` 中。其地图瓦片及其署名见其 README。
 
@@ -482,7 +534,7 @@ Live Track Intercity Rail 仍在成长。我们发现新的铁路和国家就会
 
 ## 关键词
 
-Home Assistant 火车 · Home Assistant 列车追踪 · 火车实时地图 · 城际铁路 · 长途列车 · GTFS-Realtime · Amtrak · Amtraker · Brightline · VIA Rail · trains en temps réel · VR · kaukojunat · NSW TrainLink · XPT · V/Line · The Ghan · Indian Pacific · Spirit of Queensland · Transwa · Renfe · AVE · Avlo · Alvia · Rodalies · trenes en tiempo real · Vy · SJ Nord · tog i sanntid · SJ · Snälltåget · Öresundståg · tåg i realtid · Irish Rail · Enterprise · traenacha beo · NS Intercity · Arriva · treinen live · Zugverkehr · treni in tempo reale · togtrafik · geo_location · 地图卡片 · Lovelace · HACS · Marketplace · Live Track · LiveTrack · StrausbergAutomationWorks
+Home Assistant 火车 · Home Assistant 列车追踪 · 火车实时地图 · 城际铁路 · 长途列车 · GTFS-Realtime · Amtrak · Amtraker · Brightline · VIA Rail · trains en temps réel · VR · kaukojunat · NSW TrainLink · XPT · V/Line · The Ghan · Indian Pacific · Spirit of Queensland · Transwa · Renfe · AVE · Avlo · Alvia · Rodalies · trenes en tiempo real · Vy · SJ Nord · tog i sanntid · SJ · Snälltåget · Öresundståg · tåg i realtid · DSB · Vores Tog · Nordjyske Jernbaner · Lemvigbanen · tog live kort · Irish Rail · Enterprise · traenacha beo · NS Intercity · Arriva · treinen live · Zugverkehr · treni in tempo reale · togtrafik · geo_location · 地图卡片 · Lovelace · HACS · Marketplace · Live Track · LiveTrack · StrausbergAutomationWorks
 
 ---
 

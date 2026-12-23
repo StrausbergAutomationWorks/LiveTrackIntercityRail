@@ -9,6 +9,13 @@ número, si va con retraso según la propia regla del ferrocarril, y su próxima
 parada. Cada ferrocarril se añade por separado, a partir de sus propios datos
 publicados.
 
+![Trenes en Dinamarca y el sur de Suecia](docs/live-track-intercity-rail.png)
+
+*Trenes en Dinamarca y el sur de Suecia. Mapa © [colaboradores de
+OpenStreetMap](https://www.openstreetmap.org/copyright). Datos de trenes:
+[Rejseplanen](https://www.rejseplanen.dk/), CC BY 4.0, posiciones estimadas a
+partir de las horas (Dinamarca); Trafikverket, CC0 (Suecia).*
+
 > **Live Track Intercity Rail es un módulo de Live Track**, una familia de
 > integraciones de Home Assistant que dibujan todo lo que se mueve, y el
 > tiempo que atraviesa, en un mapa compartido: aviones, barcos, trenes y
@@ -16,7 +23,7 @@ publicados.
 > ([lista más abajo](#parte-de-live-track-los-demás-módulos)).
 
 > **En crecimiento, y abierto a ideas.** Live Track Intercity Rail cubre hoy
-> 33 ferrocarriles en 9 países de 3 continentes, y vamos añadiendo más
+> 37 ferrocarriles en 10 países de 3 continentes, y vamos añadiendo más
 > ferrocarriles y países. ¿Falta el tuyo? [Sugiérelo](#ayúdanos-a-hacerlo-crecer),
 > o añádelo tú mismo: te ayudaremos a hacerlo.
 
@@ -31,7 +38,9 @@ de Catalunya, Entur, Vy, Go-Ahead Norge, SJ Nord, Trafikverket, SJ, VR
 Snabbtåg, Snälltåget, Öresundståg, Pågatågen, Mälartåg, Västtågen,
 Krösatågen, Östgötapendeln, Norrtåg, Tåg i Bergslagen, X-Tåget,
 Värmlandstrafik, Tågab, Inlandsbanan, Irish Rail, la National Transport
-Authority (Irlanda), NS, Arriva, Keolis, OVapi, ni ningún otro ferrocarril.
+Authority (Irlanda), NS, Arriva, Keolis, OVapi, DSB, Vores Tog, Nordjyske
+Jernbaner, Nordjyllands Trafikselskab, Midtjyske Jernbaner, Rejseplanen, la
+Dirección de Carreteras danesa (Vejdirektoratet), ni ningún otro ferrocarril.
 
 ---
 
@@ -70,7 +79,7 @@ a añadir la integración para cada otro ferrocarril que quieras.
 | **Retraso**: un tren aparece con retraso o con mucho retraso según la propia regla del ferrocarril; donde un ferrocarril no publica ninguna regla, según la distancia que recorre el tren | cada ferrocarril que informa de retrasos | el propio canal de datos de cada ferrocarril |
 | **Próxima parada y su hora**: la estación en la que el tren para a continuación, y cuándo se le espera allí | cada ferrocarril cuyo canal u horario lo indica | el propio canal y horario de cada ferrocarril |
 | **Trenes que siguen la vía**: entre dos informes un tren avanza por su propia línea a su última velocidad, no en línea recta | cada ferrocarril cuya línea se conoce | el horario de cada ferrocarril, o líneas incluidas con la integración |
-| **Trenes a partir del horario**: donde un ferrocarril no publica posiciones, cada tren se sitúa en su línea según sus horas y se marca como estimación | Journey Beyond, Queensland Rail Travel y WA Trains (Australia), SJ Nord (Noruega); Irish Rail con su último retraso | el horario o las horas de cada ferrocarril |
+| **Trenes a partir del horario**: donde un ferrocarril no publica posiciones, cada tren se sitúa en su línea según sus horas y se marca como estimación | Journey Beyond, Queensland Rail Travel y WA Trains (Australia), SJ Nord (Noruega); con sus horas en vivo, los cuatro ferrocarriles daneses y Öresundståg en Dinamarca; Irish Rail con su último retraso | el horario o las horas de cada ferrocarril |
 | **Dibujos para algunos trenes**: el Expreso de Papá Noel y una casita de verano (Finlandia), los animales de los trenes de Journey Beyond, un dibujo para cada línea de Queensland Rail Travel | Finlandia, Australia | dibujados para esta integración |
 | **Detenido en la frontera**: un tren parado en un paso fronterizo entre Estados Unidos y Canadá muestra "Customs" en lugar de su retraso | los trenes de Amtrak hacia y desde Canadá | las posiciones de Amtrak |
 | **Un recuento por ferrocarril**: trenes en servicio | cada ferrocarril | los mismos datos |
@@ -83,8 +92,10 @@ a añadir la integración para cada otro ferrocarril que quieras.
 | Clave de **Transport Victoria Open Data** | los trenes de larga distancia de V/Line (Victoria, Australia) |
 | Clave del **portal de API de NS** | NS Intercity y los trenes regionales de Arriva y Keolis (Países Bajos); una sola clave sirve para los tres |
 | Clave de **Trafikverket** | los 15 ferrocarriles suecos; una sola clave sirve para los quince |
+| Cuenta de **Dataudveksleren** | DSB, Vores Tog, Nordjyske Jernbaner y Midtjyske Jernbaner (Dinamarca), y las horas en vivo de Öresundståg en Dinamarca; una sola cuenta sirve para todos |
 
 Cada una se consigue en unos minutos: [paso a paso más abajo](#claves-gratuitas-que-activan-más-paso-a-paso).
+La cuenta de Dataudveksleren puede tardar hasta una semana.
 Los otros 13 ferrocarriles no necesitan clave.
 
 ---
@@ -98,12 +109,13 @@ Los otros 13 ferrocarriles no necesitan clave.
 | **Australia**: Queensland | Queensland Rail Travel: Spirit of Queensland, Spirit of the Outback, Tilt Train, Westlander, Inlander, Kuranda Scenic Railway, Gulflander, a partir de sus horas publicadas ([por qué](#queensland-rail-travel-australia)) | Queensland Rail Travel | nada |
 | **Australia**: Victoria | los trenes de larga distancia de V/Line (sus líneas de cercanías están en Live Track Commuter Rail), también hacia Nueva Gales del Sur | Transport Victoria | una clave gratuita |
 | **Australia**: Australia Occidental | WA Trains: el Australind, el Prospector, el MerredinLink y el AvonLink, solo a partir del horario ([por qué](#wa-trains-australia-occidental-australia)) | Public Transport Authority of Western Australia | nada |
+| **Europa**: Dinamarca | los trenes de DSB, también hasta Alemania y Chequia; Vores Tog, también hasta Alemania; Nordjyske Jernbaner; Midtjyske Jernbaner; y sus autobuses de sustitución, situados según el horario y las horas en vivo ([por qué](#los-ferrocarriles-daneses-dinamarca)) | Rejseplanen, Dataudveksleren | una cuenta gratuita |
 | **Europa**: Finlandia | los trenes de larga distancia de VR | Fintraffic Digitraffic | nada |
 | **Europa**: Irlanda | los trenes InterCity de Irish Rail, y el Enterprise de Dublín a Belfast (Reino Unido) | Irish Rail, National Transport Authority | nada |
 | **Europa**: Países Bajos | NS Intercity, y los trenes regionales de Arriva (Arriva, RRReis, Blauwnet) y Keolis (Blauwnet, RRReis); los Sprinter de NS están en Live Track Commuter Rail | NS, OVapi | una clave gratuita |
 | **Europa**: Noruega | las líneas F, RE, RX y R de Vy (la F1 también hacia Suecia), la F5 y la R50 de Go-Ahead Norge, la F6, la F7 y de la R60 a la R75 de SJ Nord | Entur | nada |
 | **Europa**: España | los trenes AVE, Avlo, Alvia, Avant, Euromed, Intercity, MD y Regional de Renfe, también hacia Francia y Portugal; las líneas regionales R11 a R17 de Rodalies de Catalunya | Renfe | nada |
-| **Europa**: Suecia | SJ, VR Snabbtåg, Snälltåget, Öresundståg, Pågatågen, Mälartåg, Västtågen, Krösatågen, Östgötapendeln, Norrtåg, Tåg i Bergslagen, X-Tåget, Värmlandstrafik, Tågab e Inlandsbanan, cada uno como su propio ferrocarril; Öresundståg también hasta Dinamarca | Trafikverket | una clave gratuita |
+| **Europa**: Suecia | SJ, VR Snabbtåg, Snälltåget, Öresundståg, Pågatågen, Mälartåg, Västtågen, Krösatågen, Östgötapendeln, Norrtåg, Tåg i Bergslagen, X-Tåget, Värmlandstrafik, Tågab e Inlandsbanan, cada uno como su propio ferrocarril; Öresundståg también hasta Dinamarca | Trafikverket; Rejseplanen en Dinamarca | una clave gratuita |
 | **Norteamérica**: Canadá | VIA Rail, todas las rutas | VIA Rail | nada |
 | **Norteamérica**: Estados Unidos | Amtrak, todas las rutas, también hacia Canadá | Amtraker | nada |
 | **Norteamérica**: Estados Unidos | Brightline (Florida) | Brightline | nada |
@@ -159,8 +171,9 @@ Todo es gratuito y de código abierto. Nada se reserva para patrocinadores.
   actualizarlo de la forma fácil. Sin él puedes copiar los archivos a mano.
 * **Acceso a Internet** para Home Assistant: cada tren viene de los propios
   datos publicados de su ferrocarril.
-* Nada que pagar. 13 de los 33 ferrocarriles no necesitan cuenta; los otros
-  20 necesitan una clave gratuita propia, y cuatro claves los cubren todos
+* Nada que pagar. 13 de los 37 ferrocarriles no necesitan cuenta; 20
+  necesitan una clave gratuita propia, y cuatro claves los cubren todos; los
+  cuatro ferrocarriles daneses necesitan una sola cuenta gratuita
   ([más arriba](#activado-con-tu-propia-clave-o-cuenta-gratuita)).
 * Home Assistant instala por sí solo los paquetes de Python que necesita
   (`saw-livetrack`, `gtfs-realtime-bindings` y `tzdata`) la primera vez que
@@ -210,7 +223,9 @@ reinicia.
 5. **API key** (clave de API): solo para NSW TrainLink, V/Line, los tres
    ferrocarriles neerlandeses y los quince ferrocarriles suecos. Pega tu clave
    ([cómo conseguir una](#claves-gratuitas-que-activan-más-paso-a-paso)) y
-   elige **Enviar**. Los demás ferrocarriles se saltan este paso.
+   elige **Enviar**. Los cuatro ferrocarriles daneses piden en su lugar cuatro
+   valores de tu cuenta de Dataudveksleren ([cómo conseguirlos](#dataudveksleren-los-cuatro-ferrocarriles-daneses-y-öresundståg)).
+   Los demás ferrocarriles se saltan este paso.
 
 Eso es todo. Los trenes aparecen en un minuto o dos. Donde las líneas de un
 ferrocarril vienen de su horario, los trenes empiezan a seguir sus líneas en
@@ -222,11 +237,12 @@ mismo ferrocarril dos veces se rechaza.
 
 Abre **Configuración → Dispositivos y servicios → Live Track Intercity Rail →
 Configurar** (la rueda dentada) en el ferrocarril que quieras cambiar. Hay una
-opción:
+opción (Öresundståg tiene otra más):
 
 | Opción | Qué hace | Por defecto |
 |---|---|---|
 | **Poll interval** (intervalo de consulta) | cada cuánto se lee la fuente del ferrocarril, de 15 a 600 segundos. Un intervalo más corto que la propia actualización de la fuente no muestra nada más | según el ferrocarril: 15 segundos para Renfe (Spain) y los tres ferrocarriles neerlandeses; 60 segundos para Brightline, NSW TrainLink, Irish Rail y SJ Nord; 30 segundos para los demás |
+| **Tenant ID**, **Service account ID**, **Service account password**, **Subscription (AMQP URL)** | solo Öresundståg: las horas en vivo de Dinamarca para sus trenes al oeste del puente de Öresund ([cómo conseguirlos](#dataudveksleren-los-cuatro-ferrocarriles-daneses-y-öresundståg)). Rellena los cuatro, o ninguno | vacío: en Dinamarca los trenes siguen el horario |
 
 ---
 
@@ -240,6 +256,10 @@ Solo se pide la clave: ni contraseña ni secreto. La clave se guarda en Home
 Assistant con la integración, se envía solo a su propio proveedor y nunca se
 escribe en el registro. Si el proveedor la rechaza durante diez minutos, Home
 Assistant te pide una nueva.
+
+Dinamarca funciona de otra manera: sus cuatro ferrocarriles comparten una cuenta
+gratuita, y también se pide su contraseña ([más
+abajo](#dataudveksleren-los-cuatro-ferrocarriles-daneses-y-öresundståg)).
 
 ### Transport for NSW (NSW TrainLink, Nueva Gales del Sur, Australia)
 
@@ -288,6 +308,63 @@ Assistant te pide una nueva.
    clave.
 4. Pégala en **API key** cuando añadas un ferrocarril sueco. Una sola clave
    sirve para los quince.
+
+### Dataudveksleren (los cuatro ferrocarriles daneses, y Öresundståg)
+
+Dataudveksleren es el punto de acceso nacional de Dinamarca a los datos de
+tráfico, a cargo de la Dirección de Carreteras danesa (Vejdirektoratet). Las
+horas en vivo de cada ferrocarril son allí un **conjunto de datos**. Creas una **cuenta
+de servicio** (service account), un acceso para un programa, y la suscribes al
+conjunto de datos de cada ferrocarril que quieras. Cuenta con hasta una semana si no
+tienes una identificación electrónica europea.
+
+1. **Consigue un perfil.**
+   * Con un MitID Erhverv danés o la identificación electrónica de otro país
+     europeo, abre <https://du-portal-ui.dataudveksler.app.vd.dk> e inicia
+     sesión con ella.
+   * Sin ella, rellena el formulario de
+     <https://www.vejdirektoratet.dk/side/profile-creation-foreign-users>. Tus
+     datos de acceso llegan por correo en un máximo de 5 días laborables. Luego
+     inicia sesión en la dirección de arriba y elige **User Catalog**.
+2. **Primer inicio de sesión.** Escribe tu número de teléfono (primero el prefijo
+   del país) y tu nombre, lee las condiciones y acepta las dos obligatorias. La
+   tercera, para quien publica datos, es opcional y aquí no hace falta. Elige
+   **Save**.
+3. **Crea una cuenta de servicio**: abre tu perfil y luego **Service accounts**.
+   ⚠ **Su contraseña se muestra una sola vez.** Guárdala enseguida: no se puede
+   volver a mostrar ni restablecer. Si la pierdes, crea otra cuenta de servicio y
+   suscríbela de nuevo. Si ya tienes una para Live Track Commuter Rail, usa la
+   misma.
+4. **Suscribe** la cuenta de servicio al conjunto de datos de cada ferrocarril que
+   quieras. Busca por su número:
+
+   | Ferrocarril | Conjunto de datos |
+   |---|---|
+   | DSB | 785, Realtime data for DSB |
+   | Vores Tog | 789, Realtime data for DSB Vores Tog |
+   | Nordjyske Jernbaner | 787, Realtime data for NT |
+   | Midtjyske Jernbaner | 783, Midttrafik and Aarhus Letbane |
+   | Öresundståg en Dinamarca (opcional) | 800, Öresundståg and Skånetrafiken |
+
+   Elige **Subscribe**, elige tu cuenta de servicio y di en pocas palabras para
+   qué es, por ejemplo "personal use: train times in my own Home Assistant".
+5. Abre tu perfil y luego **My subscriptions**. El portal muestra tres valores de
+   cada una: el ID de la cuenta de servicio (**service account ID**), el **tenant
+   ID** y la **AMQP URL**.
+6. Añade el ferrocarril en Home Assistant y rellena los cuatro campos. En
+   **Subscription (AMQP URL)**, pega la dirección completa, que empieza por
+   `amqps://`. Para el siguiente ferrocarril danés los tres primeros ya vienen
+   rellenos: pega solo su propia AMQP URL. Para Öresundståg, escríbelos en sus
+   [opciones](#cambiar-lo-que-muestra-las-opciones).
+
+⚠ **Una suscripción por cada Home Assistant.** Un mensaje desaparece cuando se
+lee, así que dos Home Assistant con la misma suscripción reciben cada uno solo
+una parte de las horas en vivo.
+
+Los cuatro valores se guardan en Home Assistant con la integración, se envían
+solo al servicio de inicio de sesión de Microsoft, que usa Dataudveksleren, y al
+propio Dataudveksleren, y nunca se escriben en el registro ni en una descarga de
+diagnóstico.
 
 ---
 
@@ -497,6 +574,37 @@ primeras letras de la ruta: AUS (Australind, morado), PRO (Prospector,
 naranja), MER (MerredinLink, verde) y AVO (AvonLink, verde), igual en ambos
 sentidos.
 
+### Los ferrocarriles daneses (Dinamarca)
+
+Dinamarca no publica posiciones de trenes. Publica el horario, la línea de cada
+tren y las horas en vivo. Por eso cada tren se sitúa en su propia línea según el
+horario, se corrige con sus horas en vivo y se marca como estimación. Las horas
+en vivo necesitan tu propia [cuenta de
+Dataudveksleren](#dataudveksleren-los-cuatro-ferrocarriles-daneses-y-öresundståg).
+La etiqueta es el número de tren. Con retraso desde 3 minutos.
+
+* **DSB**: InterCityLyn, InterCity, trenes regionales e internacionales, cada
+  uno en el color de su producto. Sus trenes S-tog no están en este módulo, sino
+  en [Live Track Commuter
+  Rail](https://github.com/StrausbergAutomationWorks/LiveTrackCommuterRail).
+* **Vores Tog**: los trenes de DSB en Jutlandia y en Fionia, en el color del
+  horario de la línea. Un tren que pasa por Herning entre Aarhus y Skjern cambia
+  allí de color, de rojo a verde.
+* **Nordjyske Jernbaner**: de Skagen y Hirtshals a Hobro, por Aalborg.
+* **Midtjyske Jernbaner**: de Holstebro a Skjern, y de Vemb a Thyborøn.
+* **Los autobuses de sustitución de DSB** (Togbus) se sitúan como los trenes y
+  se dibujan como un autobús, en el color de la línea que sustituyen.
+
+Un tren se muestra desde 5 minutos antes de salir. Si las horas en vivo se
+cortan, los trenes siguen con el horario y el último retraso conocido. Tras un
+reinicio, la integración continúa con las horas en vivo que había guardado.
+
+**Öresundståg** en Suecia viene de Trafikverket. Al oeste del puente de Öresund,
+el mismo marcador sigue hasta Østerport según el horario danés, con el mismo
+retraso que en Suecia, o según las horas en vivo de Dinamarca si escribes una
+cuenta en sus opciones. ⚠ El 21 de diciembre de 2026 el conjunto de datos 800 no
+tenía mensajes, así que puede que la cuenta aún no añada nada.
+
 ### VR (Finlandia)
 
 De Digitraffic de Fintraffic, una nueva posición más o menos cada 30
@@ -701,12 +809,13 @@ vez para todos. Medido el 19 de noviembre de 2026, de 02:44 a 02:49 UTC:
 | V/Line (Australia) | 14 KB de dos canales | 58 MB (la parte de V/Line del archivo de 311 MB de Transport Victoria, leída sola), cuando cambia, comprobado a diario |
 | WA Trains (Australia) | nada: no existe canal en vivo | 28 MB, cuando cambia, comprobado a diario |
 | VR (Finlandia) | 1,4 KB comprimidos para las posiciones; los trenes del día, 0,5 MB comprimidos la primera vez, después solo los cambios, una vez por minuto | 3,1 MB, cada día |
+| DSB, Vores Tog, Nordjyske Jernbaner, Midtjyske Jernbaner (Dinamarca), medido el 21 de diciembre de 2026 | nada en una consulta: las horas en vivo llegan según cambian, hasta 4 KB por segundo para un ferrocarril | 52 MB, un archivo para toda Dinamarca, cuando cambia, comprobado a diario; la descarga se borra y se conservan 15 MB con los trenes |
 | Irish Rail (Irlanda) | 0,2 KB, como mucho una vez cada 55 segundos | 6,6 MB, cuando cambia, comprobado a diario; la lista de estaciones, 46 KB, una vez por semana |
 | NS, Arriva, Keolis (Países Bajos) | 1,5 KB, como mucho una vez cada 9 segundos; retrasos de OVapi, 5,3 MB, cada 5 minutos y solo cuando cambian | el horario de OVapi, 267 MB, como mucho una vez por semana y solo cuando cambia; el mapa de vías de NS, 1,3 MB, cada día |
 | Vy, Go-Ahead Norge, SJ Nord (Noruega) | Vy 510 KB de dos canales, Go-Ahead Norge 7 KB, SJ Nord 0,7 KB una vez por minuto | Vy 67 MB, Go-Ahead Norge 20 MB, SJ Nord 26 MB, cuando cambian, comprobado a diario |
 | Renfe (Spain) | 2,1 KB de dos canales | 0,7 MB, cada día; sus líneas se incluyen con la integración |
 | Renfe Regionals (Catalunya, España) | 0,2 KB de dos canales que llevan todas las redes locales de Renfe | 16 MB, cada día |
-| Los ferrocarriles suecos (Suecia) | 474 KB la primera vez, después de 5 a 9 KB de cambios | nada; la lista de estaciones, 0,15 MB, cada día; las líneas se incluyen con la integración |
+| Los ferrocarriles suecos (Suecia) | 474 KB la primera vez, después de 5 a 9 KB de cambios | nada; la lista de estaciones, 0,15 MB, cada día; las líneas se incluyen con la integración. Öresundståg también lee el horario de Dinamarca (arriba) |
 | VIA Rail (Canadá) | 353 KB, enviados comprimidos en 33 KB | 1,0 MB, una vez por semana |
 | Amtrak (Estados Unidos) | 1,2 MB, enviados comprimidos en 113 KB | 18,6 MB, una vez por semana |
 | Brightline (Estados Unidos) | 1,3 KB de dos canales | 29 KB, una vez por semana |
@@ -845,6 +954,13 @@ como persona que recibe sus datos.
 * **NS** (Países Bajos): datos de vehículos y mapa de vías, con tu propia
   clave, bajo las condiciones del [portal de API de NS](https://apiportal.ns.nl/).
   Horario y retrasos de [OVapi](https://gtfs.ovapi.nl/), CC0.
+* **Rejseplanen** (Dinamarca): horario, líneas y horas en vivo. Datos:
+  Rejseplanen ([rejseplanen.dk](https://www.rejseplanen.dk/)),
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), modificados aquí:
+  reducidos a los trenes, y con las posiciones estimadas a partir de las horas.
+  Las horas en vivo llegan por
+  [Dataudveksleren](https://du-portal-ui.dataudveksler.app.vd.dk), de la
+  Dirección de Carreteras de Dinamarca, con tu propia cuenta.
 * **Archivos incluidos en `data/`**: trazados de rutas para Journey Beyond,
   Queensland Rail Travel, Renfe (Spain) y Suecia, construidos a partir de
   [OpenStreetMap](https://www.openstreetmap.org/copyright), © colaboradores de
@@ -882,7 +998,8 @@ real · GTFS-Realtime · Amtrak · Amtraker · Brightline · VIA Rail · trains 
 temps réel · VR · kaukojunat · NSW TrainLink · XPT · V/Line · The Ghan ·
 Indian Pacific · Spirit of Queensland · Transwa · Renfe · AVE · Avlo · Alvia ·
 Rodalies · Vy · SJ Nord · tog i sanntid · SJ · Snälltåget · Öresundståg · tåg
-i realtid · Irish Rail · Enterprise · traenacha beo · NS Intercity · Arriva ·
+i realtid · DSB · Vores Tog · Nordjyske Jernbaner ·
+Lemvigbanen · tog live kort · Irish Rail · Enterprise · traenacha beo · NS Intercity · Arriva ·
 treinen live · Zugverkehr · treni in tempo reale · togtrafik · 火车实时地图 ·
 geo_location · tarjeta de mapa · Lovelace · HACS · Marketplace · Live Track ·
 LiveTrack · StrausbergAutomationWorks

@@ -8,6 +8,13 @@ rautateiltä, jotka valitset: missä juna on, sen numeron, onko se myöhässä
 rautatien oman säännön mukaan, ja sen seuraavan pysähdyksen. Jokainen rautatie
 lisätään erikseen, sen omista julkaistuista tiedoista.
 
+![Junia Tanskassa ja Etelä-Ruotsissa](docs/live-track-intercity-rail.png)
+
+*Junia Tanskassa ja Etelä-Ruotsissa. Kartta © [OpenStreetMapin
+tekijät](https://www.openstreetmap.org/copyright). Junatiedot:
+[Rejseplanen](https://www.rejseplanen.dk/), CC BY 4.0, sijainnit arvioitu
+ajoista (Tanska); Trafikverket, CC0 (Ruotsi).*
+
 > **Live Track Intercity Rail on yksi Live Trackin moduuli.** Live Track on
 > joukko Home Assistant -integraatioita, jotka piirtävät kaiken liikkuvan ja
 > sään, jonka läpi se liikkuu, yhdelle yhteiselle kartalle: lentokoneet,
@@ -15,7 +22,7 @@ lisätään erikseen, sen omista julkaistuista tiedoista.
 > ([luettelo alempana](#osa-live-trackia-muut-moduulit)).
 
 > **Kasvaa, ja ideat ovat tervetulleita.** Live Track Intercity Rail kattaa
-> tänään 33 rautatietä 9 maassa 3 maanosassa, ja lisäämme rautateitä ja maita.
+> tänään 37 rautatietä 10 maassa 3 maanosassa, ja lisäämme rautateitä ja maita.
 > Puuttuuko omasi? [Ehdota sitä](#auta-sitä-kasvamaan) tai lisää se itse:
 > autamme sinua.
 
@@ -31,8 +38,9 @@ Catalunya, Entur, Vy, Go-Ahead Norge, SJ Nord, Trafikverket, SJ, VR
 Snabbtåg, Snälltåget, Öresundståg, Pågatågen, Mälartåg, Västtågen,
 Krösatågen, Östgötapendeln, Norrtåg, Tåg i Bergslagen, X-Tåget,
 Värmlandstrafik, Tågab, Inlandsbanan, Irish Rail, Irlannin liikenneviranomainen
-(National Transport Authority), NS, Arriva, Keolis, OVapi tai mikään muu
-rautatie.
+(National Transport Authority), NS, Arriva, Keolis, OVapi, DSB, Vores Tog, Nordjyske
+Jernbaner, Nordjyllands Trafikselskab, Midtjyske Jernbaner, Rejseplanen,
+Tanskan tievirasto (Vejdirektoratet) tai mikään muu rautatie.
 
 ---
 
@@ -71,7 +79,7 @@ integraatio uudelleen jokaista muuta haluamaasi rautatietä varten.
 | **Myöhästyminen**: juna näkyy myöhässä tai paljon myöhässä rautatien oman säännön mukaan; jos rautatie ei julkaise sääntöä, sen mukaan, kuinka pitkän matkan juna kulkee | jokainen rautatie, joka ilmoittaa myöhästymiset | kunkin rautatien oma syöte |
 | **Seuraava pysähdys ja sen aika**: asema, jolla juna pysähtyy seuraavaksi, ja milloin sen odotetaan olevan siellä | jokainen rautatie, jonka syöte tai aikataulu kertoo sen | kunkin rautatien oma syöte ja aikataulu |
 | **Junat seuraavat raiteita**: kahden ilmoituksen välillä juna liikkuu omaa linjaansa pitkin viimeisellä nopeudellaan, ei suoraan poikki | jokainen rautatie, jonka linja tunnetaan | kunkin rautatien aikataulu tai integraation mukana toimitetut linjat |
-| **Junat aikataulusta**: jos rautatie ei julkaise sijainteja, jokainen juna sijoitetaan linjalleen aikojensa mukaan ja merkitään arvioksi | Journey Beyond, Queensland Rail Travel ja WA Trains (Australia), SJ Nord (Norja); Irish Rail viimeisimmällä myöhästymisellään | kunkin rautatien aikataulu tai ajat |
+| **Junat aikataulusta**: jos rautatie ei julkaise sijainteja, jokainen juna sijoitetaan linjalleen aikojensa mukaan ja merkitään arvioksi | Journey Beyond, Queensland Rail Travel ja WA Trains (Australia), SJ Nord (Norja); reaaliaikaisilla ajoillaan neljä tanskalaista rautatietä ja Öresundståg Tanskassa; Irish Rail viimeisimmällä myöhästymisellään | kunkin rautatien aikataulu tai ajat |
 | **Kuvat joillekin junille**: Joulupukin pikajuna ja kesämökki (Suomi), Journey Beyondin junien eläimet, oma kuva jokaiselle Queensland Rail Travelin linjalle | Suomi, Australia | piirretty tätä integraatiota varten |
 | **Pysähtynyt rajalle**: Yhdysvaltain ja Kanadan rajanylityspaikalla seisova juna näyttää myöhästymisen sijaan "Customs" (tulli) | Amtrakin junat Kanadaan ja Kanadasta | Amtrakin sijainnit |
 | **Yksi lukumäärä rautatietä kohden**: liikenteessä olevat junat | jokainen rautatie | samat tiedot |
@@ -84,8 +92,10 @@ integraatio uudelleen jokaista muuta haluamaasi rautatietä varten.
 | **Transport Victoria Open Data** -avain | V/Linen kaukojunat (Victoria, Australia) |
 | **NS API portal** -avain | NS Intercity sekä Arrivan ja Keoliksen aluejunat (Alankomaat); yksi avain kaikille kolmelle |
 | **Trafikverket**-avain | 15 ruotsalaista rautatietä; yksi avain kaikille viidelletoista |
+| **Dataudveksleren**-tili | DSB, Vores Tog, Nordjyske Jernbaner ja Midtjyske Jernbaner (Tanska) sekä reaaliaikaiset ajat Öresundstågille Tanskassa; yksi tili kaikille |
 
 Kunkin saaminen vie muutaman minuutin: [vaihe vaiheelta alempana](#ilmaiset-avaimet-jotka-tuovat-lisää-vaihe-vaiheelta).
+Dataudveksleren-tilin saaminen voi viedä viikon.
 Muut 13 rautatietä eivät tarvitse avainta.
 
 ---
@@ -99,12 +109,13 @@ Muut 13 rautatietä eivät tarvitse avainta.
 | **Australia**: Queensland | Queensland Rail Travel: Spirit of Queensland, Spirit of the Outback, Tilt Train, Westlander, Inlander, Kuranda Scenic Railway, Gulflander, julkaistuista ajoistaan ([miksi](#queensland-rail-travel-australia)) | Queensland Rail Travel | ei mitään |
 | **Australia**: Victoria | V/Linen kaukojunat (sen lähiliikenteen linjat ovat Live Track Commuter Railissa), myös Uuteen Etelä-Walesiin | Transport Victoria | ilmainen avain |
 | **Australia**: Länsi-Australia | WA Trains: Australind, Prospector, MerredinLink ja AvonLink, vain aikataulusta ([miksi](#wa-trains-länsi-australia-australia)) | Länsi-Australian julkisen liikenteen viranomainen | ei mitään |
+| **Eurooppa**: Tanska | DSB:n junat, myös Saksaan ja Tšekkiin; Vores Tog, myös Saksaan; Nordjyske Jernbaner; Midtjyske Jernbaner; sekä niiden korvaavat bussit, sijoitettuina aikataulun ja reaaliaikaisten aikojen mukaan ([miksi](#tanskan-rautatiet-tanska)) | Rejseplanen, Dataudveksleren | ilmainen tili |
 | **Eurooppa**: Suomi | VR:n kaukojunat | Fintraffic Digitraffic | ei mitään |
 | **Eurooppa**: Irlanti | Irish Railin InterCity-junat ja Enterprise Dublinista Belfastiin (Yhdistynyt kuningaskunta) | Irish Rail, National Transport Authority | ei mitään |
 | **Eurooppa**: Alankomaat | NS Intercity sekä Arrivan (Arriva, RRReis, Blauwnet) ja Keoliksen (Blauwnet, RRReis) aluejunat; NS:n Sprinterit ovat Live Track Commuter Railissa | NS, OVapi | ilmainen avain |
 | **Eurooppa**: Norja | Vyn F-, RE-, RX- ja R-linjat (F1 myös Ruotsiin), Go-Ahead Norgen F5 ja R50, SJ Nordin F6, F7 ja R60–R75 | Entur | ei mitään |
 | **Eurooppa**: Espanja | Renfen AVE-, Avlo-, Alvia-, Avant-, Euromed-, Intercity-, MD- ja Regional-junat, myös Ranskaan ja Portugaliin; Rodalies de Catalunyan aluelinjat R11–R17 | Renfe | ei mitään |
-| **Eurooppa**: Ruotsi | SJ, VR Snabbtåg, Snälltåget, Öresundståg, Pågatågen, Mälartåg, Västtågen, Krösatågen, Östgötapendeln, Norrtåg, Tåg i Bergslagen, X-Tåget, Värmlandstrafik, Tågab ja Inlandsbanan, kukin oma rautatiensä; Öresundståg myös Tanskaan | Trafikverket | ilmainen avain |
+| **Eurooppa**: Ruotsi | SJ, VR Snabbtåg, Snälltåget, Öresundståg, Pågatågen, Mälartåg, Västtågen, Krösatågen, Östgötapendeln, Norrtåg, Tåg i Bergslagen, X-Tåget, Värmlandstrafik, Tågab ja Inlandsbanan, kukin oma rautatiensä; Öresundståg myös Tanskaan | Trafikverket; Rejseplanen Tanskassa | ilmainen avain |
 | **Pohjois-Amerikka**: Kanada | VIA Rail, jokainen reitti | VIA Rail | ei mitään |
 | **Pohjois-Amerikka**: Yhdysvallat | Amtrak, jokainen reitti, myös Kanadaan | Amtraker | ei mitään |
 | **Pohjois-Amerikka**: Yhdysvallat | Brightline (Florida) | Brightline | ei mitään |
@@ -161,8 +172,9 @@ Kaikki on ilmaista ja avointa lähdekoodia. Mitään ei pidätetä tukijoille.
   käyvät helposti. Ilman sitä voit kopioida tiedostot käsin.
 * **Internetyhteys** Home Assistantille: jokainen juna tulee rautatiensä omista
   julkaistuista tiedoista.
-* Ei mitään maksettavaa. 13 rautatietä 33:sta ei tarvitse tiliä; muut 20
-  tarvitsevat oman ilmaisen avaimen, ja neljä avainta kattaa ne kaikki
+* Ei mitään maksettavaa. 13 rautatietä 37:stä ei tarvitse tiliä; 20 tarvitsee
+  oman ilmaisen avaimen, ja neljä avainta kattaa ne kaikki; neljä tanskalaista
+  rautatietä tarvitsee yhden ilmaisen tilin
   ([yllä](#oma-ilmainen-avain-tai-tili-tuo-lisää)).
 * Home Assistant asentaa tarvitsemansa Python-paketit (`saw-livetrack`,
   `gtfs-realtime-bindings` ja `tzdata`) itse, kun integraatio latautuu
@@ -213,7 +225,9 @@ uudelleen.
 5. **API key** (API-avain): vain NSW TrainLinkille, V/Linelle, kolmelle
    hollantilaiselle rautatielle ja viidelletoista ruotsalaiselle rautatielle.
    Liitä avaimesi ([näin saat sen](#ilmaiset-avaimet-jotka-tuovat-lisää-vaihe-vaiheelta))
-   ja valitse **Lähetä**. Muut rautatiet ohittavat tämän vaiheen.
+   ja valitse **Lähetä**. Neljä tanskalaista rautatietä pyytää sen sijaan neljä
+   arvoa Dataudveksleren-tililtäsi ([näin saat ne](#dataudveksleren-neljä-tanskalaista-rautatietä-ja-öresundståg)).
+   Muut rautatiet ohittavat tämän vaiheen.
 
 Siinä kaikki. Junat ilmestyvät minuutin tai parin kuluessa. Jos rautatien
 linjat tulevat sen aikataulusta, junat alkavat seurata linjojaan, kun
@@ -225,11 +239,12 @@ rautatietä ei voi lisätä kahdesti.
 
 Avaa **Asetukset → Laitteet & palvelut → Live Track Intercity Rail →
 Määrittele** (hammasratas) sen rautatien kohdalla, jota haluat muuttaa.
-Asetuksia on yksi:
+Asetuksia on yksi (Öresundstågilla on toinenkin):
 
 | Asetus | Mitä se tekee | Oletus |
 |---|---|---|
 | **Poll interval** (kyselyväli) | kuinka usein rautatien lähde luetaan, 15–600 sekuntia. Lähteen omaa päivitysväliä lyhyempi väli ei näytä mitään lisää | rautatiekohtainen: 15 sekuntia Renfe (Spain) -rautatielle ja kolmelle hollantilaiselle rautatielle; 60 sekuntia Brightlinelle, NSW TrainLinkille, Irish Railille ja SJ Nordille; 30 sekuntia muille |
+| **Tenant ID**, **Service account ID**, **Service account password**, **Subscription (AMQP URL)** | vain Öresundståg: Tanskan reaaliaikaiset ajat sen junille Juutinrauman sillan länsipuolella ([näin saat ne](#dataudveksleren-neljä-tanskalaista-rautatietä-ja-öresundståg)). Täytä kaikki neljä tai ei yhtään | tyhjä: Tanskassa junat kulkevat aikataulun mukaan |
 
 ---
 
@@ -243,6 +258,10 @@ Vain avainta kysytään: ei salasanaa eikä salaisuutta. Avain tallennetaan
 Home Assistantiin integraation mukana, lähetetään vain sen omalle
 palveluntarjoajalle, eikä sitä koskaan kirjoiteta lokiin. Jos palveluntarjoaja
 hylkää sen kymmenen minuutin ajan, Home Assistant pyytää sinulta uutta.
+
+Tanska toimii toisin: neljä tanskalaista rautatietä käyttää samaa ilmaista
+tiliä, ja myös sen salasanaa kysytään
+([alempana](#dataudveksleren-neljä-tanskalaista-rautatietä-ja-öresundståg)).
 
 ### Transport for NSW (NSW TrainLink, Uusi Etelä-Wales, Australia)
 
@@ -289,6 +308,63 @@ hylkää sen kymmenen minuutin ajan, Home Assistant pyytää sinulta uutta.
    luo avain.
 4. Liitä se kenttään **API key**, kun lisäät ruotsalaisen rautatien. Yksi
    avain kelpaa kaikille viidelletoista.
+
+### Dataudveksleren (neljä tanskalaista rautatietä ja Öresundståg)
+
+Dataudveksleren on Tanskan kansallinen liikennetietojen yhteyspiste, jota
+ylläpitää Tanskan tievirasto (Vejdirektoratet). Kunkin rautatien reaaliaikaiset
+ajat ovat siellä yksi **tietoaineisto**. Luot **palvelutilin** (service
+account), joka on ohjelman kirjautumistunnus, ja tilaat sille jokaisen
+haluamasi rautatien tietoaineiston. Varaa enintään viikko, jos sinulla ei ole
+eurooppalaista sähköistä tunnistautumista.
+
+1. **Hanki profiili.**
+   * Jos sinulla on tanskalainen MitID Erhverv tai toisen Euroopan maan
+     sähköinen tunnistautuminen, avaa
+     <https://du-portal-ui.dataudveksler.app.vd.dk> ja kirjaudu sillä.
+   * Jos ei ole, täytä lomake osoitteessa
+     <https://www.vejdirektoratet.dk/side/profile-creation-foreign-users>.
+     Kirjautumistiedot tulevat sähköpostitse enintään 5 arkipäivässä. Kirjaudu
+     sitten yllä olevassa osoitteessa ja valitse **User Catalog**.
+2. **Ensimmäinen kirjautuminen.** Anna puhelinnumerosi (maatunnus ensin) ja
+   nimesi, lue ehdot ja hyväksy kaksi pakollista. Kolmas, tietoja julkaiseville
+   tarkoitettu, on vapaaehtoinen eikä sitä tarvita tässä. Valitse **Save**.
+3. **Luo palvelutili**: avaa profiilisi ja sitten **Service accounts**.
+   ⚠ **Sen salasana näytetään vain kerran.** Tallenna se heti: sitä ei voi
+   näyttää uudelleen eikä palauttaa. Jos kadotat sen, luo uusi palvelutili ja
+   tee tilaukset uudelleen. Jos sinulla on jo palvelutili Live Track Commuter
+   Railia varten, käytä samaa.
+4. **Tilaa** palvelutilille jokaisen haluamasi rautatien tietoaineisto. Hae
+   numerolla:
+
+   | Rautatie | Tietoaineisto |
+   |---|---|
+   | DSB | 785, Realtime data for DSB |
+   | Vores Tog | 789, Realtime data for DSB Vores Tog |
+   | Nordjyske Jernbaner | 787, Realtime data for NT |
+   | Midtjyske Jernbaner | 783, Midttrafik and Aarhus Letbane |
+   | Öresundståg Tanskassa (valinnainen) | 800, Öresundståg and Skånetrafiken |
+
+   Valitse **Subscribe**, valitse palvelutilisi ja kerro muutamalla sanalla,
+   mihin käytät sitä, esimerkiksi "personal use: train times in my own Home
+   Assistant".
+5. Avaa profiilisi ja sitten **My subscriptions**. Portaali näyttää jokaisesta
+   kolme arvoa: palvelutilin tunnuksen (**service account ID**), **tenant ID**:n
+   ja **AMQP URL** -osoitteen.
+6. Lisää rautatie Home Assistantiin ja täytä neljä kenttää. Liitä kenttään
+   **Subscription (AMQP URL)** koko osoite, joka alkaa `amqps://`. Seuraavaa
+   tanskalaista rautatietä varten kolme ensimmäistä on jo täytetty: liitä vain
+   sen oma AMQP URL. Öresundstågille täytät ne sen
+   [asetuksissa](#muuta-sitä-mitä-se-näyttää-asetukset).
+
+⚠ **Yksi tilaus kutakin Home Assistantia kohden.** Viesti katoaa, kun se on
+luettu, joten kaksi Home Assistantia samalla tilauksella saa kumpikin vain osan
+reaaliaikaisista ajoista.
+
+Neljä arvoa tallennetaan Home Assistantiin integraation kanssa. Ne lähetetään
+vain Microsoftin kirjautumispalveluun, jota Dataudveksleren käyttää, ja
+Dataudvekslerenille itselleen, eikä niitä koskaan kirjoiteta lokiin eikä
+ladattavaan diagnostiikkatiedostoon.
 
 ---
 
@@ -496,6 +572,38 @@ ensimmäistä kirjainta: AUS (Australind, violetti), PRO (Prospector,
 oranssi), MER (MerredinLink, vihreä) ja AVO (AvonLink, vihreä), samat
 kumpaankin suuntaan.
 
+### Tanskan rautatiet (Tanska)
+
+Tanska ei julkaise junien sijainteja. Se julkaisee aikataulun, jokaisen junan
+linjan ja reaaliaikaiset ajat. Siksi jokainen juna sijoitetaan omalle linjalleen
+aikataulun mukaan, korjataan reaaliaikaisilla ajoilla ja merkitään arvioksi.
+Reaaliaikaiset ajat vaativat oman
+[Dataudveksleren-tilin](#dataudveksleren-neljä-tanskalaista-rautatietä-ja-öresundståg).
+Nimenä on junanumero. Myöhässä 3 minuutista.
+
+* **DSB**: InterCityLyn, InterCity sekä alue- ja kansainväliset junat, kukin
+  tuotteensa värissä. S-junat eivät ole tässä moduulissa vaan moduulissa [Live
+  Track Commuter
+  Rail](https://github.com/StrausbergAutomationWorks/LiveTrackCommuterRail).
+* **Vores Tog**: DSB:n junat Jyllannissa ja Fynillä, linjan aikataulun värissä.
+  Juna, joka kulkee Herningin kautta Aarhusin ja Skjernin välillä, vaihtaa
+  siellä väriä punaisesta vihreään.
+* **Nordjyske Jernbaner**: Skagenista ja Hirtshalsista Aalborgin kautta Hobroon.
+* **Midtjyske Jernbaner**: Holstebrosta Skjerniin ja Vembistä Thyborøniin.
+* **DSB:n korvaavat bussit** (Togbus) sijoitetaan kuten junat ja piirretään
+  bussina, sen linjan värissä, jonka ne korvaavat.
+
+Juna näkyy 5 minuuttia ennen lähtöään. Jos reaaliaikaiset ajat lakkaavat, junat
+jatkavat aikataulun ja viimeksi tiedetyn myöhästymisen mukaan.
+Uudelleenkäynnistyksen jälkeen integraatio jatkaa tallentamistaan
+reaaliaikaisista ajoista.
+
+**Öresundståg** tulee Ruotsissa Trafikverketiltä. Juutinrauman sillan
+länsipuolella sama merkki jatkaa Østerportiin Tanskan aikataulun mukaan, yhtä
+paljon myöhässä kuin Ruotsissa, tai Tanskan omien reaaliaikaisten aikojen
+mukaan, jos täytät tilin sen asetuksiin. ⚠ Tietoaineistossa 800 ei ollut
+viestejä 21. joulukuuta 2026, joten tili ei ehkä vielä tuo mitään lisää.
+
 ### VR (Suomi)
 
 Fintrafficin Digitrafficista, uusi sijainti noin 30 sekunnin välein. Nimenä
@@ -701,12 +809,13 @@ kerran kaikille. Mitattu 19. marraskuuta 2026 klo 02.44–02.49 UTC:
 | V/Line (Australia) | 14 kt kahdesta syötteestä | 58 Mt (V/Linen osa Transport Victorian 311 Mt:n tiedostosta, luettuna erikseen), kun muuttunut, tarkistetaan päivittäin |
 | WA Trains (Australia) | ei mitään: reaaliaikaista syötettä ei ole | 28 Mt, kun muuttunut, tarkistetaan päivittäin |
 | VR (Suomi) | 1,4 kt pakattuna sijainneista; päivän junat, 0,5 Mt pakattuna ensimmäisellä kerralla, sitten vain muutokset, kerran minuutissa | 3,1 Mt, joka päivä |
+| DSB, Vores Tog, Nordjyske Jernbaner, Midtjyske Jernbaner (Tanska), mitattu 21. joulukuuta 2026 | ei mitään kyselyllä: reaaliaikaiset ajat tulevat sitä mukaa kun ne muuttuvat, enintään 4 kt sekunnissa yhdelle rautatielle | 52 Mt, yksi tiedosto koko Tanskalle, kun se muuttuu, tarkistetaan päivittäin; ladattu tiedosto poistetaan ja 15 Mt junatietoja säilytetään |
 | Irish Rail (Irlanti) | 0,2 kt, enintään kerran 55 sekunnissa | 6,6 Mt, kun muuttunut, tarkistetaan päivittäin; asemaluettelo, 46 kt, kerran viikossa |
 | NS, Arriva, Keolis (Alankomaat) | 1,5 kt, enintään kerran 9 sekunnissa; myöhästymiset OVapilta, 5,3 Mt, 5 minuutin välein ja vain muuttuneina | OVapin aikataulu, 267 Mt, enintään kerran viikossa ja vain muuttuneena; NS:n raidekartta, 1,3 Mt, joka päivä |
 | Vy, Go-Ahead Norge, SJ Nord (Norja) | Vy 510 kt kahdesta syötteestä, Go-Ahead Norge 7 kt, SJ Nord 0,7 kt kerran minuutissa | Vy 67 Mt, Go-Ahead Norge 20 Mt, SJ Nord 26 Mt, kun muuttunut, tarkistetaan päivittäin |
 | Renfe (Spain) | 2,1 kt kahdesta syötteestä | 0,7 Mt, joka päivä; sen linjat toimitetaan integraation mukana |
 | Renfe Regionals (Catalunya) | 0,2 kt kahdesta syötteestä, joissa ovat kaikki Renfen paikallisverkot | 16 Mt, joka päivä |
-| Ruotsin rautatiet (Ruotsi) | 474 kt ensimmäisellä kerralla, sitten 5–9 kt muutoksia | ei mitään; asemaluettelo, 0,15 Mt, joka päivä; linjat toimitetaan integraation mukana |
+| Ruotsin rautatiet (Ruotsi) | 474 kt ensimmäisellä kerralla, sitten 5–9 kt muutoksia | ei mitään; asemaluettelo, 0,15 Mt, joka päivä; linjat toimitetaan integraation mukana. Öresundståg lukee myös Tanskan aikataulun (yllä) |
 | VIA Rail (Kanada) | 353 kt, lähetetään pakattuna 33 kt:na | 1,0 Mt, kerran viikossa |
 | Amtrak (Yhdysvallat) | 1,2 Mt, lähetetään pakattuna 113 kt:na | 18,6 Mt, kerran viikossa |
 | Brightline (Yhdysvallat) | 1,3 kt kahdesta syötteestä | 29 kt, kerran viikossa |
@@ -841,6 +950,13 @@ sitovat sinua sen tietojen vastaanottajana.
 * **NS** (Alankomaat): kalustotiedot ja raidekartta omalla avaimellasi,
   [NS API portalin](https://apiportal.ns.nl/) ehdoin. Aikataulu ja
   myöhästymiset [OVapilta](https://gtfs.ovapi.nl/), CC0.
+* **Rejseplanen** (Tanska): aikataulu, linjat ja reaaliaikaiset ajat. Tiedot:
+  Rejseplanen ([rejseplanen.dk](https://www.rejseplanen.dk/)),
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), muokattu tässä:
+  karsittu juniin, ja sijainnit arvioitu ajoista. Reaaliaikaiset ajat tulevat
+  Tanskan tieviraston (Vejdirektoratet)
+  [Dataudveksleren](https://du-portal-ui.dataudveksler.app.vd.dk)-palvelusta
+  omalla tililläsi.
 * **Kansiossa `data/` toimitettavat tiedostot**: Journey Beyondin,
   Queensland Rail Travelin, Renfe (Spain) -rautatien ja Ruotsin reittiviivat,
   rakennettu [OpenStreetMapista](https://www.openstreetmap.org/copyright),
@@ -877,7 +993,8 @@ intercity rail · long-distance trains · GTFS-Realtime · Amtrak · Amtraker ·
 Brightline · VIA Rail · trains en temps réel · VR · kaukojunat · NSW
 TrainLink · XPT · V/Line · The Ghan · Indian Pacific · Spirit of Queensland ·
 Transwa · Renfe · AVE · Avlo · Alvia · Rodalies · trenes en tiempo real · Vy ·
-SJ Nord · tog i sanntid · SJ · Snälltåget · Öresundståg · tåg i realtid ·
+SJ Nord · tog i sanntid · SJ · Snälltåget · Öresundståg · tåg i realtid · DSB · Vores Tog · Nordjyske Jernbaner ·
+Lemvigbanen · tog live kort ·
 Irish Rail · Enterprise · traenacha beo · NS Intercity · Arriva · treinen live ·
 Zugverkehr · treni in tempo reale · togtrafik · 火车实时地图 · geo_location ·
 map card · Lovelace · HACS · Marketplace · Live Track · LiveTrack ·
