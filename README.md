@@ -8,6 +8,12 @@ on your Home Assistant map: where it is, its number, whether it is late by the
 railroad's own rule, and its next stop. Each railroad is added on its own,
 from its own published data.
 
+![Trains in Denmark and southern Sweden on a Home Assistant map, each labelled with its number](docs/live-track-intercity-rail.png)
+
+*Trains in Denmark and southern Sweden. Map © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+Train data: [Rejseplanen](https://www.rejseplanen.dk/), CC BY 4.0, positions estimated
+from the times (Denmark); Trafikverket, CC0 (Sweden).*
+
 > **Live Track Intercity Rail is one module of Live Track**, a family of Home
 > Assistant integrations that draw everything that moves, and the weather it
 > moves through, on one shared map: aircraft, ships, trains and weather.
