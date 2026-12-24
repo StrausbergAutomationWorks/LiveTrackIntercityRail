@@ -26,7 +26,7 @@ ajoista (Tanska); Trafikverket, CC0 (Ruotsi).*
 > Puuttuuko omasi? [Ehdota sitä](#auta-sitä-kasvamaan) tai lisää se itse:
 > autamme sinua.
 
-**Tila: 0.1.11, julkaistu.** Markkinapaikan luettelossa ([asenna se
+**Tila: 0.1.12, julkaistu.** Markkinapaikan luettelossa ([asenna se
 alempana](#asenna-se-vaihe-vaiheelta)).
 
 StrausbergAutomationWorksin alkuperäistä työtä. Ei sidoksissa seuraaviin eikä

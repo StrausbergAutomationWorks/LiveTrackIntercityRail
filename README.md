@@ -25,7 +25,7 @@ from the times (Denmark); Trafikverket, CC0 (Sweden).*
 > railroads and countries. Is yours missing? [Suggest it](#help-it-grow), or
 > add it yourself: we will help you do it.
 
-**Status: 0.1.11, released.** In the Marketplace's catalog ([install it
+**Status: 0.1.12, released.** In the Marketplace's catalog ([install it
 below](#install-it-step-by-step)).
 
 Original work by StrausbergAutomationWorks. Not affiliated with, or endorsed

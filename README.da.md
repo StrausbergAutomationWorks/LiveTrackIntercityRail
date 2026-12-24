@@ -25,7 +25,7 @@ ud fra tiderne (Danmark); Trafikverket, CC0 (Sverige).*
 > lande. Mangler din? [Foreslå den](#hjælp-den-med-at-vokse), eller tilføj den
 > selv: vi hjælper dig med det.
 
-**Status: 0.1.11, udgivet.** I Markedspladsens katalog ([installér den
+**Status: 0.1.12, udgivet.** I Markedspladsens katalog ([installér den
 nedenfor](#installation-trin-for-trin)).
 
 Originalt værk af StrausbergAutomationWorks. Ikke tilknyttet eller godkendt

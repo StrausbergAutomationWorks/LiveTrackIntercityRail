@@ -27,7 +27,7 @@ partir de las horas (Dinamarca); Trafikverket, CC0 (Suecia).*
 > ferrocarriles y países. ¿Falta el tuyo? [Sugiérelo](#ayúdanos-a-hacerlo-crecer),
 > o añádelo tú mismo: te ayudaremos a hacerlo.
 
-**Estado: 0.1.11, publicado.** En el catálogo del Marketplace ([instálalo más
+**Estado: 0.1.12, publicado.** En el catálogo del Marketplace ([instálalo más
 abajo](#instalación-paso-a-paso)).
 
 Obra original de StrausbergAutomationWorks. Sin relación con, ni respaldo de,

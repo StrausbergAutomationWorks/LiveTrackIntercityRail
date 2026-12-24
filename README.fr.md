@@ -28,7 +28,7 @@ d'après les heures (Danemark) ; Trafikverket, CC0 (Suède).*
 > [Proposez-la](#aidez-le-à-grandir), ou ajoutez-la vous-même : nous vous
 > aiderons à le faire.
 
-**État : 0.1.11, publié.** Dans le catalogue du Marketplace ([l'installer
+**État : 0.1.12, publié.** Dans le catalogue du Marketplace ([l'installer
 ci-dessous](#linstaller-étape-par-étape)).
 
 Travail original de StrausbergAutomationWorks. Ni affilié à, ni approuvé par

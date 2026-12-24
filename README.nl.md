@@ -26,7 +26,7 @@ geschat uit de tijden (Denemarken); Trafikverket, CC0 (Zweden).*
 > landen toe. Ontbreekt de jouwe? [Stel hem voor](#help-het-groeien), of voeg
 > hem zelf toe: we helpen je daarbij.
 
-**Status: 0.1.11, uitgebracht.** In de catalogus van de Marktplaats ([installeer
+**Status: 0.1.12, uitgebracht.** In de catalogus van de Marktplaats ([installeer
 het hieronder](#installeren-stap-voor-stap)).
 
 Origineel werk van StrausbergAutomationWorks. Niet verbonden aan, of
