@@ -175,7 +175,8 @@ class VLineRealtime(TfnswRealtime):
         elif self._stalled(key, run.lat, run.lon, run.when, run.rows, geo):
             extra["stalled"] = True
         snap.extras[key] = extra
-        nxt = next_stop(run.rows, run.delays, run.skipped, now)
+        place = self._places.place(geo, key, run.table_id or run.trip_id, run.lat, run.lon, run.when, now, run.rows, run.delays)
+        nxt = next_stop(run.rows, run.delays, run.skipped, now, place)
         if nxt is None:
             return
         _, stop, delay, eta = nxt

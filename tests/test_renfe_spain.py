@@ -804,6 +804,11 @@ class Parse(unittest.TestCase):
         self.assertEqual(s.next_stops["03062-6"], ("Zaragoza Delicias", T(7, 36) + 120))
         self.assertEqual((s.stop_codes["03062-6"], s.trip_delays["03062-6"]), ("ZAR", 120))
 
+    def test_a_train_short_of_a_stop_is_still_going_to_it(self):
+        """Backlog 419: between Lleida and Zaragoza at 07:50, Zaragoza's 07:36 long past."""
+        s = self.parse(positions((AVE, 41.63, 0.0)), now=T(7, 50))
+        self.assertEqual(s.next_stops["03062-6"], ("Zaragoza Delicias", T(7, 50)))
+
     def test_the_updates_stop_is_next(self):
         # 06:45, Lleida by the timetable at 06:52; the update says Zaragoza.
         s = self.parse(positions((AVE, 41.6, 0.8)), updates((AVE, "ZAR", 0)), now=T(6, 45))

@@ -322,6 +322,21 @@ class TestParse(unittest.TestCase):
         self.assertEqual(snap.trip_delays["1672-7"], 180)
         self.assertEqual(snap.stop_codes["1672-7"], "NSR:Quay:21")
 
+    def test_held_at_drammen_it_is_still_going_to_oslo(self):
+        """Backlog 419: not gone at 20:40, and by the clock alone Dal's."""
+        now = epoch(20, 40)
+        snap = ent.EnturRealtime().parse(
+            positions([(R13, "VYG:Line:R13", "20261107", 59.74, 10.20, now - 20)], now), None, now, self.geo)
+        self.assertEqual(snap.next_stops["1672-7"][0], "Oslo S")
+        self.assertGreater(snap.next_stops["1672-7"][1], now + 1500)
+        self.assertIs(snap.extras["1672-7"]["toward_hub"], True)
+
+    def test_short_of_its_last_stop_after_its_time_it_is_still_going_there(self):
+        now = epoch(21, 20)
+        snap = ent.EnturRealtime().parse(
+            positions([(R40, "VYG:Line:R40", "20261107", 60.45, 5.60, now - 10)], now), None, now, self.geo)
+        self.assertEqual(snap.next_stops["1808-7"], ("Bergen stasjon", now))
+
     def test_past_oslo_leaves_the_hub(self):
         now = epoch(20, 45)
         snap = ent.EnturRealtime().parse(
@@ -421,7 +436,7 @@ class TestParse(unittest.TestCase):
         # Kept (a fresh fix is no finished train); no next stop, so toward the hub only when the hub is the end.
         now = epoch(21, 20)
         snap = ent.EnturRealtime().parse(
-            positions([(R40, "VYG:Line:R40", "20261107", 60.39, 5.34, now - 10),
+            positions([(R40, "VYG:Line:R40", "20261107", 60.39, 5.331, now - 10),
                        (R13, "VYG:Line:R13", "20261107", 60.25, 11.2, now - 10)], now), None, now, self.geo)
         self.assertEqual(sorted(o.vehicle_id for o in snap.observations), ["1672-7", "1808-7"])
         self.assertIs(snap.extras["1808-7"]["toward_hub"], True)       # Bergen, its last stop

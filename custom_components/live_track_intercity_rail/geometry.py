@@ -679,6 +679,16 @@ def line_from_legs(geo: dict[str, Any], sid: str, decoded: dict[str, list]) -> l
     return pts if len(pts) >= 2 else None
 
 
+
+def trip_line(geo: dict[str, Any], trip_id: str) -> tuple[list, dict[str, Any]] | None:
+    """(the trip's line, its timetable's stop positions) for saw_livetrack.gtfs.RunPlaces; None with no line."""
+    sid = next(iter((geo.get("trains") or {}).get(trip_id) or ()), None)
+    if sid is None:
+        return None
+    line = (geo.get("shapes") or {}).get(sid) or line_from_legs(geo, sid, {})
+    return (line, geo.get("stops") or {}) if line else None
+
+
 @dataclass
 class Projector:
     """Per railroad. Feed it the distilled geometry once; ask it each poll."""

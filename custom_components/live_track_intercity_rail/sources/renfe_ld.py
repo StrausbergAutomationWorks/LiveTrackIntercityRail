@@ -44,6 +44,9 @@ fix, and drawn jumps over 5 km the fix did not make:
     standing after 45 s      p50 822, p90 2,650, p99 9,754;     4 jumps   <- built
     standing after 90 s      p50 823, p90 2,630, p99 9,604;    59 jumps
 
+NEXT STOP: the first stop from the update's on that the train has not reached (gtfs.RunPlaces; backlog 419). NOT for the
+regionals (sources/renfe.py): their feed leaves a train on its station until it is at the next, so its place says nothing.
+
 DIRECTION, for the look (Lee 10:55): a trip that stops in Madrid has Madrid as its hub, toward it until its
 last Madrid stop is behind it; any other the larger of its two end cities (data/renfe_spain_ends.json); none
 known, no answer, and the leaving look.
@@ -67,6 +70,7 @@ from typing import Any, Iterable, Mapping
 from zoneinfo import ZoneInfo
 
 from saw_livetrack.gtfs.fleet import metres
+from saw_livetrack.gtfs.place import RunPlaces
 from saw_livetrack.gtfs.realtime import Obs, decode, position_of
 from saw_livetrack.gtfs.schedule import next_by_timetable
 from saw_livetrack.renfe import ATTRIBUTION, FeedUnavailable, RateLimited, RenfeError, TERMS_URL  # noqa: F401
@@ -473,6 +477,7 @@ class RenfeLdRealtime:
     time_zone = TIME_ZONE
 
     def __init__(self) -> None:
+        self._places = RunPlaces(geometry.trip_line)
         self._trusted: dict[str, tuple[float, float, dt.datetime, float]] = {}  # key -> lat, lon, observed, seen
         self._updates: Any = None
         self._updates_t = 0.0
@@ -667,8 +672,10 @@ class RenfeLdRealtime:
                     start = i
                     break
             ahead = rows[start:]
-            known = {row[0]: delay or 0 for row in ahead}
-            nxt = next_by_timetable(ahead, known, set(), now)
+            known = {row[0]: delay for row in ahead} if delay is not None else {}
+            # A train reported again at one place is there now, whenever it was first seen there.
+            place = self._places.place(geo, key, trip_id, lat, lon, now, now, rows, known)
+            nxt = next_by_timetable(ahead, known, set(), now, place, origin=rows[start - 1])
             if hub is not None:
                 if nxt is None:
                     extra["toward_hub"] = hub == len(rows) - 1

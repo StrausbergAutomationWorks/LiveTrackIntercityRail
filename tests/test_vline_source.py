@@ -635,6 +635,12 @@ class NextStop(unittest.TestCase):
         self.assertEqual(snap.stop_codes["8605-20"], "B")
         self.assertEqual(snap.next_stops["8605-20"], ("Seymour Station", T(11, 0)))
 
+    def test_held_at_southern_cross_it_is_still_going_to_seymour(self):
+        """Backlog 419: not gone at 11:20, and by the clock alone Benalla's."""
+        snap = rt().parse(row(lat=-37.8, now=T(11, 20)), None, T(11, 20), GEO)
+        self.assertEqual(snap.stop_codes["8605-20"], "B")
+        self.assertGreater(snap.next_stops["8605-20"][1], T(12, 0))
+
     def test_no_update_says_no_delay(self):
         snap = rt().parse(row(), None, T(10, 30), GEO)
         self.assertEqual(snap.trip_delays, {})

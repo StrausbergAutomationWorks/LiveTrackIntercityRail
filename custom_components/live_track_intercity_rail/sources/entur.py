@@ -23,7 +23,9 @@ LABEL the line code (R13, F4; Lee 2026-11-07), set as marker_label by the operat
 shows `line_name` and never `train` there, 06_MAP_CONTRACT.md D4b).
 
 NEXT STOP: the timetable plus the update's delays, first stop still ahead (saw_livetrack.gtfs.schedule.
-next_by_timetable), never the origin. The name is the parent station's.
+next_by_timetable), never the origin. The name is the parent station's. Which stop is ahead comes from where the train is
+while its fix is under five minutes old (gtfs.RunPlaces; backlog 419); the marker of a FROZEN fix goes by the timetable
+alone, as below.
 
 TUNNELS (Lee 2026-11-07 18:10: "the long tunnels around Oslo should be handled like the tunnel in Helsinki"; the
 capture, bin\\no_tunnels.txt): a train's fix FREEZES where a tunnel takes its signal, for minutes, and the next comes
@@ -69,6 +71,7 @@ from saw_livetrack.entur import TIME_ZONE, is_bus, letters, line_from_route_id, 
 from saw_livetrack.entur import TUNNEL_ALONG_X, TUNNEL_ENTRY_M
 from saw_livetrack.entur import TUNNELS as SHARED_TUNNELS
 from saw_livetrack.gtfs.filter import services_on
+from saw_livetrack.gtfs.place import RunPlaces
 from saw_livetrack.gtfs.realtime import Obs, position_of, vehicle_time
 from saw_livetrack.gtfs.schedule import next_by_timetable, update_delays
 
@@ -451,6 +454,7 @@ class EnturRealtime:
         self._origins: dict[str, float | None] = {}
         # identity -> (fix time, TUNNELS row, start) of a push under way on that fix.
         self._push: dict[str, tuple] = {}
+        self._places = RunPlaces(geometry.trip_line)
 
     def _origin(self, start_date: str) -> float | None:
         """The GTFS service day's origin as an epoch: local noon less 12 hours, the only reading that holds across a
@@ -586,7 +590,10 @@ class EnturRealtime:
             known = dict(delays)
             if rows[0][0] in known and ahead[0][0] not in known:
                 known[ahead[0][0]] = known[rows[0][0]]
-            nxt = next_by_timetable(ahead, known, skipped, now)
+            place = self._places.place(geo, key, trip_id, pos[0], pos[1], stamp, now, rows, delays)
+            nxt = next_by_timetable(ahead, known, skipped, now, place, origin=rows[0])
+            # A FROZEN fix is moved, pushed or held by the timetable alone, as below: it does not say where the train is.
+            clock = next_by_timetable(ahead, known, skipped, now) if place is not None else nxt
             index = (next((i for i, row in enumerate(rows) if row[0] == nxt[0]), len(rows) - 1)
                      if nxt is not None else None)
             hub = hubs.get(trip_id)
@@ -618,9 +625,12 @@ class EnturRealtime:
             snap.stop_codes[key] = stop
             if pushing is not None:
                 push(pushing[1], pushing[2])
+            elif frozen and clock is None:
+                extra.update(HOLD)
             elif frozen:
-                tunnel = tunnel_at(pos, rows[index - 1][1], stop, geo) if index else None
-                if tunnel is None and eta is not None and eta <= now:
+                index = next((i for i, row in enumerate(rows) if row[0] == clock[0]), len(rows) - 1)
+                tunnel = tunnel_at(pos, rows[index - 1][1], clock[1], geo) if index else None
+                if tunnel is None and clock[3] is not None and clock[3] <= now:
                     # Frozen, and its next stop's estimate has passed (Lee 2026-11-07 18:10): HELD where it was last
                     # drawn, never moved on to the stop. Not in a tunnel: there the push below runs to where the
                     # fixes come back whatever the estimate says, as in Helsinki (measured: holding there too kept
