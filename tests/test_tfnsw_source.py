@@ -157,8 +157,8 @@ class Identity(unittest.TestCase):
 
 
 class NextStop(unittest.TestCase):
-    def parse(self, now, *stops, ts=None):
-        f, now = one(now=now, ts=ts)
+    def parse(self, now, *stops, ts=None, lat=-32.5):
+        f, now = one(lat=lat, now=now, ts=ts)
         return src.TfnswRealtime().parse(f, update(*stops) if stops else None, now, GEO)
 
     def test_by_timetable_plus_delay(self):
@@ -168,9 +168,9 @@ class NextStop(unittest.TestCase):
         self.assertEqual(snap.trip_delays["31-20"], 120)
 
     def test_held_at_a_stop_until_its_delayed_departure(self):
-        # Leaves B at 11:14 + 10 min.
-        self.assertEqual(self.parse(T(11, 20), (2, 0, 600), (3, 0, 600)).stop_codes["31-20"], "B")
-        self.assertEqual(self.parse(T(11, 25), (2, 0, 600), (3, 0, 600)).stop_codes["31-20"], "C")
+        # Standing at B, which it leaves at 11:14 + 10 min.
+        self.assertEqual(self.parse(T(11, 20), (2, 0, 600), (3, 0, 600), lat=-32.0).stop_codes["31-20"], "B")
+        self.assertEqual(self.parse(T(11, 25), (2, 0, 600), (3, 0, 600), lat=-32.0).stop_codes["31-20"], "C")
 
     def test_the_origin_is_never_next(self):
         snap = self.parse(T(9, 50), (1, 0, 0))
@@ -186,7 +186,7 @@ class NextStop(unittest.TestCase):
         self.assertEqual(snap.stop_codes["31-20"], "C")
 
     def test_past_the_last_stop(self):
-        snap = self.parse(T(14, 0), (4, 0, 0))
+        snap = self.parse(T(14, 0), (4, 0, 0), lat=-30.0)
         self.assertEqual((snap.stop_codes, snap.next_stops), ({}, {}))
 
     def test_no_update_no_delay_said(self):
@@ -576,6 +576,42 @@ class TripKeys(unittest.TestCase):
         # On Y's line, with the key T1: T1 has only X.
         self.assertIsNone(p.estimate("31-20", "T1", (-31.5, 152.0), 100.0, None, None, 110.0))
         self.assertIsNotNone(p.estimate("31-20", "T2", (-31.5, 152.0), 100.0, None, None, 110.0))
+
+
+class NextStopByPlace(unittest.TestCase):
+    """Backlog 419 (Lee 2026-12-30): 636 stood at Canberra, no delay in the feed, and the hover counted down to stops it
+    had not left for. TRIP is due out of A at 10:00 and at B at 11:00."""
+
+    def next(self, lat, now, upd=None, ts=None, geo=GEO):
+        f = positions((TRIP, START, LABEL, lat, 151.0, now - 30 if ts is None else ts))
+        return src.TfnswRealtime().parse(f, upd, now, geo)
+
+    def test_held_at_the_origin(self):
+        snap = self.next(-33.0, T(10, 20))
+        self.assertEqual(snap.next_stops["31-20"], ("Gosford Station", T(11, 19, 30)))
+
+    def test_held_past_the_next_stops_time(self):
+        snap = self.next(-33.0, T(11, 30))
+        name, eta = snap.next_stops["31-20"]
+        self.assertEqual((name, eta), ("Gosford Station", T(12, 29, 30)))
+        self.assertEqual(snap.stop_codes["31-20"], "B")
+
+    def test_no_delay_is_claimed_without_one_in_the_feed(self):
+        self.assertNotIn("31-20", self.next(-33.0, T(10, 20)).trip_delays)
+
+    def test_between_stations_past_the_stops_time(self):
+        self.assertEqual(self.next(-32.5, T(11, 20)).next_stops["31-20"], ("Gosford Station", T(11, 20)))
+
+    def test_a_stop_passed_early_is_not_next(self):
+        self.assertEqual(self.next(-31.5, T(10, 50)).next_stops["31-20"][0], "Grafton Station")
+
+    def test_an_old_fix_or_no_line_leaves_it_to_the_clock(self):
+        r = src.TfnswRealtime()
+        r.parse(positions((TRIP, START, LABEL, -33.0, 151.0, T(11, 10))), None, T(11, 10, 30), GEO)
+        snap = r.parse(positions((TRIP, START, LABEL, -33.0, 151.0, T(11, 10))), None, T(11, 30), GEO)
+        self.assertEqual(snap.next_stops["31-20"][0], "Grafton Station")
+        self.assertEqual(self.next(-33.0, T(11, 30), geo={**GEO, "shapes": {}}).next_stops["31-20"][0], "Grafton Station")
+
 
 
 if __name__ == "__main__":

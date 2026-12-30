@@ -24,7 +24,10 @@ not do: 4T.T.NT31 is 31 and 4T.T.SP31 is 631.
 NEXT STOP (decision 11): the timetable plus the update's delay, first stop still
 ahead. Never the position feed's stop, which is the one last left, and never an
 update's `time`, which is often 0 or absent. A skipped stop is never next;
-REPLACEMENT reads as scheduled, by not being looked at. As for the other railroads
+REPLACEMENT reads as scheduled, by not being looked at. WHERE THE TRAIN IS decides which
+stop is ahead (saw_livetrack.gtfs.place; Lee 2026-12-30, 636 held at Canberra with no
+delay in the feed, counting down to stops it had not left for; backlog 419), while its
+fix is at most PLACE_AGE_S old; past that, or with no line, the clock alone. As for the other railroads
 the origin is not a next stop: a train standing there is going to the second. The
 border stops (pickup_type and drop_off_type both 1, "Wodonga - Victoria Border
 Stop Station") are no stops for a rider; geometry.distill leaves them out. The name
@@ -50,6 +53,7 @@ from typing import Any, Mapping
 from zoneinfo import ZoneInfo
 
 from saw_livetrack.gtfs.fleet import metres
+from saw_livetrack.gtfs.place import TripLine
 from saw_livetrack.gtfs.realtime import Obs, position_of, vehicle_time
 from saw_livetrack.gtfs.schedule import next_by_timetable, update_delays
 from saw_livetrack.tfnsw import TIME_ZONE, KeyedError, KeyRefused, TfnswClient
@@ -65,6 +69,8 @@ AT_STOP_M = 300.0
 # A failed update poll keeps the last answer this long (const.SOURCE_GAP_S): 6 of
 # 8,096 update polls failed in the capture, and the hover should not blink.
 UPDATES_HOLD_S = 600.0
+# An older fix no longer says which stop is ahead: the train has gone on.
+PLACE_AGE_S = 300.0
 # How long a run's state outlives its last row.
 FORGET_S = 3600.0
 
@@ -133,6 +139,11 @@ class TfnswRealtime:
         self._updates_t = 0.0
         self._zone = None
         self._origins: dict[str, float | None] = {}
+        # Each trip's line with its stops on it, for one copy of the timetable, and how far
+        # along it each run was last seen.
+        self._lines: dict[str, TripLine | None] = {}
+        self._lines_of: Any = None
+        self._along: dict[str, float] = {}
 
     def _origin(self, start_date: str) -> float | None:
         """The GTFS service day's origin as an epoch: local noon less 12 hours,
@@ -160,6 +171,28 @@ class TfnswRealtime:
             return []
         return [(seq, stop, None if a is None else origin + a, None if d is None else origin + d)
                 for seq, stop, a, d in table]
+
+    def _place(self, key: str, trip_id: str, lat: float, lon: float, when: float | None, now: float,
+               geo: Mapping[str, Any]) -> Any:
+        """Where the train is among its trip's stops; None when its fix or its line cannot say."""
+        if self._lines_of is not geo:
+            self._lines, self._lines_of = {}, geo
+            self._along.clear()
+        if trip_id not in self._lines:
+            shape = next(iter((geo.get("trains") or {}).get(trip_id) or ()), None)
+            points = (geo.get("shapes") or {}).get(shape)
+            stops = geo.get("stops") or {}
+            table = (geo.get("trip_stops") or {}).get(trip_id) or ()
+            self._lines[trip_id] = (TripLine(points, [(seq, stops.get(stop)) for seq, stop, _, _ in table])
+                                    if points and len(points) > 1 else None)
+        line = self._lines[trip_id]
+        if line is None or when is None or now - when > PLACE_AGE_S:
+            return None
+        d = line.along(lat, lon, near=self._along.get(key))
+        if d is None:
+            return None
+        self._along[key] = d
+        return line.place(d, when)
 
     def _stalled(self, key: str, lat: float, lon: float, when: float | None, rows: list,
                  geo: Mapping[str, Any]) -> bool:
@@ -268,7 +301,9 @@ class TfnswRealtime:
                 known = dict(delays)
                 if rows[0][0] in known and ahead[0][0] not in known:
                     known[ahead[0][0]] = known[rows[0][0]]
-                nxt = next_by_timetable(ahead, known, skipped, now)
+                nxt = next_by_timetable(ahead, known, skipped, now,
+                                        self._place(key, trip_id, pos[0], pos[1], stamp, now, geo),
+                                        origin=rows[0])
                 if nxt is not None:
                     _, stop, delay, eta = nxt
                     snap.stop_codes[key] = stop
@@ -282,4 +317,6 @@ class TfnswRealtime:
             self._fresh.pop(k, None)
         for k in [k for k in self._still if k not in self._fresh]:
             self._still.pop(k, None)
+        for k in [k for k in self._along if k not in self._fresh]:
+            self._along.pop(k, None)
         return snap
