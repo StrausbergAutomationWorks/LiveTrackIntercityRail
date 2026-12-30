@@ -28,7 +28,7 @@ d'après les heures (Danemark) ; Trafikverket, CC0 (Suède).*
 > [Proposez-la](#aidez-le-à-grandir), ou ajoutez-la vous-même : nous vous
 > aiderons à le faire.
 
-**État : 0.1.12, publié.** Dans le catalogue du Marketplace ([l'installer
+**État : 0.1.13, publié.** Dans le catalogue du Marketplace ([l'installer
 ci-dessous](#linstaller-étape-par-étape)).
 
 Travail original de StrausbergAutomationWorks. Ni affilié à, ni approuvé par
@@ -571,6 +571,13 @@ dernières positions ; après 10 minutes sans nouvelle position, il est mené à
 son prochain arrêt selon l'horaire. En retard à partir de 11 minutes sur les
 longues lignes et de 6 sur les courtes (la liste propre de V/Line), très en
 retard à partir de 30.
+
+**Quand le flux en direct de V/Line s'arrête** (aucune nouvelle position
+pendant 20 minutes alors qu'au moins trois trains devraient circuler), ses
+trains sont dessinés d'après l'horaire, à demi-intensité et marqués « Timetable
+», et un avis sous **Corrections** le signale. Un train supprimé peut alors
+encore apparaître. Chaque train retrouve sa position en direct dès le retour du
+flux.
 
 ### WA Trains (Australie-Occidentale, Australie)
 

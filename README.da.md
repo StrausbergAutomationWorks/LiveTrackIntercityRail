@@ -25,7 +25,7 @@ ud fra tiderne (Danmark); Trafikverket, CC0 (Sverige).*
 > lande. Mangler din? [Foreslå den](#hjælp-den-med-at-vokse), eller tilføj den
 > selv: vi hjælper dig med det.
 
-**Status: 0.1.12, udgivet.** I Markedspladsens katalog ([installér den
+**Status: 0.1.13, udgivet.** I Markedspladsens katalog ([installér den
 nedenfor](#installation-trin-for-trin)).
 
 Originalt værk af StrausbergAutomationWorks. Ikke tilknyttet eller godkendt
@@ -547,6 +547,12 @@ Melbourne, byttet om ind mod byen. Feedet har ingen fart, så et tog kører med
 farten mellem dets to seneste positioner; efter 10 minutter uden ny position
 tidsberegnes det frem til næste stop. Forsinket fra 11 minutter på de lange
 linjer og 6 på de korte (V/Lines egen liste), meget forsinket fra 30.
+
+**Når V/Lines livefeed går i stå** (ingen ny position i 20 minutter, mens
+mindst tre tog burde køre), tegnes togene efter køreplanen i halv styrke og
+mærket "Timetable", og en besked under **Reparationer** gør opmærksom på det.
+Et aflyst tog kan så stadig blive vist. Hvert tog går tilbage til sin
+liveposition, når feedet er i gang igen.
 
 ### WA Trains (Western Australia, Australien)
 

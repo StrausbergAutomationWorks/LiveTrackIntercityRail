@@ -12,7 +12,7 @@
 
 > **不断扩展，欢迎提出想法。** Live Track Intercity Rail 目前覆盖 3 大洲 10 个国家的 37 条铁路，我们还在添加更多铁路和国家。缺少你的铁路吗？[提出建议](#帮助它成长)，或者自己添加：我们会帮你完成。
 
-**状态：0.1.12，已发布。** 已在 Marketplace 的目录中（[安装方法见下文](#安装步骤)）。
+**状态：0.1.13，已发布。** 已在 Marketplace 的目录中（[安装方法见下文](#安装步骤)）。
 
 StrausbergAutomationWorks 的原创作品。与 Amtrak、Amtraker、Brightline、VIA Rail、Fintraffic、VR、Transport for NSW、NSW TrainLink、Transport Victoria、V/Line、Queensland Rail、Journey Beyond、Public Transport Authority of Western Australia、Transwa、Renfe、Rodalies de Catalunya、Entur、Vy、Go-Ahead Norge、SJ Nord、Trafikverket、SJ、VR Snabbtåg、Snälltåget、Öresundståg、Pågatågen、Mälartåg、Västtågen、Krösatågen、Östgötapendeln、Norrtåg、Tåg i Bergslagen、X-Tåget、Värmlandstrafik、Tågab、Inlandsbanan、Irish Rail、National Transport Authority（爱尔兰）、NS、Arriva、Keolis、OVapi、DSB、Vores Tog、Nordjyske Jernbaner、Nordjyllands Trafikselskab、Midtjyske Jernbaner、Rejseplanen、丹麦道路管理局（Vejdirektoratet）或任何其他铁路均无关联，也未获其认可。
 
@@ -337,6 +337,8 @@ lovelace:
 ### V/Line（澳大利亚维多利亚州）
 
 来自 Transport Victoria 的 V/Line 数据源，使用你自己的密钥：前往 Albury、Ararat、Bairnsdale、Echuca、Maryborough、Shepparton、Swan Hill 和 Warrnambool 的长途线路。标签是车次。离开墨尔本时为 V/Line 紫色带黄色圆环，驶向墨尔本时互换。数据源没有速度，因此列车以其最后两个位置之间的速度行驶；10 分钟没有新位置后，按时间推算到下一站。长线路晚点 11 分钟起、短线路 6 分钟起算晚点（V/Line 自己的列表），30 分钟起为严重晚点。
+
+**V/Line 的实时数据源中断时**（20 分钟没有新位置，而此时至少应有三列列车在运行），列车按时刻表以一半的不透明度绘制，标注“Timetable”，**修复**中会有通知说明。此时已取消的列车仍可能显示。数据源恢复后，每列列车回到其实时位置。
 
 ### WA Trains（西澳大利亚州，澳大利亚）
 

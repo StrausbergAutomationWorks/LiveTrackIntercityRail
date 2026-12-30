@@ -26,7 +26,7 @@ geschätzt (Dänemark); Trafikverket, CC0 (Schweden).*
 > und Länder hinzu. Fehlt Ihre? [Schlagen Sie sie vor](#helfen-sie-mit-es-zu-erweitern),
 > oder fügen Sie sie selbst hinzu: Wir helfen Ihnen dabei.
 
-**Status: 0.1.12, veröffentlicht.** Im Katalog des Marketplace ([Installation
+**Status: 0.1.13, veröffentlicht.** Im Katalog des Marketplace ([Installation
 unten](#installation-schritt-für-schritt)).
 
 Eigene Arbeit von StrausbergAutomationWorks. Nicht verbunden mit und nicht
@@ -574,6 +574,13 @@ zwischen seinen letzten zwei Positionen; nach 10 Minuten ohne neue Position
 wird er nach der Zeit zu seinem nächsten Halt bewegt. Verspätet ab 11 Minuten
 auf den langen Linien und ab 6 auf den kurzen (die eigene Liste von V/Line),
 stark verspätet ab 30.
+
+**Wenn der Live-Feed von V/Line ausfällt** (20 Minuten keine neue Position,
+obwohl mindestens drei Züge unterwegs sein müssten), werden die Züge nach dem
+Fahrplan mit halber Stärke und der Kennzeichnung "Timetable" gezeichnet, und
+ein Hinweis unter **Reparaturen** sagt es. Ein ausgefallener Zug kann dann
+trotzdem erscheinen. Jeder Zug kehrt zu seiner Live-Position zurück, sobald der
+Feed wieder läuft.
 
 ### WA Trains (Western Australia, Australien)
 

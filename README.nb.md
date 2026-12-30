@@ -26,7 +26,7 @@ tidene (Danmark); Trafikverket, CC0 (Sverige).*
 > land. Mangler din? [Foreslå den](#hjelp-den-å-vokse), eller legg den til
 > selv: vi hjelper deg med det.
 
-**Status: 0.1.12, utgitt.** I Marketplace sin katalog ([installer den
+**Status: 0.1.13, utgitt.** I Marketplace sin katalog ([installer den
 nedenfor](#installer-den-trinn-for-trinn)).
 
 Originalt arbeid av StrausbergAutomationWorks. Ikke tilknyttet, eller
@@ -550,6 +550,12 @@ tog beveger seg i farten mellom de to siste posisjonene; etter 10 minutter
 uten ny posisjon tidfestes det mot neste stopp. Forsinket fra 11 minutter
 på de lange linjene og 6 på de korte (V/Lines egen liste), svært forsinket
 fra 30.
+
+**Når V/Lines sanntidsstrøm stopper** (ingen ny posisjon på 20 minutter mens
+minst tre tog skulle vært i gang), tegnes togene etter rutetabellen i halv
+styrke og merket "Timetable", og et varsel under **Reparasjoner** sier fra. Et
+innstilt tog kan da fortsatt vises. Hvert tog går tilbake til sin virkelige
+posisjon når strømmen er tilbake.
 
 ### WA Trains (Vest-Australia, Australia)
 

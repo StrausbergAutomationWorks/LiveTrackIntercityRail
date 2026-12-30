@@ -26,7 +26,7 @@ geschat uit de tijden (Denemarken); Trafikverket, CC0 (Zweden).*
 > landen toe. Ontbreekt de jouwe? [Stel hem voor](#help-het-groeien), of voeg
 > hem zelf toe: we helpen je daarbij.
 
-**Status: 0.1.12, uitgebracht.** In de catalogus van de Marktplaats ([installeer
+**Status: 0.1.13, uitgebracht.** In de catalogus van de Marktplaats ([installeer
 het hieronder](#installeren-stap-voor-stap)).
 
 Origineel werk van StrausbergAutomationWorks. Niet verbonden aan, of
@@ -560,6 +560,12 @@ De feed heeft geen snelheid, dus een trein rijdt met de snelheid tussen zijn
 laatste twee posities; na 10 minuten zonder nieuwe positie wordt hij naar zijn
 volgende halte getimed. Te laat vanaf 11 minuten op de lange lijnen en 6 op de
 korte (de eigen lijst van V/Line), zeer te laat vanaf 30.
+
+**Als de livefeed van V/Line stilvalt** (20 minuten geen nieuwe positie terwijl
+er minstens drie treinen zouden moeten rijden), worden de treinen volgens de
+dienstregeling op halve sterkte getekend, met "Timetable" erbij, en meldt een
+bericht onder **Reparaties** dat. Een geannuleerde trein kan dan nog steeds te
+zien zijn. Elke trein gaat terug naar zijn livepositie zodra de feed terug is.
 
 ### WA Trains (Western Australia, Australië)
 

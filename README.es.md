@@ -27,7 +27,7 @@ partir de las horas (Dinamarca); Trafikverket, CC0 (Suecia).*
 > ferrocarriles y países. ¿Falta el tuyo? [Sugiérelo](#ayúdanos-a-hacerlo-crecer),
 > o añádelo tú mismo: te ayudaremos a hacerlo.
 
-**Estado: 0.1.12, publicado.** En el catálogo del Marketplace ([instálalo más
+**Estado: 0.1.13, publicado.** En el catálogo del Marketplace ([instálalo más
 abajo](#instalación-paso-a-paso)).
 
 Obra original de StrausbergAutomationWorks. Sin relación con, ni respaldo de,
@@ -563,6 +563,12 @@ entre sus dos últimas posiciones; tras 10 minutos sin nueva posición se
 cronometra hasta su próxima parada. Con retraso desde 11 minutos en las
 líneas largas y 6 en las cortas (la propia lista de V/Line), con mucho retraso
 desde 30.
+
+**Cuando el canal en directo de V/Line se detiene** (ninguna posición nueva en
+20 minutos mientras deberían circular al menos tres trenes), sus trenes se
+dibujan según el horario a media intensidad, marcados "Timetable", y un aviso
+en **Reparaciones** lo indica. Un tren cancelado puede entonces seguir
+apareciendo. Cada tren vuelve a su posición en directo cuando el canal vuelve.
 
 ### WA Trains (Australia Occidental, Australia)
 

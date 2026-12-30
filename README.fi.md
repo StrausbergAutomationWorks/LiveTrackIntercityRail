@@ -26,7 +26,7 @@ ajoista (Tanska); Trafikverket, CC0 (Ruotsi).*
 > Puuttuuko omasi? [Ehdota sitä](#auta-sitä-kasvamaan) tai lisää se itse:
 > autamme sinua.
 
-**Tila: 0.1.12, julkaistu.** Markkinapaikan luettelossa ([asenna se
+**Tila: 0.1.13, julkaistu.** Markkinapaikan luettelossa ([asenna se
 alempana](#asenna-se-vaihe-vaiheelta)).
 
 StrausbergAutomationWorksin alkuperäistä työtä. Ei sidoksissa seuraaviin eikä
@@ -561,6 +561,13 @@ sijaintinsa välisellä nopeudella; kun uutta sijaintia ei ole tullut 10
 minuuttiin, se ajoitetaan seuraavalle pysähdykselleen. Myöhässä 11 minuutista
 alkaen pitkillä linjoilla ja 6 minuutista lyhyillä (V/Linen oma luettelo),
 paljon myöhässä 30 minuutista.
+
+**Kun V/Linen reaaliaikainen syöte pysähtyy** (ei uutta sijaintia 20
+minuuttiin, vaikka ainakin kolmen junan pitäisi olla liikkeellä), junat
+piirretään aikataulun mukaan puolella voimakkuudella ja merkinnällä
+"Timetable", ja siitä kertoo ilmoitus kohdassa **Korjaukset**. Peruttu juna voi
+silloin yhä näkyä. Jokainen juna palaa todelliseen sijaintiinsa, kun syöte
+palaa.
 
 ### WA Trains (Länsi-Australia, Australia)
 

@@ -26,7 +26,7 @@ från tiderna (Danmark); Trafikverket, CC0 (Sverige).*
 > och länder. Saknas din? [Föreslå den](#hjälp-den-att-växa), eller lägg
 > till den själv: vi hjälper dig med det.
 
-**Status: 0.1.12, utgiven.** I Marknadsplatsens katalog ([installera den
+**Status: 0.1.13, utgiven.** I Marknadsplatsens katalog ([installera den
 nedan](#installera-den-steg-för-steg)).
 
 Originalarbete av StrausbergAutomationWorks. Inte knutet till, eller
@@ -553,6 +553,12 @@ tåg rör sig i hastigheten mellan sina två senaste positioner; efter 10
 minuter utan ny position tidsätts det mot sitt nästa uppehåll. Försenat från
 11 minuter på de långa linjerna och 6 på de korta (V/Lines egen lista),
 mycket försenat från 30.
+
+**När V/Lines realtidsflöde stannar** (ingen ny position på 20 minuter medan
+minst tre tåg borde vara i gång) ritas tågen efter tidtabellen med halv styrka
+och märkta "Timetable", och ett meddelande under **Lagningar** talar om det.
+Ett inställt tåg kan då ändå visas. Varje tåg går tillbaka till sin verkliga
+position när flödet är tillbaka.
 
 ### WA Trains (Västaustralien, Australien)
 

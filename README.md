@@ -25,7 +25,7 @@ from the times (Denmark); Trafikverket, CC0 (Sweden).*
 > railroads and countries. Is yours missing? [Suggest it](#help-it-grow), or
 > add it yourself: we will help you do it.
 
-**Status: 0.1.12, released.** In the Marketplace's catalog ([install it
+**Status: 0.1.13, released.** In the Marketplace's catalog ([install it
 below](#install-it-step-by-step)).
 
 Original work by StrausbergAutomationWorks. Not affiliated with, or endorsed
@@ -537,6 +537,12 @@ a train moves at the speed between its last two positions; after 10 minutes
 with no new position it is timed to its next stop. Late from 11 minutes on
 the long lines and 6 on the short ones (V/Line's own list), very late from
 30.
+
+**When V/Line's live feed stops** (no new position for 20 minutes while at
+least three trains should be running), its trains are drawn from the timetable
+at half strength, marked "Timetable", and a notice under **Repairs** says so. A
+cancelled train can then still be shown. Each train goes back to its live
+position when the feed returns.
 
 ### WA Trains (Western Australia, Australia)
 

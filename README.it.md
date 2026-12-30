@@ -27,7 +27,7 @@ orari (Danimarca); Trafikverket, CC0 (Svezia).*
 > e altri paesi. Manca la tua? [Suggeriscila](#aiutaci-a-farlo-crescere), o
 > aggiungila tu: ti aiuteremo a farlo.
 
-**Stato: 0.1.12, pubblicato.** Nel catalogo del Marketplace ([installalo più
+**Stato: 0.1.13, pubblicato.** Nel catalogo del Marketplace ([installalo più
 sotto](#installazione-passo-dopo-passo)).
 
 Opera originale di StrausbergAutomationWorks. Non affiliato a, né approvato
@@ -558,6 +558,12 @@ essa. Il feed non ha velocità, quindi un treno avanza alla velocità tra le sue
 ultime due posizioni; dopo 10 minuti senza nuova posizione viene cronometrato
 fino alla prossima fermata. In ritardo da 11 minuti sulle linee lunghe e da 6
 su quelle corte (l'elenco di V/Line stessa), in forte ritardo da 30.
+
+**Quando il feed in tempo reale di V/Line si ferma** (nessuna nuova posizione
+per 20 minuti mentre dovrebbero circolare almeno tre treni), i treni sono
+disegnati secondo l'orario a metà intensità, contrassegnati "Timetable", e un
+avviso in **Riparazioni** lo segnala. Un treno cancellato può quindi comparire
+ancora. Ogni treno torna alla sua posizione reale quando il feed riprende.
 
 ### WA Trains (Australia Occidentale, Australia)
 
