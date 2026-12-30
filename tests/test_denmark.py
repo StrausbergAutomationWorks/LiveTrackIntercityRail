@@ -377,7 +377,7 @@ class Form(unittest.TestCase):
         entry = types.SimpleNamespace(entry_id="e", data={"operator": "dsb", **ACCOUNT}, options=dict(ACCOUNT))
         co = types.SimpleNamespace(data={}, operator=operators.OPERATORS["dsb"], skipped={}, placement={},
                                    fleet=types.SimpleNamespace(stats=dict), routes=types.SimpleNamespace(info=None),
-                                   live_feed_status=lambda: {"dataset": "785"})
+                                   live_feed_status=lambda: {"dataset": "785"}, vline_fallback_status=lambda: None)
         out = asyncio.run(diagnostics.async_get_config_entry_diagnostics(
             types.SimpleNamespace(data={const.DOMAIN: {"e": co}}), entry))
         for v in ACCOUNT.values():

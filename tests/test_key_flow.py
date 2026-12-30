@@ -174,7 +174,7 @@ class Diagnostics(unittest.TestCase):
     def test_the_key_is_redacted(self):
         c = types.SimpleNamespace(operator=operators.OPERATORS["nsw_trainlink"], data={}, skipped={},
                                   fleet=types.SimpleNamespace(stats=dict), routes=types.SimpleNamespace(info=None), placement={},
-                                  live_feed_status=lambda: None)
+                                  live_feed_status=lambda: None, vline_fallback_status=lambda: None)
         hass = types.SimpleNamespace(data={const.DOMAIN: {"e": c}})
         entry = types.SimpleNamespace(entry_id="e", data={"operator": "nsw_trainlink", "api_key": "SECRET"}, options={})
         d = run(diagnostics.async_get_config_entry_diagnostics(hass, entry))

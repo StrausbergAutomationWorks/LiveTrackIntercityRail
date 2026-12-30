@@ -109,6 +109,10 @@
     "map_card_duplicate_resources": {
       "title": "The Live Track map card is registered more than once",
       "description": "These dashboard resources also load the map card: {urls}. Only one is used and the others do nothing. Remove them in Settings > Dashboards > Resources."
+    },
+    "vline_feed_dead": {
+      "title": "{name}: the live feed has stopped",
+      "description": "Transport Victoria has sent no new train position since {since} (Melbourne time), and {trains} trains should be running. Until the feed is back, the trains are drawn from the timetable: at half strength and marked \"Timetable\". A cancelled train may be among them. This notice goes away by itself."
     }
   }
 }

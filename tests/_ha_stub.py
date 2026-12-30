@@ -93,6 +93,10 @@ class DataUpdateCoordinator:
         self.hass, self.config_entry = hass, config_entry
 
 
+# (domain, issue id) -> the keywords it was made with: the Repairs notices up now.
+ISSUES = {}
+
+
 def install():
     """Stubs for whatever is not installed. Idempotent."""
     try:
@@ -115,6 +119,9 @@ def install():
     _mod("homeassistant.core", HomeAssistant=object, callback=lambda f: f)
     _mod("homeassistant.exceptions", ConfigEntryAuthFailed=ConfigEntryAuthFailed)
     _mod("homeassistant.helpers")
+    _mod("homeassistant.helpers.issue_registry", IssueSeverity=types.SimpleNamespace(WARNING="warning"),
+         async_create_issue=lambda hass, domain, issue_id, **kw: ISSUES.__setitem__((domain, issue_id), kw),
+         async_delete_issue=lambda hass, domain, issue_id: ISSUES.pop((domain, issue_id), None))
     _mod("homeassistant.helpers.selector", NumberSelector=Selector, NumberSelectorConfig=Selector, NumberSelectorMode=_Any,
          SelectOptionDict=dict, SelectSelector=Selector, SelectSelectorConfig=Selector, SelectSelectorMode=_Any,
          TextSelector=Selector, TextSelectorConfig=Selector,

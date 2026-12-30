@@ -155,7 +155,8 @@ class Coordinator(unittest.TestCase):
         self.dir = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, self.dir)
         hass = _ha_stub.Hass(self.dir)
-        entry = types.SimpleNamespace(data={"operator": "vline", "api_key": "K"}, options={}, domain=const.DOMAIN)
+        entry = types.SimpleNamespace(data={"operator": "vline", "api_key": "K"}, options={}, domain=const.DOMAIN,
+                                      entry_id="E")
         if read is not None:
             self.addCleanup(setattr, src, "read", src.read)
             src.read = read

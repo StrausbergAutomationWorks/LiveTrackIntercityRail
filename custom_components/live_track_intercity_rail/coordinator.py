@@ -29,6 +29,7 @@ import aiohttp
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed
+from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
@@ -42,6 +43,8 @@ from saw_livetrack.tfnsw import AuthRefused, KeyedError
 from saw_livetrack.trafikverket import AuthRefused as TrvAuthRefused, KeyedError as TrvKeyedError
 from saw_livetrack.irish_rail import KeyedError as IrKeyedError
 from saw_livetrack.ns import AuthRefused as NsAuthRefused, KeyedError as NsKeyedError
+from saw_livetrack.transport_vic import KeyRefused as VicKeyRefused
+from saw_livetrack.vline import mark_timetable, melbourne_time
 
 from .fetch import read_capped
 from .const import (
@@ -53,6 +56,7 @@ from .const import (
     CONF_SCAN_INTERVAL,
     CONF_SUBSCRIPTION,
     CONF_TENANT,
+    DOMAIN,
     SOURCE_GAP_S,
     USER_AGENT,
 )
@@ -78,7 +82,7 @@ from .sources import denmark as dk_source
 from .sources import qrt as qrt_source
 from .sources import transperth as transperth_source
 from .sources import ns as ns_source
-from .sources.base import EXTRA_KEYS, Snapshot, hold_last, trains_in_service
+from .sources.base import EXTRA_KEYS, NO_FIX_KEY, Snapshot, hold_last, trains_in_service
 from .sources.brightline_rt import BrightlineRealtime
 from .sources.via_rail import ViaRail
 from .sources import digitraffic_rail
@@ -358,6 +362,8 @@ class IntercityRailCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             self._vic_client = None
             self.routes.static_client = None
             release_shared_transport_vic_client(self.hass, self.operator.source_options["consumer"])
+            # A reload finds a dead feed again on its first poll; a removed entry's notice must not stay.
+            ir.async_delete_issue(self.hass, DOMAIN, self._vline_issue)
         if self._renfe_client is not None:
             self._renfe_client = None
             self.routes.static_client = None
@@ -491,7 +497,9 @@ class IntercityRailCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     async def _fetch_vline(self) -> Snapshot | None:
         """V/Line's two feeds from the shared client, in the executor. As _fetch_tfnsw;
         HTTP 500 "(still) no cached message" (217 in 2.8 days of the capture, longest hole
-        298 s) comes here as a KeyedError and hold_last rides it out."""
+        298 s) comes here as a KeyedError and hold_last rides it out, until the feed is dead
+        (sources/vline.py): then the trains are the timetable's and the poll is a good one."""
+        projector = self.routes.projector
         try:
             positions, updates, version = await self.hass.async_add_executor_job(
                 vline.read, self._vic_client, self.operator.source_options["consumer"])
@@ -500,13 +508,44 @@ class IntercityRailCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         except KeyedError as err:
             self._last_reason = f"{type(err).__name__}: {err}"[:200]
             _LOGGER.debug("%s fetch failed: %s", self.operator.id, self._last_reason)
-            return None
+            if isinstance(err, VicKeyRefused):
+                # The key, not the feed.
+                return None
+            snap = await self.hass.async_add_executor_job(
+                self._vline.parse_failed, time.time(), projector.geometry if projector else {})
+            self._say_vline(self._vline.drawn.event)
+            return snap
         self.routes.note_static(version)
-        projector = self.routes.projector
         # The WHOLE feed's newest fix (saw-livetrack 0.2.38): this entry is handed the long routes only.
         whole = vline.whole(self._vic_client, self.operator.source_options["consumer"])
-        return await self.hass.async_add_executor_job(
+        snap = await self.hass.async_add_executor_job(
             self._vline.parse, positions, updates, time.time(), projector.geometry if projector else {}, whole)
+        self._say_vline(self._vline.drawn.event)
+        return snap
+
+    def vline_fallback_status(self) -> dict[str, Any] | None:
+        """For diagnostics: whether V/Line's feed is dead and what stands in for it; None for other railroads."""
+        return self._vline.fallback.stats() if self._vline is not None else None
+
+    @property
+    def _vline_issue(self) -> str:
+        return f"vline_feed_dead_{self.config_entry.entry_id}"
+
+    def _say_vline(self, event: str | None) -> None:
+        """The feed died or came back: one log line and a Repairs notice that goes with it. On the event loop."""
+        name, fallback = self.operator.name, self._vline.fallback
+        if event == "dead":
+            since = melbourne_time(fallback.watch.silent_since)
+            _LOGGER.warning(
+                "%s: Transport Victoria has sent no new train position since %s (Melbourne time), and %s trains should be "
+                "running. They are drawn from the timetable until the feed is back", name, since, fallback.expected)
+            ir.async_create_issue(
+                self.hass, DOMAIN, self._vline_issue, is_fixable=False, severity=ir.IssueSeverity.WARNING,
+                translation_key="vline_feed_dead",
+                translation_placeholders={"name": name, "since": since, "trains": str(fallback.expected)})
+        elif event == "back":
+            _LOGGER.info("%s: Transport Victoria's live feed is back", name)
+            ir.async_delete_issue(self.hass, DOMAIN, self._vline_issue)
 
     async def _fetch_renfe(self) -> Snapshot | None:
         """This railroad's two feeds from the shared Renfe client, in the executor
@@ -758,11 +797,22 @@ class IntercityRailCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             self._last_snap, self._last_ok_t = snap, now
         self.skipped = dict(snap.skipped)
 
+        # V/Line's trains that went from live to the timetable or back (sources/vline.py). A held snapshot is the last
+        # poll's again, and nothing has switched since.
+        drawn = self._vline.drawn if self._vline is not None else None
+        switched = drawn.switched if drawn is not None and not held else ()
+        for vid in switched:
+            self.fleet.restart(vid)
+            if self.routes.projector is not None:
+                self.routes.projector.forget(vid)
         result = self.fleet.update(
             snap.observations, now,
             next_stops=snap.next_stops, trip_delays=snap.trip_delays)
         # One per run, not per train number (sources/base.py, measured).
         result["trains_in_service"] = trains_in_service(snap)
+        timed = [vid for vid, e in snap.extras.items() if e.get(NO_FIX_KEY)] if drawn is not None else []
+        # The count stays V/Line's LIVE trains', so its history shows an outage.
+        result["trains_in_service"] -= len(timed)
         for vid, rec in result["vehicles"].items():
             extra = snap.extras.get(vid)
             if extra:
@@ -782,5 +832,12 @@ class IntercityRailCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self.placement = await self.hass.async_add_executor_job(
             projection.apply, self.routes.projector, snap, result, now, op.derive_speed,
             op.timed_without_fix, op.timed_after_s)
+        for vid in timed:
+            if vid in result["vehicles"]:
+                mark_timetable(result["vehicles"][vid])
+        for vid in switched:
+            if vid in result["vehicles"]:
+                # Placed, never slid: the two places are not two fixes of one journey.
+                result["vehicles"][vid]["position_jump"] = True
         self.placement["source_failures"] = self._failures
         return result

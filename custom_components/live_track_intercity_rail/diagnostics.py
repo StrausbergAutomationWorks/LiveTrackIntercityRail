@@ -29,4 +29,5 @@ async def async_get_config_entry_diagnostics(
         "route_lines": coordinator.routes.info,
         "placement": coordinator.placement,
         "live_feed": coordinator.live_feed_status(),
+        "vline_fallback": coordinator.vline_fallback_status(),
     }

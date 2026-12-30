@@ -19,14 +19,22 @@ LEFT HERE, this consumer's own:
   old (HELD_SPEED_KEY, TIMED_AFTER_KEY; projection.py).
 * STALLED (decision 7, rule C): sources/tfnsw.py's. Not while timed: nothing says where it is.
 * IDENTITY "<service number>-<day of start date>" and LABEL the service number (decision 10), the library's identity.
+
+THE FEED DEAD (backlog 418). On 30 December 2026 it stopped at 02:37 Melbourne time and went on answering
+HTTP 200, and the map went empty with nothing said. The library's TimetableFallback says when it is dead and which of this
+consumer's trains the timetable has out; _scheduled draws each as WA Trains' are (sources/transperth.py): the NO-FIX
+estimate of 06_MAP_CONTRACT.md D3d, moved along its line between its calls by its times. The timetable here is the WHOLE
+folder, commuter lines included: the library places this consumer's routes alone. A train keeps its identity, so its
+marker, when it changes source; `drawn.switched` names those, and the coordinator places them, never slides them.
 """
 
 from __future__ import annotations
 
+import datetime as dt
 from typing import Any, Mapping
 
 from saw_livetrack.gtfs.realtime import Obs
-from saw_livetrack.transport_vic import TIME_ZONE, KeyedError, KeyRefused, TransportVicClient
+from saw_livetrack.transport_vic import INTERCITY, TIME_ZONE, KeyedError, KeyRefused, TransportVicClient, newest_fix
 from saw_livetrack.vline import (  # noqa: F401  (re-exported: operators/vline.py, the tests)
     CANCELED,
     CONFIRM_S,
@@ -38,6 +46,9 @@ from saw_livetrack.vline import (  # noqa: F401  (re-exported: operators/vline.p
     ROW_GONE_TIMED_S,
     TIMED_AFTER_S,
     UPDATES_GONE_S,
+    Drawn,
+    Scheduled,
+    TimetableFallback,
     VLineRuns,
     feed_frozen,
     line_prefix,
@@ -47,7 +58,8 @@ from saw_livetrack.vline import (  # noqa: F401  (re-exported: operators/vline.p
 )
 
 from ..geometry import service_runs
-from .base import HELD_SPEED_KEY, TIMED_AFTER_KEY, Snapshot
+from .base import AIM_ETA_KEY, HELD_SPEED_KEY, NO_FIX_KEY, TIMED_AFTER_KEY, Snapshot
+from .entur import HOLD
 from .tfnsw import TfnswRealtime
 
 
@@ -125,6 +137,9 @@ class VLineRealtime(TfnswRealtime):
     def __init__(self) -> None:
         super().__init__()
         self._tracker = VLineRuns(origin=self._origin)
+        self.fallback = TimetableFallback(INTERCITY, origin=self._origin)
+        # What the last poll drew, for the coordinator (its event, its switched trains, its timetable's).
+        self.drawn: Drawn | None = None
 
     @property
     def _runs(self) -> dict:
@@ -172,6 +187,54 @@ class VLineRealtime(TfnswRealtime):
             # With no delay in the update nothing is said (D0).
             snap.trip_delays[key] = delay
 
+    @staticmethod
+    def _scheduled(snap: Snapshot, run: Scheduled, now: float, geo: Mapping[str, Any]) -> None:
+        """A train from its timetable: timed along its line from the call it left to the next, or standing at one."""
+        times, i, key = run.times, run.index, run.key
+        call, arrival, departure, _ = times[i]
+        pos = (geo.get("stops") or {}).get(call["stop"])
+        if not pos:
+            snap.skipped["no_stop_position"] = snap.skipped.get("no_stop_position", 0) + 1
+            return
+        standing = run.state == "standing"
+        when = arrival if standing and now >= arrival else (now if standing else departure)
+        snap.observations.append(Obs(
+            vehicle_id=key, lat=float(pos[0]), lon=float(pos[1]),
+            observed_at=dt.datetime.fromtimestamp(min(when, now), dt.timezone.utc), in_service=True,
+            train=run.number, line=None, reported_course=None, trip_id=key))
+        snap.route_keys[key] = run.trip_id
+        extra: dict[str, Any] = {NO_FIX_KEY: True, "route_code": run.code}
+        name = next((n for r, n in (geo.get("route_names") or {}).items() if route_code(r) == run.code), None)
+        if name:
+            extra["line_name"] = name
+        snap.extras[key] = extra
+        ahead = times[i + 1] if i + 1 < len(times) else None
+        if standing or ahead is None:
+            extra.update(HOLD)
+        else:
+            extra.update({HELD_SPEED_KEY: None, TIMED_AFTER_KEY: 0.0, AIM_ETA_KEY: ahead[1]})
+        if ahead is None:
+            return
+        stop = ahead[0]["stop"]
+        snap.stop_codes[key] = stop
+        stop_name = (geo.get("stop_names") or {}).get(stop)
+        if stop_name:
+            snap.next_stops[key] = (stop_name, ahead[1])
+        if run.delay is not None:
+            snap.trip_delays[key] = run.delay
+
+    def parse_failed(self, now: float, geometry: Mapping[str, Any] | None = None) -> Snapshot | None:
+        """A failed read: None, for hold_last to ride out, until the feed is dead; then the timetable's trains.
+        Run in the executor."""
+        geo = geometry or {}
+        self.drawn = self.fallback.step(None, None, None, now, GeoTimetable(geo))
+        if not self.drawn.dead:
+            return None
+        snap = Snapshot()
+        for run in self.drawn.scheduled:
+            self._scheduled(snap, run, now, geo)
+        return snap
+
     def parse(self, positions: Any, updates: Any, now: float,
               geometry: Mapping[str, Any] | None = None,
               whole: tuple[float | None, int] | None = None) -> Snapshot | None:
@@ -184,9 +247,14 @@ class VLineRealtime(TfnswRealtime):
             return None
         geo = geometry or {}
         snap = Snapshot()
-        reports, skipped = self._tracker.update(positions, updates, now, GeoTimetable(geo), whole)
+        table = GeoTimetable(geo)
+        reports, skipped = self._tracker.update(positions, updates, now, table, whole)
         snap.skipped.update(skipped)
-        for rep in reports:
+        newest = (whole if whole is not None else newest_fix(positions))[0]
+        self.drawn = self.fallback.step(reports, updates, newest, now, table)
+        for run in self.drawn.scheduled:
+            self._scheduled(snap, run, now, geo)
+        for rep in self.drawn.reports:
             self._report(snap, rep.key, rep.run, now, geo, held=rep.held)
         for k in [k for k in self._still if k not in self._runs]:
             self._still.pop(k, None)
