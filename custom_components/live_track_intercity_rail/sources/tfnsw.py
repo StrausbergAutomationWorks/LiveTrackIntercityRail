@@ -25,7 +25,7 @@ NEXT STOP (decision 11): the timetable plus the update's delay, first stop still
 ahead. Never the position feed's stop, which is the one last left, and never an
 update's `time`, which is often 0 or absent. A skipped stop is never next;
 REPLACEMENT reads as scheduled, by not being looked at. WHERE THE TRAIN IS decides which
-stop is ahead (saw_livetrack.gtfs.place; Lee 2026-12-30, 636 held at Canberra with no
+stop is ahead (saw_livetrack.gtfs.place; 2026-12-30, 636 held at Canberra with no
 delay in the feed, counting down to stops it had not left for; backlog 419), while its
 fix is at most five minutes old; past that, or with no line, the clock alone. As for the other
 railroads the origin is not a next stop: a train standing there is going to the second. The

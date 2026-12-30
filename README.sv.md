@@ -26,7 +26,7 @@ från tiderna (Danmark); Trafikverket, CC0 (Sverige).*
 > och länder. Saknas din? [Föreslå den](#hjälp-den-att-växa), eller lägg
 > till den själv: vi hjälper dig med det.
 
-**Status: 0.1.13, utgiven.** I Marknadsplatsens katalog ([installera den
+**Status: 0.1.14, utgiven.** I Marknadsplatsens katalog ([installera den
 nedan](#installera-den-steg-för-steg)).
 
 Originalarbete av StrausbergAutomationWorks. Inte knutet till, eller
