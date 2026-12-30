@@ -18,7 +18,10 @@ PERIOD (service 2026-11-052026-12-12...), not the day it runs, so the run date c
 days the trip runs (yesterday, today, tomorrow in Spain), the one whose scheduled span holds now, or is nearest
 it. The digit is a LEG: the train's whole trip and pieces of it, each its own trip (03062: 1 Barcelona-Madrid,
 2 Lleida-Zaragoza, 3 Calatayud-Madrid, 4 Barcelona-Zaragoza). SPECIAL_<number><YYYYMMDD> trips are in no
-timetable. IDENTITY "<number>-<day of the run date>", as the regionals'; LABEL the number.
+timetable. A NEW TIMETABLE EVERY NIGHT (backlog 420, MEASURED 2026-12-30): the zip stamped 01:07 in Spain gave nearly every
+trip a new date, so a copy cut at midnight held none of the day's ids (2 of 154 trains had a next stop). A live id the
+copy lacks is its train's own trip there, by number and leg (_timetabled), and the day begins at DAY_STARTS_H.
+IDENTITY "<number>-<day of the run date>", as the regionals'; LABEL the number.
 
 ONE NUMBER ON SEVERAL ROWS (35,107 reads all at one point, 1,707 at different points): every leg of a train
 carries the train's position, so at one point the train is the leg with the most timetabled stops (digit 1 in
@@ -87,12 +90,15 @@ STATIC_URL = "https://ssl.renfe.com/gtransit/Fichero_AV_LD/google_transit.zip"
 USER_AGENT = "StrausbergAutomationWorks/live_track_intercity_rail"
 TIME_ZONE = "Europe/Madrid"
 FEED_TTL_S = 15.0
-STATIC_TTL_S = 24 * 3600.0
+# A cut asks for the zip again unless the copy held is newer than this: one is cut once a day.
+STATIC_TTL_S = 3600.0
 STATIC_RETRY_S = 3600.0
 STATIC_MAX_BYTES = 16 * 1024 * 1024
 FEED_MAX_BYTES = 4 * 1024 * 1024
 # The distilled geometry's own format: a change here distills again.
-DISTILL_V = 1
+DISTILL_V = 2
+# Renfe reissues the timetable at about 01:07 in Spain: the timetable's day begins after that.
+DAY_STARTS_H = 2
 # How long a run's state outlives its last row.
 FORGET_S = 3600.0
 # A second position of one number within this of the train's last trusted fix is the same train (my call:
@@ -142,8 +148,11 @@ def identity(number: str, date: str | None) -> str:
     return number
 
 
-def spain_today() -> str:
-    return dt.datetime.now(ZoneInfo(TIME_ZONE)).date().isoformat()
+def spain_today(now: dt.datetime | None = None) -> str:
+    """The timetable's day: Spain's date, yesterday's until DAY_STARTS_H. A cut holds the days on both sides of it, so
+    today's trains are in it either way."""
+    now = now or dt.datetime.now(ZoneInfo(TIME_ZONE))
+    return (now.replace(tzinfo=None) - dt.timedelta(hours=DAY_STARTS_H)).date().isoformat()
 
 
 # --------------------------------------------------------------------------
@@ -214,7 +223,7 @@ def _get(url: str, user: str, timeout: float, opener=None, max_bytes: int | None
 
 class RenfeLdClient:
     """Renfe's AV/LD/MD feed: the two realtime files, cached FEED_TTL_S, and the timetable zip, fetched
-    when asked and at most daily. Synchronous (urllib): run it in the executor. One lock covers a fetch."""
+    when asked and at most hourly. Synchronous (urllib): run it in the executor. One lock covers a fetch."""
 
     def __init__(self, user: str = USER_AGENT, timeout: float = 30, opener=None, clock=None,
                  feed_ttl_s: float = FEED_TTL_S, static_timeout: float = 120) -> None:
@@ -252,8 +261,8 @@ class RenfeLdClient:
             return self._feeds
 
     def static_zip(self, fetch: bool = False) -> bytes | None:
-        """The timetable zip; with fetch=True, downloaded first when the copy held is a day old (or there is
-        none) and no attempt failed in the last STATIC_RETRY_S. Never raises."""
+        """The timetable zip; with fetch=True, downloaded first when the copy held is over STATIC_TTL_S old (or there
+        is none) and no attempt failed in the last STATIC_RETRY_S. Never raises."""
         if fetch:
             with self._static_lock:
                 now = self._clock()
@@ -478,6 +487,8 @@ class RenfeLdRealtime:
 
     def __init__(self) -> None:
         self._places = RunPlaces(geometry.trip_line)
+        self._twins: dict[str, list[str]] = {}
+        self._twins_of: Any = None
         self._trusted: dict[str, tuple[float, float, dt.datetime, float]] = {}  # key -> lat, lon, observed, seen
         self._updates: Any = None
         self._updates_t = 0.0
@@ -508,9 +519,27 @@ class RenfeLdRealtime:
         return [(seq, stop, None if a is None else origin + a, None if d is None else origin + d)
                 for seq, stop, a, d in table]
 
+    def _timetabled(self, trip_id: str, geo: Mapping[str, Any], now: float) -> str:
+        """The trip id the timetable has for this live one: itself, else the trip of the same number and leg that runs
+        nearest now; itself again when there is none."""
+        trips = geo.get("trip_stops") or {}
+        if trip_id in trips or not _TRIP.match(trip_id):
+            return trip_id
+        if self._twins_of is not trips:
+            self._twins_of, self._twins = trips, {}
+            for tid in trips:
+                self._twins.setdefault(tid[:6], []).append(tid)
+        near = [(run[0], tid) for tid in self._twins.get(trip_id[:6], ()) if (run := self._run(tid, geo, now))]
+        return min(near)[1] if near else trip_id
+
     def run_date(self, trip_id: str, geo: Mapping[str, Any], now: float) -> str | None:
         """The day this trip is running now: of the days it runs in the window, the one whose scheduled span
         holds now, else the nearest within BEFORE_S / AFTER_S of it; None when none is."""
+        run = self._run(trip_id, geo, now)
+        return run[1] if run else None
+
+    def _run(self, trip_id: str, geo: Mapping[str, Any], now: float) -> tuple[float, str] | None:
+        """(seconds from now to its span, the day) of run_date's answer."""
         table = (geo.get("trip_stops") or {}).get(trip_id)
         dates = (geo.get("trip_dates") or {}).get(trip_id) or ()
         if not table or not dates:
@@ -528,7 +557,7 @@ class RenfeLdRealtime:
                 gap = start - now if now < start else now - end if now > end else 0.0
                 if best is None or gap < best[0]:
                     best = (gap, d)
-        return best[1] if best else None
+        return best
 
     def _where(self, rows: list, delay: int, now: float, geo: Mapping[str, Any]) -> list:
         """[(lat, lon)]: the stop the timetable says the train last left and the one it goes to next."""
@@ -565,7 +594,7 @@ class RenfeLdRealtime:
         by_number: dict[str, list] = {}
         for ent in getattr(updates, "entity", ()) or ():
             if ent.HasField("trip_update"):
-                tid = ent.trip_update.trip.trip_id.strip()
+                tid = self._timetabled(ent.trip_update.trip.trip_id.strip(), geo, now)
                 by_trip.setdefault(tid, ent.trip_update)
                 n = parse_trip_id(tid)[0]
                 if n:
@@ -586,7 +615,7 @@ class RenfeLdRealtime:
             if pos is None:
                 skip("no_position")
                 continue
-            groups.setdefault(number, []).append((tid, leg, date, pos))
+            groups.setdefault(number, []).append((self._timetabled(tid, geo, now), leg, date, pos))
         names = geo.get("stop_names") or {}
         families = geo.get("trip_families") or {}
         hubs = geo.get("trip_hub") or {}

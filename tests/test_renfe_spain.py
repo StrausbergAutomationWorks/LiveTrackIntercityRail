@@ -509,14 +509,14 @@ class Client(unittest.TestCase):
         with self.assertRaisesRegex(ld.FeedUnavailable, "more than 10 bytes"):
             c.snapshot()
 
-    def test_the_timetable_once_a_day(self):
+    def test_a_cut_asks_for_the_timetable_unless_it_was_just_read(self):
         c, o = self.make()
         self.assertIsNone(c.static_zip())
         self.assertEqual(c.static_zip(fetch=True), ld_zip())
-        self.t += 3600
+        self.t += 3599
         c.static_zip(fetch=True)
         self.assertEqual(o.calls[ld.STATIC_URL], 1)
-        self.t += 24 * 3600
+        self.t += 1
         c.static_zip(fetch=True)
         self.assertEqual(o.calls[ld.STATIC_URL], 2)
 
@@ -543,7 +543,7 @@ class Client(unittest.TestCase):
 
     def test_constants(self):
         self.assertEqual((ld.FEED_TTL_S, ld.STATIC_TTL_S, ld.STATIC_RETRY_S),
-                         (15.0, 24 * 3600.0, 3600.0))
+                         (15.0, 3600.0, 3600.0))
         self.assertEqual(ld.POSITIONS_URL, "https://gtfsrt.renfe.com/vehicle_positions_LD.pb")
         self.assertEqual(ld.TRIP_UPDATES_URL, "https://gtfsrt.renfe.com/trip_updates_LD.pb")
         self.assertEqual(ld.STATIC_URL, "https://ssl.renfe.com/gtransit/Fichero_AV_LD/google_transit.zip")
@@ -558,7 +558,7 @@ class StaticViewCase(unittest.TestCase):
     def test_the_version_is_the_lines_digest_and_spains_date(self):
         v = self.view(ld_zip())
         a = v.static_version()
-        self.assertRegex(a, r"^ld1:[0-9a-f]{12}\+[0-9a-f]{12}:2026-11-06$")
+        self.assertRegex(a, r"^ld2:[0-9a-f]{12}\+[0-9a-f]{12}:2026-11-06$")
         self.day = "2026-11-07"
         self.assertEqual(v.static_version(), a[:-2] + "07")
         self.assertIsNone(v.static_path())
@@ -582,6 +582,11 @@ class StaticViewCase(unittest.TestCase):
         self.assertEqual(a.split("+")[0], b.split("+")[0])         # the lines' digest unchanged
         self.assertEqual(version('{"ends": {}}'), a)
         self.assertTrue(version(None).endswith("+none:2026-11-09"))
+
+    def test_the_day_begins_after_renfe_reissues_the_timetable(self):
+        """At about 01:07 in Spain (backlog 420): a copy cut at midnight held none of the day's trip ids."""
+        for h, m, day in ((0, 0, "2026-12-29"), (1, 59, "2026-12-29"), (2, 0, "2026-12-30"), (23, 59, "2026-12-30")):
+            self.assertEqual(ld.spain_today(dt.datetime(2026, 12, 30, h, m, tzinfo=MAD)), day)
 
     def test_nothing_before_a_zip(self):
         self.assertIsNone(self.view(None).distill_geometry())
@@ -798,6 +803,26 @@ class Parse(unittest.TestCase):
     def test_a_trip_not_in_the_timetable_takes_spains_day(self):
         s = self.parse(positions(("0999912026-12-01", 40.0, -3.0)))
         self.assertEqual(s.observations[0].vehicle_id, "09999-6")
+
+    def test_a_trip_reissued_under_a_new_date_is_the_same_train(self):
+        """Backlog 420: the feed's ids are tonight's timetable's, the copy held is yesterday's."""
+        new = {t: t[:6] + "2026-11-06" for t in (AVE, AVE_LLE, MD)}
+        s = self.parse(positions((new[AVE_LLE], 41.63, 0.0), (new[AVE], 41.63, 0.0)), updates((new[AVE], "ZAR", 120)), now=T(7, 10))
+        old = ld.RenfeLdRealtime().parse(positions((AVE_LLE, 41.63, 0.0), (AVE, 41.63, 0.0)), updates((AVE, "ZAR", 120)), T(7, 10), GEO, frozenset())
+        self.assertEqual((s.next_stops, s.trip_delays, s.route_keys, s.extras), (old.next_stops, old.trip_delays, old.route_keys, old.extras))
+        self.assertEqual(s.route_keys["03062-6"], AVE)
+        self.assertEqual(s.next_stops["03062-6"], ("Zaragoza Delicias", T(7, 36) + 120))
+
+    def test_a_reissued_trip_takes_the_period_that_runs_now(self):
+        geo = {**GEO, "trip_stops": {**GEO["trip_stops"], "0306212026-11-20": [[1, "BCN", S(12), S(12)], [2, "MAD", S(15), S(15)]]},
+               "trip_dates": {**GEO["trip_dates"], "0306212026-11-20": ["20261107"]}}
+        s = self.parse(positions(("0306212026-11-06", 41.63, 0.0)), now=T(7, 10), geo=geo)
+        self.assertEqual(s.route_keys["03062-6"], AVE)
+
+    def test_no_such_leg_or_none_running_stays_unknown(self):
+        for trip, now in (("0306292026-11-06", T(7, 10)), ("1412312026-11-06", T(23))):
+            s = self.parse(positions((trip, 39.0, -0.6)), now=now)
+            self.assertEqual((s.next_stops, list(s.route_keys.values())), ({}, [trip]))
 
     def test_next_stop_and_delay_from_the_update(self):
         s = self.parse(positions((AVE, 41.63, 0.0)), updates((AVE, "ZAR", 120)), now=T(7, 10))
