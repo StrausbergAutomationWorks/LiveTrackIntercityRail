@@ -832,7 +832,11 @@ class Parse(unittest.TestCase):
     def test_a_train_short_of_a_stop_is_still_going_to_it(self):
         """Backlog 419: between Lleida and Zaragoza at 07:50, Zaragoza's 07:36 long past."""
         s = self.parse(positions((AVE, 41.63, 0.0)), now=T(7, 50))
-        self.assertEqual(s.next_stops["03062-6"], ("Zaragoza Delicias", T(7, 50)))
+        name, eta = s.next_stops["03062-6"]
+        self.assertEqual(name, "Zaragoza Delicias")
+        # Two fifths of the way, where its timetable had it at about 07:11: it arrives that much after 07:36 (backlog 422).
+        self.assertAlmostEqual(eta, T(8, 15), delta=90)
+        self.assertEqual(eta, T(7, 36) + s.trip_delays["03062-6"])
 
     def test_the_updates_stop_is_next(self):
         # 06:45, Lleida by the timetable at 06:52; the update says Zaragoza.
@@ -843,15 +847,38 @@ class Parse(unittest.TestCase):
         s = self.parse(positions((AVE, 41.63, 0.0)), updates((AVE_LLE, "ZAR", 300)), now=T(7, 10))
         self.assertEqual(s.trip_delays["03062-6"], 300)
 
-    def test_without_an_update_the_timetable_and_no_delay(self):
+    def test_an_update_without_a_delay(self):
+        """Renfe's since late 2026: one stop and the time of the train's last report."""
+        tu = updates((AVE, "ZAR", 0))
+        tu.entity[0].trip_update.stop_time_update[0].arrival.ClearField("delay")
+        tu.entity[0].trip_update.stop_time_update[0].arrival.time = int(T(6, 20))
+        s = self.parse(positions((AVE, 41.63, 0.0)), tu, now=T(7, 20))
+        self.assertAlmostEqual(s.trip_delays["03062-6"], 540, delta=60)
+        self.assertEqual(s.next_stops["03062-6"], ("Zaragoza Delicias", T(7, 36) + s.trip_delays["03062-6"]))
+
+    def test_the_feeds_own_delay_comes_first(self):
+        s = self.parse(positions((AVE, 41.63, 0.0)), updates((AVE, "ZAR", 0)), now=T(7, 20))
+        self.assertEqual(s.trip_delays["03062-6"], 0)
+
+    def test_waiting_to_leave_says_nothing(self):
+        s = self.parse(positions((AVE, *STOPS["BCN"])), now=T(6, 20))
+        self.assertNotIn("03062-6", s.trip_delays)
+
+    def test_without_a_line_no_delay(self):
+        s = self.parse(positions((MD, 39.0, -0.6)), now=T(8))
+        self.assertIn("14123-6", s.next_stops)
+        self.assertNotIn("14123-6", s.trip_delays)
+
+    def test_without_an_update_the_timetable_and_the_trains_place(self):
         s = self.parse(positions((AVE, 41.63, 0.0)), now=T(7, 10))
         self.assertEqual(s.next_stops["03062-6"][0], "Zaragoza Delicias")
-        self.assertNotIn("03062-6", s.trip_delays)
+        self.assertEqual(s.trip_delays["03062-6"], 0)
 
     def test_a_lost_update_file_keeps_the_last_for_ten_minutes(self):
         self.parse(positions((AVE, 41.63, 0.0)), updates((AVE, "ZAR", 120)), now=T(7, 10))
         self.assertEqual(self.parse(positions((AVE, 41.63, 0.0)), now=T(7, 19)).trip_delays["03062-6"], 120)
-        self.assertNotIn("03062-6", self.parse(positions((AVE, 41.63, 0.0)), now=T(7, 21)).trip_delays)
+        # Then from where the train is, ten minutes behind its timetable.
+        self.assertAlmostEqual(self.parse(positions((AVE, 41.63, 0.0)), now=T(7, 21)).trip_delays["03062-6"], 620, delta=60)
 
     def test_toward_madrid_until_its_last_madrid_stop_is_behind(self):
         before = self.parse(positions((THRU, 41.0, -2.0)), now=T(7))

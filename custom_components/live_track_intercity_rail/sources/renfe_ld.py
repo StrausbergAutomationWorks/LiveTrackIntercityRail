@@ -50,6 +50,10 @@ fix, and drawn jumps over 5 km the fix did not make:
 NEXT STOP: the first stop from the update's on that the train has not reached (gtfs.RunPlaces; backlog 419). NOT for the
 regionals (sources/renfe.py): their feed leaves a train on its station until it is at the next, so its place says nothing.
 
+DELAY: the update's, where it has one: on most until November 2026, on none of 249 on 30 December, whose updates carry a
+`time` instead. That is when the train last reported, written an hour behind, and not a prediction (in November too, beside
+a true delay). Without one the delay is worked out from where the train is and its timetable (delay_by_place; backlog 422).
+
 DIRECTION, for the look (Lee 10:55): a trip that stops in Madrid has Madrid as its hub, toward it until its
 last Madrid stop is behind it; any other the larger of its two end cities (data/renfe_spain_ends.json); none
 known, no answer, and the leaving look.
@@ -73,7 +77,6 @@ from typing import Any, Iterable, Mapping
 from zoneinfo import ZoneInfo
 
 from saw_livetrack.gtfs.fleet import metres
-from saw_livetrack.gtfs.place import RunPlaces
 from saw_livetrack.gtfs.realtime import Obs, decode, position_of
 from saw_livetrack.gtfs.schedule import next_by_timetable
 from saw_livetrack.renfe import ATTRIBUTION, FeedUnavailable, RateLimited, RenfeError, TERMS_URL  # noqa: F401
@@ -81,6 +84,7 @@ from saw_livetrack.renfe import ATTRIBUTION, FeedUnavailable, RateLimited, Renfe
 from .. import geometry
 from . import renfe_ld_lines
 from .base import HELD_SPEED_KEY, Snapshot
+from .delay_by_place import RunDelays, TrainPlaces
 from .renfe import update_of
 from .tfnsw import MOVED_M
 
@@ -486,7 +490,8 @@ class RenfeLdRealtime:
     time_zone = TIME_ZONE
 
     def __init__(self) -> None:
-        self._places = RunPlaces(geometry.trip_line)
+        self._places = TrainPlaces(geometry.trip_line)
+        self._delays = RunDelays()
         self._twins: dict[str, list[str]] = {}
         self._twins_of: Any = None
         self._trusted: dict[str, tuple[float, float, dt.datetime, float]] = {}  # key -> lat, lon, observed, seen
@@ -704,6 +709,12 @@ class RenfeLdRealtime:
             known = {row[0]: delay for row in ahead} if delay is not None else {}
             # A train reported again at one place is there now, whenever it was first seen there.
             place = self._places.place(geo, key, trip_id, lat, lon, now, now, rows, known)
+            if delay is None:
+                # The feed has sent none since late 2026 (DELAY, above).
+                delay = self._delays.late(key, trip_id, rows, place, now, now - when.timestamp(),
+                                          self._places.way(key, trip_id))
+                if delay is not None:
+                    known = {row[0]: max(0, delay) for row in ahead}
             nxt = next_by_timetable(ahead, known, set(), now, place, origin=rows[start - 1])
             if hub is not None:
                 if nxt is None:
