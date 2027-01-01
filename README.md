@@ -543,6 +543,9 @@ least three trains should be running), its trains are drawn from the timetable
 at half strength, marked "Timetable", and a notice under **Repairs** says so. A
 cancelled train can then still be shown. Each train goes back to its live
 position when the feed returns.
+When fewer than a third of the trains that
+should be running have a live position for ten minutes, only the missing ones
+are drawn this way.
 
 ### WA Trains (Western Australia, Australia)
 

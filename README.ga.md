@@ -570,6 +570,9 @@ ba chóir trí thraein ar a laghad a bheith ag rith), tarraingítear na traenach
 de réir an chláir ama ar leathneart, marcáilte "Timetable", agus deir fógra
 faoi **Deisiúcháin** é sin. Is féidir go mbeidh traein a cuireadh ar ceal le
 feiceáil fós. Filleann gach traein ar a beoshuíomh nuair a fhilleann an fotha.
+Má bhíonn suíomh beo ag níos lú ná trian de na
+traenacha ba chóir a bheith ag rith ar feadh deich nóiméad, ní tharraingítear
+mar seo ach na cinn atá ar iarraidh.
 
 ### WA Trains (Iarthar na hAstráile, An Astráil)
 

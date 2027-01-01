@@ -559,6 +559,8 @@ minst tre tåg borde vara i gång) ritas tågen efter tidtabellen med halv styrk
 och märkta "Timetable", och ett meddelande under **Lagningar** talar om det.
 Ett inställt tåg kan då ändå visas. Varje tåg går tillbaka till sin verkliga
 position när flödet är tillbaka.
+Om färre än en tredjedel av tågen som borde vara
+i gång har en realtidsposition under tio minuter ritas bara de som saknas så.
 
 ### WA Trains (Västaustralien, Australien)
 

@@ -578,6 +578,9 @@ trains sont dessinés d'après l'horaire, à demi-intensité et marqués « Time
 », et un avis sous **Corrections** le signale. Un train supprimé peut alors
 encore apparaître. Chaque train retrouve sa position en direct dès le retour du
 flux.
+Si, pendant dix minutes, moins d'un tiers des
+trains qui devraient circuler ont une position en direct, seuls les trains
+manquants sont dessinés ainsi.
 
 ### WA Trains (Australie-Occidentale, Australie)
 

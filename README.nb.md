@@ -556,6 +556,8 @@ minst tre tog skulle vært i gang), tegnes togene etter rutetabellen i halv
 styrke og merket "Timetable", og et varsel under **Reparasjoner** sier fra. Et
 innstilt tog kan da fortsatt vises. Hvert tog går tilbake til sin virkelige
 posisjon når strømmen er tilbake.
+Har under en tredel av togene som skulle vært i
+gang, en sanntidsposisjon i ti minutter, tegnes bare de manglende slik.
 
 ### WA Trains (Vest-Australia, Australia)
 

@@ -198,6 +198,52 @@ class Notice(Case):
         self.assertEqual(_ha_stub.ISSUES, {})
 
 
+class Thin(Case):
+    """1 January 2027 (backlog 424): a feed that lives without most of its trains."""
+
+    def thin(self, start=T(11, 30)):
+        # A live train of another number: none of the three that should be out.
+        for s in range(0, 601, 30):
+            v = self.poll(start + s, live(-37.4, start + s - 20, "01-ABY--5-T0-8699"))
+        return v
+
+    def test_the_missing_ones_marked_and_the_notice(self):
+        with self.assertLogs(coordinator._LOGGER, "INFO") as logs:
+            v = self.thin()
+            self.assertEqual(sorted(v), ["8605-30", "8607-30", "8609-30", "8699-30"])
+            self.assertEqual(v[FIRST]["line_name"], "Albury - Melbourne via Seymour · timetable only, no live position")
+            self.assertEqual(v[FIRST]["marker_status"], "Timetable")
+            self.assertNotIn("marker_status", v["8699-30"])
+            self.assertEqual(self.data["trains_in_service"], 1)
+            self.assertEqual(list(_ha_stub.ISSUES), [(const.DOMAIN, "vline_feed_dead_E1")])
+            kw = _ha_stub.ISSUES[(const.DOMAIN, "vline_feed_dead_E1")]
+            self.assertEqual(kw["translation_key"], "vline_feed_thin")
+            self.assertEqual(kw["translation_placeholders"],
+                             {"name": "V/Line", "since": "2026-12-30 11:40", "trains": "3", "live": "0"})
+            for s in (30, 60):
+                now = T(11, 40, s)
+                self.poll(now, positions(*[("01-ABY--5-T0-86%s" % n, DAY, -36.9, 145.0, now - 20, ABY) for n in ("05", "07")]))
+        self.assertEqual(_ha_stub.ISSUES, {})
+        self.assertEqual([r.levelname for r in logs.records], ["WARNING", "INFO"])
+        self.assertIn("only 0 of the 3 trains", logs.output[0])
+
+    def test_a_failed_read_keeps_what_was_drawn(self):
+        with self.assertLogs(coordinator._LOGGER, "WARNING"):
+            self.thin()
+            v = self.poll(T(11, 40, 30), coordinator.KeyedError("HTTP 500 from x"))
+        self.assertEqual(sorted(v), ["8605-30", "8607-30", "8609-30", "8699-30"])
+        self.assertEqual(v[FIRST]["marker_status"], "Timetable")
+
+    def test_the_text_has_every_placeholder(self):
+        comp = pathlib.Path(__file__).resolve().parents[1] / "custom_components" / "live_track_intercity_rail"
+        texts = [json.loads((comp / f).read_text(encoding="utf-8"))["issues"]["vline_feed_thin"]
+                 for f in ("strings.json", "translations/en.json")]
+        self.assertEqual(*texts)
+        self.assertIn("{name}", texts[0]["title"])
+        for p in ("{live}", "{trains}", "{since}"):
+            self.assertIn(p, texts[0]["description"])
+
+
 class Switching(Case):
     def test_from_live_to_the_timetable(self):
         self.poll(T(10, 30), live(-37.4, T(10, 30)))

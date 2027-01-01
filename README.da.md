@@ -553,6 +553,8 @@ mindst tre tog burde køre), tegnes togene efter køreplanen i halv styrke og
 mærket "Timetable", og en besked under **Reparationer** gør opmærksom på det.
 Et aflyst tog kan så stadig blive vist. Hvert tog går tilbage til sin
 liveposition, når feedet er i gang igen.
+Har under en tredjedel af de tog, der
+burde køre, en liveposition i ti minutter, tegnes kun de manglende sådan.
 
 ### WA Trains (Western Australia, Australien)
 

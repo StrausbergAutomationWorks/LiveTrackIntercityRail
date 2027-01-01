@@ -564,6 +564,9 @@ per 20 minuti mentre dovrebbero circolare almeno tre treni), i treni sono
 disegnati secondo l'orario a metà intensità, contrassegnati "Timetable", e un
 avviso in **Riparazioni** lo segnala. Un treno cancellato può quindi comparire
 ancora. Ogni treno torna alla sua posizione reale quando il feed riprende.
+Se per dieci minuti meno di un terzo dei treni
+che dovrebbero circolare ha una posizione in tempo reale, solo quelli mancanti
+sono disegnati così.
 
 ### WA Trains (Australia Occidentale, Australia)
 

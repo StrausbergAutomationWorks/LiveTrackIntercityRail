@@ -568,6 +568,9 @@ piirretään aikataulun mukaan puolella voimakkuudella ja merkinnällä
 "Timetable", ja siitä kertoo ilmoitus kohdassa **Korjaukset**. Peruttu juna voi
 silloin yhä näkyä. Jokainen juna palaa todelliseen sijaintiinsa, kun syöte
 palaa.
+Jos alle kolmasosalla junista, joiden pitäisi
+olla liikenteessä, on reaaliaikainen sijainti kymmenen minuutin ajan, vain
+puuttuvat piirretään näin.
 
 ### WA Trains (Länsi-Australia, Australia)
 

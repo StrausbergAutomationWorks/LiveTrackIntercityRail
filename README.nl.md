@@ -566,6 +566,9 @@ er minstens drie treinen zouden moeten rijden), worden de treinen volgens de
 dienstregeling op halve sterkte getekend, met "Timetable" erbij, en meldt een
 bericht onder **Reparaties** dat. Een geannuleerde trein kan dan nog steeds te
 zien zijn. Elke trein gaat terug naar zijn livepositie zodra de feed terug is.
+Heeft tien minuten lang minder dan een derde van de
+treinen die zouden moeten rijden een livepositie, dan worden alleen de
+ontbrekende zo getekend.
 
 ### WA Trains (Western Australia, Australië)
 

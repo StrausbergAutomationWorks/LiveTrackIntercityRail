@@ -581,6 +581,9 @@ Fahrplan mit halber Stärke und der Kennzeichnung "Timetable" gezeichnet, und
 ein Hinweis unter **Reparaturen** sagt es. Ein ausgefallener Zug kann dann
 trotzdem erscheinen. Jeder Zug kehrt zu seiner Live-Position zurück, sobald der
 Feed wieder läuft.
+Hat zehn Minuten lang weniger als ein Drittel der
+Züge, die unterwegs sein müssten, eine Live-Position, werden nur die fehlenden
+so gezeichnet.
 
 ### WA Trains (Western Australia, Australien)
 

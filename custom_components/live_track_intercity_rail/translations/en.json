@@ -113,6 +113,10 @@
     "vline_feed_dead": {
       "title": "{name}: the live feed has stopped",
       "description": "Transport Victoria has sent no new train position since {since} (Melbourne time), and {trains} trains should be running. Until the feed is back, the trains are drawn from the timetable: at half strength and marked \"Timetable\". A cancelled train may be among them. This notice goes away by itself."
+    },
+    "vline_feed_thin": {
+      "title": "{name}: most trains have no live position",
+      "description": "Transport Victoria sends a position for only {live} of the {trains} trains that should be running ({since}, Melbourne time). Until the rest are back, they are drawn from the timetable: at half strength and marked \"Timetable\". A cancelled train may be among them. This notice goes away by itself."
     }
   }
 }

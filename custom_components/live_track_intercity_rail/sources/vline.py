@@ -25,7 +25,8 @@ HTTP 200, and the map went empty with nothing said. The library's TimetableFallb
 consumer's trains the timetable has out; _scheduled draws each as WA Trains' are (sources/transperth.py): the NO-FIX
 estimate of 06_MAP_CONTRACT.md D3d, moved along its line between its calls by its times. The timetable here is the WHOLE
 folder, commuter lines included: the library places this consumer's routes alone. A train keeps its identity, so its
-marker, when it changes source; `drawn.switched` names those, and the coordinator places them, never slides them.
+marker, when it changes source; `drawn.switched` names those, and the coordinator places them, never slides them. With most trains missing from a feed that lives (1 January 2027, backlog 424) the live ones stay
+live and only the missing ones are the timetable's.
 """
 
 from __future__ import annotations

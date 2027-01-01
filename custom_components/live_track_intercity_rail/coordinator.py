@@ -524,7 +524,7 @@ class IntercityRailCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         return snap
 
     def vline_fallback_status(self) -> dict[str, Any] | None:
-        """For diagnostics: whether V/Line's feed is dead and what stands in for it; None for other railroads."""
+        """For diagnostics: whether V/Line's feed is dead or thin and what stands in for it; None for other railroads."""
         return self._vline.fallback.stats() if self._vline is not None else None
 
     @property
@@ -532,7 +532,7 @@ class IntercityRailCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         return f"vline_feed_dead_{self.config_entry.entry_id}"
 
     def _say_vline(self, event: str | None) -> None:
-        """The feed died or came back: one log line and a Repairs notice that goes with it. On the event loop."""
+        """The feed died, lost most of its trains or came back: one log line and a Repairs notice that goes with it. On the event loop."""
         name, fallback = self.operator.name, self._vline.fallback
         if event == "dead":
             since = melbourne_time(fallback.watch.silent_since)
@@ -543,6 +543,16 @@ class IntercityRailCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 self.hass, DOMAIN, self._vline_issue, is_fixable=False, severity=ir.IssueSeverity.WARNING,
                 translation_key="vline_feed_dead",
                 translation_placeholders={"name": name, "since": since, "trains": str(fallback.expected)})
+        elif event == "thin":
+            since = melbourne_time(time.time())
+            trains, live = fallback.seen
+            _LOGGER.warning(
+                "%s: Transport Victoria has a live position for only %s of the %s trains that should be running, at %s "
+                "(Melbourne time). The rest are drawn from the timetable until they are back", name, live, trains, since)
+            ir.async_create_issue(
+                self.hass, DOMAIN, self._vline_issue, is_fixable=False, severity=ir.IssueSeverity.WARNING,
+                translation_key="vline_feed_thin",
+                translation_placeholders={"name": name, "since": since, "trains": str(trains), "live": str(live)})
         elif event == "back":
             _LOGGER.info("%s: Transport Victoria's live feed is back", name)
             ir.async_delete_issue(self.hass, DOMAIN, self._vline_issue)
@@ -834,7 +844,7 @@ class IntercityRailCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             op.timed_without_fix, op.timed_after_s)
         for vid in timed:
             if vid in result["vehicles"]:
-                mark_timetable(result["vehicles"][vid])
+                mark_timetable(result["vehicles"][vid], drawn.dead)
         for vid in switched:
             if vid in result["vehicles"]:
                 # Placed, never slid: the two places are not two fixes of one journey.
