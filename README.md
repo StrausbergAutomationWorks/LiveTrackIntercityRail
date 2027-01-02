@@ -750,6 +750,12 @@ pattern `geo_location.*_train_*` to it, under `exclude:` and `entity_globs:`.
 The pattern matches this module's train markers only. A map card set to draw
 history then has no trail to draw.
 
+Home Assistant also notes, for its voice assistants, every entity it has seen
+that has no unique ID, and keeps the note for a month after the entity has gone.
+So that these do not pile up, the integration removes a marker's note when the
+marker goes, and at start-up any left from the last run. A marker you exposed to
+an assistant yourself keeps its note.
+
 ---
 
 ## What it sends and downloads

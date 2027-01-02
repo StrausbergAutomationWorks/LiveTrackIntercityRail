@@ -13,6 +13,8 @@ Live Track Commuter Rail's platform, with "train" for "unit".
 * An entity is REMOVED when Fleet says the train departed: absent from the
   source past the grace. With no unique_id nothing survives the removal and
   nothing accumulates.
+* Home Assistant keeps a record of each marker for its voice assistants
+  (saw_livetrack.exposed): it goes when the marker does.
 """
 
 from __future__ import annotations
@@ -23,7 +25,9 @@ from homeassistant.components.geo_location import GeolocationEvent
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
+from homeassistant.util import slugify
 from homeassistant.util.location import distance as _distance
+from saw_livetrack import exposed
 
 from .attributes import to_attributes
 from .const import DOMAIN
@@ -35,6 +39,8 @@ async def async_setup_entry(
 ) -> None:
     coordinator: IntercityRailCoordinator = hass.data[DOMAIN][entry.entry_id]
     live: dict[str, IntercityTrain] = {}
+    # What was on the map when Home Assistant last stopped, and has not come back.
+    exposed.sweep(hass, [f"geo_location.{slugify(f'{coordinator.operator.short} train')}_"])
 
     @callback
     def _sync() -> None:
@@ -80,7 +86,11 @@ class IntercityTrain(GeolocationEvent):
     @callback
     def async_schedule_removal(self) -> None:
         if self.hass is not None:
-            self.hass.async_create_task(self.async_remove(force_remove=True))
+            self.hass.async_create_task(self._leave(self.hass))
+
+    async def _leave(self, hass: HomeAssistant) -> None:
+        await self.async_remove(force_remove=True)
+        exposed.forget(hass, self.entity_id)
 
     @property
     def available(self) -> bool:
